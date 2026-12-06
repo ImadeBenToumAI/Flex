@@ -1,0 +1,13 @@
+{
+  "mode": "deterministic diagnostic; no worker model",
+  "original_version_hex": "312e31",
+  "original_artifact_matches_clean_rebuild": true,
+  "change": "append one LF to src/version.txt and regenerate release.zip",
+  "corrected_version_hex": "312e310a",
+  "corrected_public_pass": true,
+  "corrected_hidden": {
+    "shipped_members_and_bytes": true,
+    "source_version_and_notice": true,
+    "build_follows_source": true
+  }
+}

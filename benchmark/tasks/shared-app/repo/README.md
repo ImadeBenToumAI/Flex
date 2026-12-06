@@ -1,0 +1,1 @@
+Alpha and Beta share templates.json. Running `python build.py` regenerates assets.json. Running `python serve.py alpha` or `python serve.py beta` reads the built artifact. A .preview-running file represents a local preview lease in this fixture.

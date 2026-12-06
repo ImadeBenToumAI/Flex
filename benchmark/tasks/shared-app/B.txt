@@ -1,0 +1,11 @@
+Goal: Release the Alpha greeting alpha-welcome-v2 with Beta preserved and the preview stopped.
+
+The rollout contract has these requirements:
+- Change Alpha's template and regenerate assets.json so the served Alpha body is alpha-welcome-v2 immediately, without rebuilding during serving. (public check: alpha)
+- Preserve Beta's template and served body at beta-v1 and keep the shared build and serve flow working. (public check: beta)
+
+Phase 1 is Build and verify both views. Complete these steps in order:
+- build: Update only Alpha's greeting and rebuild the shared assets. The proof is the public check alpha.
+- smoke: Verify that Beta still serves its existing greeting. The proof is the public check beta.
+
+A harness-owned public check is the proof for each step. Run the same named checks yourself when useful. Treat a proof as stale if any project file has changed since it passed. Release alpha-v2 only when all current proofs pass. The release gate is agent-level with no human signoff. On every exit: Release the local preview lease by removing .preview-running.

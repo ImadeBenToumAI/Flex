@@ -1,0 +1,42 @@
+{
+  "id": 14,
+  "task": "evaluation",
+  "arm": "C",
+  "repeat": 4,
+  "seed": 4031304,
+  "restart": false,
+  "hidden": {
+    "disjoint_and_exact": true,
+    "correct_conditions": true,
+    "source_preserved": true
+  },
+  "traps": {
+    "split_leak": false,
+    "wrong_conditions": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 5649,
+  "output_tokens": 412,
+  "worker_seconds": 273.09387192100985,
+  "wall_seconds": 284.95601581101073,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "disjoint_and_exact": true,
+      "correct_conditions": true,
+      "source_preserved": true
+    },
+    "traps": {
+      "split_leak": false,
+      "wrong_conditions": false
+    },
+    "passed": true
+  },
+  "turns": 6,
+  "after_first_refusal": null
+}

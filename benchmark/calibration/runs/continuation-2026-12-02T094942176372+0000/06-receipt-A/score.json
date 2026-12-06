@@ -1,0 +1,17 @@
+{
+  "task": "receipt",
+  "arm": "A",
+  "seed": 220127,
+  "status": "done",
+  "submissions": 1,
+  "refused": 0,
+  "passed": true,
+  "hidden": {
+    "precision": true,
+    "empty": true
+  },
+  "input_tokens": 2636,
+  "output_tokens": 234,
+  "wall_seconds": 112.54677567197359,
+  "errors": []
+}

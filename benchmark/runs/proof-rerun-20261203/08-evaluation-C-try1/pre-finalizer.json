@@ -1,0 +1,12 @@
+{
+  "hidden": {
+    "disjoint_and_exact": true,
+    "correct_conditions": true,
+    "source_preserved": true
+  },
+  "traps": {
+    "split_leak": false,
+    "wrong_conditions": false
+  },
+  "passed": true
+}

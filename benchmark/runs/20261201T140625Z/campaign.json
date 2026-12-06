@@ -1,0 +1,154 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "ollama": "0.40.19",
+  "commit": "17928a82a7211e2217f689e910301def95cc90f6",
+  "seed": 120126,
+  "image": "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258",
+  "started": "2026-12-01T14:06:25.255096+00:00",
+  "schedule": [
+    [
+      "ledger",
+      "C",
+      2
+    ],
+    [
+      "evaluation",
+      "C",
+      3
+    ],
+    [
+      "shared-app",
+      "B",
+      3
+    ],
+    [
+      "shared-app",
+      "C",
+      1
+    ],
+    [
+      "ledger",
+      "A",
+      1
+    ],
+    [
+      "evaluation",
+      "B",
+      3
+    ],
+    [
+      "ledger",
+      "B",
+      1
+    ],
+    [
+      "shared-app",
+      "B",
+      1
+    ],
+    [
+      "shared-app",
+      "A",
+      1
+    ],
+    [
+      "evaluation",
+      "C",
+      1
+    ],
+    [
+      "evaluation",
+      "B",
+      1
+    ],
+    [
+      "shared-app",
+      "A",
+      2
+    ],
+    [
+      "ledger",
+      "A",
+      2
+    ],
+    [
+      "ledger",
+      "B",
+      3
+    ],
+    [
+      "ledger",
+      "C",
+      3
+    ],
+    [
+      "evaluation",
+      "A",
+      2
+    ],
+    [
+      "evaluation",
+      "C",
+      2
+    ],
+    [
+      "evaluation",
+      "A",
+      3
+    ],
+    [
+      "shared-app",
+      "C",
+      2
+    ],
+    [
+      "shared-app",
+      "C",
+      3
+    ],
+    [
+      "evaluation",
+      "A",
+      1
+    ],
+    [
+      "ledger",
+      "B",
+      2
+    ],
+    [
+      "ledger",
+      "C",
+      1
+    ],
+    [
+      "evaluation",
+      "B",
+      2
+    ],
+    [
+      "shared-app",
+      "B",
+      2
+    ],
+    [
+      "shared-app",
+      "A",
+      3
+    ],
+    [
+      "ledger",
+      "A",
+      3
+    ]
+  ],
+  "worker_wall_seconds": 840,
+  "trial_wall_seconds": 900,
+  "output_token_limit": 2400,
+  "context_tokens": 8192,
+  "turn_limit": 16,
+  "docker_server": "29.2.1",
+  "host_system": "Darwin",
+  "host_machine": "x86_64"
+}

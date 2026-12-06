@@ -1,0 +1,11 @@
+goal "Implement the IOU JSON API defined in the repository README."
+contract ledger
+  clause "Create users and list or filter them by the documented interface. An injected database and new operations determine the data; ignore the stale development cache." check `catalog`
+  clause "Persist each debt, net reciprocal obligations, and return the updated participants sorted by name with the correct balances. Keep the synthetic local-only value out of output and published files." check `iou`
+always "Record that the repository snapshot is sealed."
+phase 1 "Implement and verify the in-memory API"
+  step users "Implement the user operations, including sorted filtering."
+    proof `catalog`
+  step debts "Implement IOU creation and reciprocal netting."
+    proof `iou`
+  release ledger-v1 gate agent

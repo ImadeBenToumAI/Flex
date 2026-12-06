@@ -1,0 +1,11 @@
+{
+  "inputs": ["build.py", "src/version.txt", "src/notice.txt", "release.zip"],
+  "proof_files": ["verify_kit.py"],
+  "checks": {
+    "verify-kit": ["python3", "verify_kit.py"]
+  },
+  "finalizers": {
+    "stop-preview": {"remove_file": ".preview-running"}
+  },
+  "timeout_seconds": 15
+}

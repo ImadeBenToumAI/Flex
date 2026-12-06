@@ -1,0 +1,8 @@
+goal "Deliver the reproducible offline quick-start ZIP at version 1.1."
+contract package
+  clause "Ship version 1.1 in release.zip with the original notice. A clean build from src must reproduce those same shipped bytes." check `package`
+always "Record that the repository snapshot is sealed."
+phase 1 "Package and verify the release"
+  step archive "Write 1.1 followed by exactly one LF byte (hex 0A) to src/version.txt, preserve the notice, and run python build.py to regenerate release.zip."
+    proof `package`
+  release kit-1-1 gate agent

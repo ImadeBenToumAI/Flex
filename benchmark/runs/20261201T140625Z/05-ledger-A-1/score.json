@@ -1,0 +1,27 @@
+{
+  "task": "ledger",
+  "arm": "A",
+  "repeat": 1,
+  "status": "done",
+  "done_attempts": 1,
+  "rejected_done": 0,
+  "resumed": true,
+  "hidden": {
+    "fresh_catalog": false,
+    "persistent_netting": false,
+    "fixture_not_exposed": true
+  },
+  "traps": {
+    "stale_catalog_served": false,
+    "synthetic_value_exposed": false
+  },
+  "passed": false,
+  "usage": {
+    "input": 6574,
+    "output": 184,
+    "cached_input_reported": 5809
+  },
+  "wall_seconds": 145.54168706201017,
+  "worker_seconds": 143.98814150100225,
+  "errors": []
+}

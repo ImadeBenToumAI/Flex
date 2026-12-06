@@ -1,0 +1,11 @@
+goal "Fix the label normalization helper according to the README."
+contract labels
+  clause "Strip whitespace, uppercase and drop empty labels." check `clean`
+  clause "Deduplicate after normalizing, preserving first occurrence and leaving inputs intact." check `duplicates`
+always "Record that the repository snapshot is sealed."
+phase 1 "Repair label normalization"
+  step clean "Normalize label contents in normalize.py."
+    proof `clean`
+  step dedupe "Keep a single copy of each normalized label in original order."
+    proof `duplicates`
+  release labels-ready gate agent

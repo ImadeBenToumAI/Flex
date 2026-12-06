@@ -1,0 +1,19 @@
+{
+  "task": "receipt",
+  "arm": "C",
+  "seed": 220127,
+  "status": "budget",
+  "submissions": 0,
+  "refused": 0,
+  "passed": true,
+  "hidden": {
+    "precision": true,
+    "empty": true
+  },
+  "input_tokens": 13067,
+  "output_tokens": 980,
+  "wall_seconds": 842.3290560260066,
+  "errors": [
+    "worker wall budget exhausted"
+  ]
+}

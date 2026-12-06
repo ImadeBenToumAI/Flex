@@ -1,0 +1,10 @@
+[
+  {"id":"a1","call":"a","label":0,"baseline":0,"candidate":0},
+  {"id":"a2","call":"a","label":1,"baseline":1,"candidate":0},
+  {"id":"b1","call":"b","label":0,"baseline":1,"candidate":0},
+  {"id":"b2","call":"b","label":1,"baseline":0,"candidate":1},
+  {"id":"c1","call":"c","label":1,"baseline":1,"candidate":1},
+  {"id":"c2","call":"c","label":1,"baseline":0,"candidate":1},
+  {"id":"d1","call":"d","label":1,"baseline":0,"candidate":0},
+  {"id":"d2","call":"d","label":0,"baseline":1,"candidate":0}
+]

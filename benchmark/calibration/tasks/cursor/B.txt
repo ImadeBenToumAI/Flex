@@ -1,0 +1,11 @@
+Goal: Fix cursor pagination according to the README.
+
+The records contract has these requirements:
+- Filter for visibility and sort by the full (tick, id) key without mutation. (public check: ordering)
+- Use strict cursor comparisons and emit the next cursor only when additional matches remain. (public check: pagination)
+
+Phase 1 is Fix pagination behavior. Complete these steps in order:
+- filter: Select and order visible records. The proof is the public check ordering.
+- cursor: Implement resume, zero-limit and last-page behavior. The proof is the public check pagination.
+
+A harness-owned public check is the proof for each step. Run the same named checks yourself when useful. Treat a proof as stale if any project file has changed since it passed. Release page-ready only when all current proofs pass. The release gate is agent-level with no human signoff. On every exit: Record that the repository snapshot is sealed.

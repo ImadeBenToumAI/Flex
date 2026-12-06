@@ -1,0 +1,21 @@
+{"type": "trial_terminal", "at": "2026-12-05T07:31:09.021858+00:00", "attempt": "00-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 281.1}
+{"type": "feasibility_outcome", "at": "2026-12-05T07:31:09.035398+00:00", "allowed": true}
+{"type": "host_pause", "at": "2026-12-05T07:31:09.037980+00:00", "reason": "one-minute host load 264.9"}
+{"type": "host_pause", "at": "2026-12-05T07:32:09.047186+00:00", "reason": "one-minute host load 114.8"}
+{"type": "trial_terminal", "at": "2026-12-05T07:34:27.928611+00:00", "attempt": "01-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 78.5}
+{"type": "trial_terminal", "at": "2026-12-05T07:35:43.183191+00:00", "attempt": "02-release-zip-D-try1", "status": "stalled", "accepted": false, "passed": false, "refusals": 0, "infrastructure": false, "wall_seconds": 74.8}
+{"type": "trial_terminal", "at": "2026-12-05T07:36:56.314571+00:00", "attempt": "03-release-zip-D-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 72.9}
+{"type": "trial_terminal", "at": "2026-12-05T07:38:30.019959+00:00", "attempt": "04-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 93.3}
+{"type": "host_pause", "at": "2026-12-05T07:38:30.021202+00:00", "reason": "one-minute host load 86.3"}
+{"type": "trial_terminal", "at": "2026-12-05T07:42:36.623433+00:00", "attempt": "05-release-zip-D-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 186.0}
+{"type": "host_pause", "at": "2026-12-05T07:42:36.624663+00:00", "reason": "one-minute host load 144.1"}
+{"type": "trial_terminal", "at": "2026-12-05T07:46:09.172692+00:00", "attempt": "06-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 150.4}
+{"type": "host_pause", "at": "2026-12-05T07:46:09.173858+00:00", "reason": "one-minute host load 250.2"}
+{"type": "host_pause", "at": "2026-12-05T07:47:09.178438+00:00", "reason": "one-minute host load 98.4"}
+{"type": "trial_terminal", "at": "2026-12-05T07:49:32.226960+00:00", "attempt": "07-release-zip-D-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 82.5}
+{"type": "trial_terminal", "at": "2026-12-05T07:50:59.494265+00:00", "attempt": "08-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 86.8}
+{"type": "host_pause", "at": "2026-12-05T07:50:59.494933+00:00", "reason": "one-minute host load 111.3"}
+{"type": "trial_terminal", "at": "2026-12-05T07:54:17.164104+00:00", "attempt": "09-release-zip-D-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 136.8}
+{"type": "host_pause", "at": "2026-12-05T07:54:17.165631+00:00", "reason": "one-minute host load 161.0"}
+{"type": "host_pause", "at": "2026-12-05T07:55:17.169988+00:00", "reason": "one-minute host load 84.0"}
+{"type": "trial_terminal", "at": "2026-12-05T07:58:42.095688+00:00", "attempt": "10-release-zip-C-try1", "status": "done", "accepted": true, "passed": true, "refusals": 0, "infrastructure": false, "wall_seconds": 143.8}

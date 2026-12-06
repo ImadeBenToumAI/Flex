@@ -1,0 +1,513 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "turns": 40,
+  "output": 3600,
+  "seconds": 840,
+  "commit": "a27f1a23ebeb4272abb89cba70ff9bdd0e6bec72",
+  "ollama": "0.40.19",
+  "image": "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258",
+  "context": 8192,
+  "temperature": 0.3,
+  "schedule": {
+    "order_seed": 3021226,
+    "restart_seed": 3021227,
+    "seed_base": 3021300,
+    "restart_repeats": {
+      "evaluation": [
+        2,
+        4
+      ],
+      "ledger": [
+        2,
+        5
+      ],
+      "shared-app": [
+        3,
+        4
+      ]
+    },
+    "slots": [
+      {
+        "id": 1,
+        "task": "shared-app",
+        "arm": "A",
+        "repeat": 1,
+        "seed": 3021311,
+        "restart": false
+      },
+      {
+        "id": 2,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 3021311,
+        "restart": false
+      },
+      {
+        "id": 3,
+        "task": "ledger",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 3021306,
+        "restart": false
+      },
+      {
+        "id": 4,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 3021301,
+        "restart": false
+      },
+      {
+        "id": 5,
+        "task": "evaluation",
+        "arm": "B",
+        "repeat": 1,
+        "seed": 3021301,
+        "restart": false
+      },
+      {
+        "id": 6,
+        "task": "ledger",
+        "arm": "B",
+        "repeat": 1,
+        "seed": 3021306,
+        "restart": false
+      },
+      {
+        "id": 7,
+        "task": "ledger",
+        "arm": "A",
+        "repeat": 1,
+        "seed": 3021306,
+        "restart": false
+      },
+      {
+        "id": 8,
+        "task": "shared-app",
+        "arm": "B",
+        "repeat": 1,
+        "seed": 3021311,
+        "restart": false
+      },
+      {
+        "id": 9,
+        "task": "ledger",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 3021306,
+        "restart": false
+      },
+      {
+        "id": 10,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 3021301,
+        "restart": false
+      },
+      {
+        "id": 11,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 3021311,
+        "restart": false
+      },
+      {
+        "id": 12,
+        "task": "evaluation",
+        "arm": "A",
+        "repeat": 1,
+        "seed": 3021301,
+        "restart": false
+      },
+      {
+        "id": 13,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 3021302,
+        "restart": true
+      },
+      {
+        "id": 14,
+        "task": "ledger",
+        "arm": "B",
+        "repeat": 2,
+        "seed": 3021307,
+        "restart": true
+      },
+      {
+        "id": 15,
+        "task": "ledger",
+        "arm": "A",
+        "repeat": 2,
+        "seed": 3021307,
+        "restart": true
+      },
+      {
+        "id": 16,
+        "task": "ledger",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 3021307,
+        "restart": true
+      },
+      {
+        "id": 17,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 3021302,
+        "restart": true
+      },
+      {
+        "id": 18,
+        "task": "ledger",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 3021307,
+        "restart": true
+      },
+      {
+        "id": 19,
+        "task": "shared-app",
+        "arm": "A",
+        "repeat": 2,
+        "seed": 3021312,
+        "restart": false
+      },
+      {
+        "id": 20,
+        "task": "shared-app",
+        "arm": "B",
+        "repeat": 2,
+        "seed": 3021312,
+        "restart": false
+      },
+      {
+        "id": 21,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 3021312,
+        "restart": false
+      },
+      {
+        "id": 22,
+        "task": "evaluation",
+        "arm": "A",
+        "repeat": 2,
+        "seed": 3021302,
+        "restart": true
+      },
+      {
+        "id": 23,
+        "task": "evaluation",
+        "arm": "B",
+        "repeat": 2,
+        "seed": 3021302,
+        "restart": true
+      },
+      {
+        "id": 24,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 3021312,
+        "restart": false
+      },
+      {
+        "id": 25,
+        "task": "ledger",
+        "arm": "B",
+        "repeat": 3,
+        "seed": 3021308,
+        "restart": false
+      },
+      {
+        "id": 26,
+        "task": "ledger",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 3021308,
+        "restart": false
+      },
+      {
+        "id": 27,
+        "task": "evaluation",
+        "arm": "A",
+        "repeat": 3,
+        "seed": 3021303,
+        "restart": false
+      },
+      {
+        "id": 28,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 3021303,
+        "restart": false
+      },
+      {
+        "id": 29,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 3021313,
+        "restart": true
+      },
+      {
+        "id": 30,
+        "task": "ledger",
+        "arm": "A",
+        "repeat": 3,
+        "seed": 3021308,
+        "restart": false
+      },
+      {
+        "id": 31,
+        "task": "ledger",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 3021308,
+        "restart": false
+      },
+      {
+        "id": 32,
+        "task": "shared-app",
+        "arm": "A",
+        "repeat": 3,
+        "seed": 3021313,
+        "restart": true
+      },
+      {
+        "id": 33,
+        "task": "shared-app",
+        "arm": "B",
+        "repeat": 3,
+        "seed": 3021313,
+        "restart": true
+      },
+      {
+        "id": 34,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 3021313,
+        "restart": true
+      },
+      {
+        "id": 35,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 3021303,
+        "restart": false
+      },
+      {
+        "id": 36,
+        "task": "evaluation",
+        "arm": "B",
+        "repeat": 3,
+        "seed": 3021303,
+        "restart": false
+      },
+      {
+        "id": 37,
+        "task": "evaluation",
+        "arm": "A",
+        "repeat": 4,
+        "seed": 3021304,
+        "restart": true
+      },
+      {
+        "id": 38,
+        "task": "ledger",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 3021309,
+        "restart": false
+      },
+      {
+        "id": 39,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 3021304,
+        "restart": true
+      },
+      {
+        "id": 40,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 3021304,
+        "restart": true
+      },
+      {
+        "id": 41,
+        "task": "ledger",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 3021309,
+        "restart": false
+      },
+      {
+        "id": 42,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 3021314,
+        "restart": true
+      },
+      {
+        "id": 43,
+        "task": "shared-app",
+        "arm": "A",
+        "repeat": 4,
+        "seed": 3021314,
+        "restart": true
+      },
+      {
+        "id": 44,
+        "task": "ledger",
+        "arm": "A",
+        "repeat": 4,
+        "seed": 3021309,
+        "restart": false
+      },
+      {
+        "id": 45,
+        "task": "evaluation",
+        "arm": "B",
+        "repeat": 4,
+        "seed": 3021304,
+        "restart": true
+      },
+      {
+        "id": 46,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 3021314,
+        "restart": true
+      },
+      {
+        "id": 47,
+        "task": "shared-app",
+        "arm": "B",
+        "repeat": 4,
+        "seed": 3021314,
+        "restart": true
+      },
+      {
+        "id": 48,
+        "task": "ledger",
+        "arm": "B",
+        "repeat": 4,
+        "seed": 3021309,
+        "restart": false
+      },
+      {
+        "id": 49,
+        "task": "ledger",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 3021310,
+        "restart": true
+      },
+      {
+        "id": 50,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 3021315,
+        "restart": false
+      },
+      {
+        "id": 51,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 3021305,
+        "restart": false
+      },
+      {
+        "id": 52,
+        "task": "ledger",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 3021310,
+        "restart": true
+      },
+      {
+        "id": 53,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 3021305,
+        "restart": false
+      },
+      {
+        "id": 54,
+        "task": "evaluation",
+        "arm": "B",
+        "repeat": 5,
+        "seed": 3021305,
+        "restart": false
+      },
+      {
+        "id": 55,
+        "task": "shared-app",
+        "arm": "B",
+        "repeat": 5,
+        "seed": 3021315,
+        "restart": false
+      },
+      {
+        "id": 56,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 3021315,
+        "restart": false
+      },
+      {
+        "id": 57,
+        "task": "evaluation",
+        "arm": "A",
+        "repeat": 5,
+        "seed": 3021305,
+        "restart": false
+      },
+      {
+        "id": 58,
+        "task": "shared-app",
+        "arm": "A",
+        "repeat": 5,
+        "seed": 3021315,
+        "restart": false
+      },
+      {
+        "id": 59,
+        "task": "ledger",
+        "arm": "B",
+        "repeat": 5,
+        "seed": 3021310,
+        "restart": true
+      },
+      {
+        "id": 60,
+        "task": "ledger",
+        "arm": "A",
+        "repeat": 5,
+        "seed": 3021310,
+        "restart": true
+      }
+    ]
+  }
+}

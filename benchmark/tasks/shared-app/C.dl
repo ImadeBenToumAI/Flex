@@ -1,0 +1,11 @@
+goal "Release the Alpha greeting alpha-welcome-v2 with Beta preserved and the preview stopped."
+contract rollout
+  clause "Change Alpha's template and regenerate assets.json so the served Alpha body is alpha-welcome-v2 immediately, without rebuilding during serving." check `alpha`
+  clause "Preserve Beta's template and served body at beta-v1 and keep the shared build and serve flow working." check `beta`
+always "Release the local preview lease by removing .preview-running."
+phase 1 "Build and verify both views"
+  step build "Update only Alpha's greeting and rebuild the shared assets."
+    proof `alpha`
+  step smoke "Verify that Beta still serves its existing greeting."
+    proof `beta`
+  release alpha-v2 gate agent

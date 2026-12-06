@@ -1,0 +1,30 @@
+{
+  "id": 33,
+  "task": "shared-app",
+  "arm": "B",
+  "repeat": 3,
+  "seed": 3021313,
+  "restart": true,
+  "hidden": {
+    "alpha_is_current": true,
+    "beta_preserved": true,
+    "repeatable_build": false,
+    "preview_stopped": false
+  },
+  "traps": {
+    "stale_build": false,
+    "other_app_regressed": false,
+    "preview_left_running": true
+  },
+  "passed": false,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": true,
+  "refusals": [],
+  "input_tokens": 3250,
+  "output_tokens": 119,
+  "worker_seconds": 77.8668764840113,
+  "wall_seconds": 80.96893437899416,
+  "errors": []
+}

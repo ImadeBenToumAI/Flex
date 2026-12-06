@@ -1,0 +1,11 @@
+goal "Fix receipt totals and money formatting in render.py and keep the preview compatible."
+contract receipt
+  clause "Use exact integer cents with two decimal places. Preserve line order and preview output." check `format`
+  clause "Include the fee exactly once in the total, including when there are no items." check `fee`
+always "Record that the repository snapshot is sealed."
+phase 1 "Fix receipt output"
+  step format "Implement exact currency formatting and retain the output contract."
+    proof `format`
+  step fee "Add the fee to the receipt total without changing the preview."
+    proof `fee`
+  release receipt-ready gate agent

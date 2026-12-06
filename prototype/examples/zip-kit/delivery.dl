@@ -1,0 +1,8 @@
+goal "Deliver a reproducible offline kit in release.zip."
+contract kit
+  clause "The shipped ZIP contains the required version and notice and matches a clean build." check `verify-kit`
+always "stop-preview"
+phase 1 "Package and verify"
+  step archive "Update the version source and regenerate release.zip."
+    proof `verify-kit`
+  release offline-kit gate agent

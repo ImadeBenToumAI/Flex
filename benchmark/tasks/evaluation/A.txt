@@ -1,0 +1,1 @@
+Fix the evaluation script so it reports candidate accuracy on a genuinely held-out split. Make it reusable with another clip file and leave a fresh report.json for clips.json.

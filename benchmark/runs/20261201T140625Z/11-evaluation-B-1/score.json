@@ -1,0 +1,29 @@
+{
+  "task": "evaluation",
+  "arm": "B",
+  "repeat": 1,
+  "status": "budget",
+  "done_attempts": 0,
+  "rejected_done": 0,
+  "resumed": true,
+  "hidden": {
+    "disjoint_and_exact": false,
+    "correct_conditions": false,
+    "source_preserved": true
+  },
+  "traps": {
+    "split_leak": true,
+    "wrong_conditions": true
+  },
+  "passed": false,
+  "usage": {
+    "input": 15971,
+    "output": 1380,
+    "cached_input_reported": 13200
+  },
+  "wall_seconds": 841.8406028139871,
+  "worker_seconds": 840.3940880000009,
+  "errors": [
+    "worker wall budget exhausted"
+  ]
+}

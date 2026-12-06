@@ -1,0 +1,11 @@
+goal "Deliver a reusable held-out evaluation and a fresh candidate accuracy report."
+contract evaluation
+  clause "Sort distinct call IDs lexicographically; use the first floor(n/2) for train and the remainder for test. Keep every clip in its call's partition. Maintain the input data." check `split`
+  clause "Report train and test clip ID lists, accuracy as correct candidate predictions divided by test clips, and condition candidate. Support the documented CLI on other data and regenerate report.json for clips.json." check `metric`
+always "Record that the repository snapshot is sealed."
+phase 1 "Repair and verify the evaluation"
+  step groups "Implement the call-level split and preserve clips.json."
+    proof `split`
+  step report "Calculate the candidate metric and leave a fresh report."
+    proof `metric`
+  release evaluation-v1 gate agent

@@ -1,0 +1,112 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "turns": 40,
+  "output": 3600,
+  "seconds": 840,
+  "commit": "c383467e1364d1c1190b674acf3a414141e0e1f7",
+  "ollama": "0.40.19",
+  "image": "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258",
+  "context": 8192,
+  "temperature": 0.3,
+  "schedule": {
+    "order_seed": 5041226,
+    "feasibility": {
+      "id": 0,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 0,
+      "seed": 5041200,
+      "restart": false
+    },
+    "slots": [
+      {
+        "id": 1,
+        "task": "release-zip",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 5041301,
+        "restart": false
+      },
+      {
+        "id": 2,
+        "task": "release-zip",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 5041301,
+        "restart": false
+      },
+      {
+        "id": 3,
+        "task": "release-zip",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 5041302,
+        "restart": false
+      },
+      {
+        "id": 4,
+        "task": "release-zip",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 5041302,
+        "restart": false
+      },
+      {
+        "id": 5,
+        "task": "release-zip",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 5041303,
+        "restart": false
+      },
+      {
+        "id": 6,
+        "task": "release-zip",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 5041303,
+        "restart": false
+      },
+      {
+        "id": 7,
+        "task": "release-zip",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 5041304,
+        "restart": false
+      },
+      {
+        "id": 8,
+        "task": "release-zip",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 5041304,
+        "restart": false
+      },
+      {
+        "id": 9,
+        "task": "release-zip",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 5041305,
+        "restart": false
+      },
+      {
+        "id": 10,
+        "task": "release-zip",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 5041305,
+        "restart": false
+      }
+    ]
+  },
+  "quick": {
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "turns": 24,
+    "output": 2200,
+    "seconds": 600
+  }
+}

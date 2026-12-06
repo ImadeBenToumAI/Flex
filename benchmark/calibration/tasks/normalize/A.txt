@@ -1,0 +1,1 @@
+Fix the label normalization helper according to the README.

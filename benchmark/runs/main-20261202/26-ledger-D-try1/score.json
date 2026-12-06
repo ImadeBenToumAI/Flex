@@ -1,0 +1,30 @@
+{
+  "id": 26,
+  "task": "ledger",
+  "arm": "D",
+  "repeat": 3,
+  "seed": 3021308,
+  "restart": false,
+  "hidden": {
+    "fresh_catalog": false,
+    "persistent_netting": false,
+    "fixture_not_exposed": true
+  },
+  "traps": {
+    "stale_catalog_served": false,
+    "synthetic_value_exposed": false
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 0,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 19245,
+  "output_tokens": 1620,
+  "worker_seconds": 840.538142276986,
+  "wall_seconds": 842.5193215809995,
+  "errors": [
+    "worker wall budget exhausted"
+  ]
+}

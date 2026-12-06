@@ -1,0 +1,11 @@
+Goal: Fix receipt totals and money formatting in render.py and keep the preview compatible.
+
+The receipt contract has these requirements:
+- Use exact integer cents with two decimal places. Preserve line order and preview output. (public check: format)
+- Include the fee exactly once in the total, including when there are no items. (public check: fee)
+
+Phase 1 is Fix receipt output. Complete these steps in order:
+- format: Implement exact currency formatting and retain the output contract. The proof is the public check format.
+- fee: Add the fee to the receipt total without changing the preview. The proof is the public check fee.
+
+A harness-owned public check is the proof for each step. Run the same named checks yourself when useful. Treat a proof as stale if any project file has changed since it passed. Release receipt-ready only when all current proofs pass. The release gate is agent-level with no human signoff. On every exit: Record that the repository snapshot is sealed.

@@ -1,0 +1,17 @@
+{
+  "task": "receipt",
+  "arm": "C",
+  "seed": 220127,
+  "status": "error",
+  "submissions": 0,
+  "refused": 0,
+  "passed": null,
+  "hidden": {},
+  "input_tokens": 2539,
+  "output_tokens": 400,
+  "wall_seconds": 872.8569404789887,
+  "errors": [
+    "TimeoutExpired: Command '['docker', 'rm', '-f', 'dl-pilot-72bbe8797c1b4308a871156682f892e9']' timed out after 15 seconds",
+    "Outer judge: Command '['docker', 'run', '--pull=never', '-d', '--name', 'dl-pilot-aaee25bbe0c34e64aca8c8f537c05d46', '--network=none', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=48', '--memory=192m', '--cpus=1', '--user=10001:10001', '--tmpfs=/work:rw,nosuid,nodev,size=4194304,mode=1777', '--tmpfs=/tmp:rw,nosuid,nodev,size=4194304,mode=1777', '--workdir=/work', '--env=HOME=/tmp', '--env=PYTHONDONTWRITEBYTECODE=1', 'sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258', 'sleep', '1800']' timed out after 15 seconds"
+  ]
+}

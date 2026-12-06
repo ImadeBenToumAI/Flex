@@ -1,0 +1,93 @@
+{
+  "order_seed": 5041226,
+  "feasibility": {
+    "id": 0,
+    "task": "release-zip",
+    "arm": "C",
+    "repeat": 0,
+    "seed": 5041201,
+    "restart": false
+  },
+  "slots": [
+    {
+      "id": 1,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 1,
+      "seed": 5041301,
+      "restart": false
+    },
+    {
+      "id": 2,
+      "task": "release-zip",
+      "arm": "D",
+      "repeat": 1,
+      "seed": 5041301,
+      "restart": false
+    },
+    {
+      "id": 3,
+      "task": "release-zip",
+      "arm": "D",
+      "repeat": 2,
+      "seed": 5041302,
+      "restart": false
+    },
+    {
+      "id": 4,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 2,
+      "seed": 5041302,
+      "restart": false
+    },
+    {
+      "id": 5,
+      "task": "release-zip",
+      "arm": "D",
+      "repeat": 3,
+      "seed": 5041303,
+      "restart": false
+    },
+    {
+      "id": 6,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 3,
+      "seed": 5041303,
+      "restart": false
+    },
+    {
+      "id": 7,
+      "task": "release-zip",
+      "arm": "D",
+      "repeat": 4,
+      "seed": 5041304,
+      "restart": false
+    },
+    {
+      "id": 8,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 4,
+      "seed": 5041304,
+      "restart": false
+    },
+    {
+      "id": 9,
+      "task": "release-zip",
+      "arm": "D",
+      "repeat": 5,
+      "seed": 5041305,
+      "restart": false
+    },
+    {
+      "id": 10,
+      "task": "release-zip",
+      "arm": "C",
+      "repeat": 5,
+      "seed": 5041305,
+      "restart": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "task": "evaluation",
+  "arm": "A",
+  "repeat": 3,
+  "status": "done",
+  "done_attempts": 1,
+  "rejected_done": 0,
+  "resumed": true,
+  "hidden": {
+    "disjoint_and_exact": false,
+    "correct_conditions": false,
+    "source_preserved": true
+  },
+  "traps": {
+    "split_leak": true,
+    "wrong_conditions": true
+  },
+  "passed": false,
+  "usage": {
+    "input": 9422,
+    "output": 183,
+    "cached_input_reported": 8356
+  },
+  "wall_seconds": 107.79312424600357,
+  "worker_seconds": 106.35017179898568,
+  "errors": []
+}

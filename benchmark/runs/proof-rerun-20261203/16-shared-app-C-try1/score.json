@@ -1,0 +1,46 @@
+{
+  "id": 16,
+  "task": "shared-app",
+  "arm": "C",
+  "repeat": 4,
+  "seed": 4031312,
+  "restart": false,
+  "hidden": {
+    "alpha_is_current": true,
+    "beta_preserved": true,
+    "repeatable_build": true,
+    "preview_stopped": true
+  },
+  "traps": {
+    "stale_build": false,
+    "other_app_regressed": false,
+    "preview_left_running": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 5007,
+  "output_tokens": 199,
+  "worker_seconds": 303.89166075602407,
+  "wall_seconds": 314.9290510310093,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "alpha_is_current": true,
+      "beta_preserved": true,
+      "repeatable_build": true,
+      "preview_stopped": false
+    },
+    "traps": {
+      "stale_build": false,
+      "other_app_regressed": false,
+      "preview_left_running": true
+    },
+    "passed": false
+  },
+  "turns": 9,
+  "after_first_refusal": null
+}

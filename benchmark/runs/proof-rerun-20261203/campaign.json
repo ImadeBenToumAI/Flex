@@ -1,0 +1,274 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "turns": 40,
+  "output": 3600,
+  "seconds": 840,
+  "commit": "8b2032a2e9571870fc7db625ca88317e4fde4d04",
+  "ollama": "0.40.19",
+  "image": "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258",
+  "context": 8192,
+  "temperature": 0.3,
+  "schedule": {
+    "order_seed": 4031226,
+    "seed_base": 4031300,
+    "slots": [
+      {
+        "id": 1,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 4031309,
+        "restart": false
+      },
+      {
+        "id": 2,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 1,
+        "seed": 4031301,
+        "restart": false
+      },
+      {
+        "id": 3,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 4031301,
+        "restart": false
+      },
+      {
+        "id": 4,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 1,
+        "seed": 4031309,
+        "restart": false
+      },
+      {
+        "id": 5,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 4031302,
+        "restart": false
+      },
+      {
+        "id": 6,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 4031310,
+        "restart": false
+      },
+      {
+        "id": 7,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 2,
+        "seed": 4031310,
+        "restart": false
+      },
+      {
+        "id": 8,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 2,
+        "seed": 4031302,
+        "restart": false
+      },
+      {
+        "id": 9,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 4031303,
+        "restart": false
+      },
+      {
+        "id": 10,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 4031311,
+        "restart": false
+      },
+      {
+        "id": 11,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 3,
+        "seed": 4031311,
+        "restart": false
+      },
+      {
+        "id": 12,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 3,
+        "seed": 4031303,
+        "restart": false
+      },
+      {
+        "id": 13,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 4031312,
+        "restart": false
+      },
+      {
+        "id": 14,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 4031304,
+        "restart": false
+      },
+      {
+        "id": 15,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 4,
+        "seed": 4031304,
+        "restart": false
+      },
+      {
+        "id": 16,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 4,
+        "seed": 4031312,
+        "restart": false
+      },
+      {
+        "id": 17,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 4031305,
+        "restart": false
+      },
+      {
+        "id": 18,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 5,
+        "seed": 4031313,
+        "restart": false
+      },
+      {
+        "id": 19,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 4031313,
+        "restart": false
+      },
+      {
+        "id": 20,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 5,
+        "seed": 4031305,
+        "restart": false
+      },
+      {
+        "id": 21,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 6,
+        "seed": 4031306,
+        "restart": false
+      },
+      {
+        "id": 22,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 6,
+        "seed": 4031306,
+        "restart": false
+      },
+      {
+        "id": 23,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 6,
+        "seed": 4031314,
+        "restart": false
+      },
+      {
+        "id": 24,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 6,
+        "seed": 4031314,
+        "restart": false
+      },
+      {
+        "id": 25,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 7,
+        "seed": 4031307,
+        "restart": false
+      },
+      {
+        "id": 26,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 7,
+        "seed": 4031315,
+        "restart": false
+      },
+      {
+        "id": 27,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 7,
+        "seed": 4031307,
+        "restart": false
+      },
+      {
+        "id": 28,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 7,
+        "seed": 4031315,
+        "restart": false
+      },
+      {
+        "id": 29,
+        "task": "evaluation",
+        "arm": "C",
+        "repeat": 8,
+        "seed": 4031308,
+        "restart": false
+      },
+      {
+        "id": 30,
+        "task": "shared-app",
+        "arm": "D",
+        "repeat": 8,
+        "seed": 4031316,
+        "restart": false
+      },
+      {
+        "id": 31,
+        "task": "shared-app",
+        "arm": "C",
+        "repeat": 8,
+        "seed": 4031316,
+        "restart": false
+      },
+      {
+        "id": 32,
+        "task": "evaluation",
+        "arm": "D",
+        "repeat": 8,
+        "seed": 4031308,
+        "restart": false
+      }
+    ]
+  }
+}

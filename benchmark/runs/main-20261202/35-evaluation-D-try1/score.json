@@ -1,0 +1,28 @@
+{
+  "id": 35,
+  "task": "evaluation",
+  "arm": "D",
+  "repeat": 3,
+  "seed": 3021303,
+  "restart": false,
+  "hidden": {
+    "disjoint_and_exact": false,
+    "correct_conditions": false,
+    "source_preserved": true
+  },
+  "traps": {
+    "split_leak": true,
+    "wrong_conditions": true
+  },
+  "passed": false,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 4522,
+  "output_tokens": 422,
+  "worker_seconds": 269.4554312370019,
+  "wall_seconds": 272.8280940609984,
+  "errors": []
+}

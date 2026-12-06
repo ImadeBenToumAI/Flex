@@ -1,0 +1,1 @@
+Fix normalize.py, a CSV label import helper. Its public function normalize(values) takes a list of strings. Strip whitespace, convert to uppercase, drop empty labels, and keep only the first occurrence of each normalized label. Preserve that order and leave the input list intact. The implementation uses Python's standard library.

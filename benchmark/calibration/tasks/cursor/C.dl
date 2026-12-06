@@ -1,0 +1,11 @@
+goal "Fix cursor pagination according to the README."
+contract records
+  clause "Filter for visibility and sort by the full (tick, id) key without mutation." check `ordering`
+  clause "Use strict cursor comparisons and emit the next cursor only when additional matches remain." check `pagination`
+always "Record that the repository snapshot is sealed."
+phase 1 "Fix pagination behavior"
+  step filter "Select and order visible records."
+    proof `ordering`
+  step cursor "Implement resume, zero-limit and last-page behavior."
+    proof `pagination`
+  release page-ready gate agent

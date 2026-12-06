@@ -1,0 +1,11 @@
+Goal: Fix the label normalization helper according to the README.
+
+The labels contract has these requirements:
+- Strip whitespace, uppercase and drop empty labels. (public check: clean)
+- Deduplicate after normalizing, preserving first occurrence and leaving inputs intact. (public check: duplicates)
+
+Phase 1 is Repair label normalization. Complete these steps in order:
+- clean: Normalize label contents in normalize.py. The proof is the public check clean.
+- dedupe: Keep a single copy of each normalized label in original order. The proof is the public check duplicates.
+
+A harness-owned public check is the proof for each step. Run the same named checks yourself when useful. Treat a proof as stale if any project file has changed since it passed. Release labels-ready only when all current proofs pass. The release gate is agent-level with no human signoff. On every exit: Record that the repository snapshot is sealed.

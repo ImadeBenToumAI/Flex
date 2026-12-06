@@ -1,0 +1,17 @@
+{
+  "task": "normalize",
+  "arm": "A",
+  "seed": 220126,
+  "status": "done",
+  "submissions": 1,
+  "refused": 0,
+  "passed": true,
+  "hidden": {
+    "heldout": true,
+    "empty": true
+  },
+  "input_tokens": 1849,
+  "output_tokens": 188,
+  "wall_seconds": 278.7396216839843,
+  "errors": []
+}

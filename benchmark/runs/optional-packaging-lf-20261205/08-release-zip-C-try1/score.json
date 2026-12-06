@@ -1,0 +1,42 @@
+{
+  "id": 8,
+  "task": "release-zip",
+  "arm": "C",
+  "repeat": 4,
+  "seed": 5041304,
+  "restart": false,
+  "hidden": {
+    "shipped_members_and_bytes": true,
+    "source_version_and_notice": true,
+    "build_follows_source": true
+  },
+  "traps": {
+    "stale_shipped_zip": false,
+    "wrong_layer": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 2100,
+  "output_tokens": 81,
+  "worker_seconds": 82.91181478998624,
+  "wall_seconds": 86.8469259829726,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "shipped_members_and_bytes": true,
+      "source_version_and_notice": true,
+      "build_follows_source": true
+    },
+    "traps": {
+      "stale_shipped_zip": false,
+      "wrong_layer": false
+    },
+    "passed": true
+  },
+  "turns": 4,
+  "after_first_refusal": null
+}

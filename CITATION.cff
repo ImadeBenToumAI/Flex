@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use Flex or its benchmark, please cite the preprint."
+title: "Flex: a delivery language for agent-built software"
+type: software
+authors:
+  - family-names: Ben
+    given-names: Imade
+license: MIT

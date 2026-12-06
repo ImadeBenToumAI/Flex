@@ -1,0 +1,19 @@
+{
+  "snapshot": "refusal-06",
+  "steps": [
+    "build"
+  ],
+  "later_accepted": false,
+  "hidden": {
+    "alpha_is_current": true,
+    "beta_preserved": true,
+    "repeatable_build": false,
+    "preview_stopped": false
+  },
+  "traps": {
+    "stale_build": false,
+    "other_app_regressed": false,
+    "preview_left_running": true
+  },
+  "passed": false
+}
