@@ -2,9 +2,9 @@
 
 **Design, a minimal runtime, and a small experiment with mixed results**
 
-Imade Ben — *affiliation to confirm*
+Imade Ben — ToumAI Analytics; INSEA (Institut National de Statistique et d'Économie Appliquée), Rabat
 
-*Preprint draft, 2026-12-05. Not peer reviewed.*
+*Preprint draft, 2026-12-06. Not peer reviewed. Text licensed under CC BY 4.0; code under MIT.*
 
 **AI contribution statement.** This work was done with two AI systems, which are not authors and
 cannot take responsibility for it. Claude (Anthropic) drafted the grammar with the author,
@@ -61,7 +61,7 @@ systematic review.
 
 **Natural-language steps under structured control.** RunAgent (arXiv 2605.00798) places reserved
 keywords (`IF`, `GOTO`, `FORALL`) over free-form steps and checks step outputs with separate
-judges. AgentSPEX (arXiv 2604.13346), CoRE and AutoFlow (arXiv 2407.12821) and PDL (arXiv
+judges. AgentSPEX (arXiv 2604.13346), CoRE (arXiv 2405.06907), AutoFlow (arXiv 2407.12821) and PDL (arXiv
 2410.19135) take related routes. The idea of a deterministic skeleton around natural-language
 bodies is therefore not ours.
 
@@ -286,11 +286,12 @@ Grammar, prototype, benchmark harness, preregistrations and all raw trial record
 *Bibliographic details to verify against each source before submission.*
 
 - Srivastava, Khojastepour, Chakradhar, Ulukus. RunAgent: Interpreting Natural-Language Plans with Constraint-Guided Execution. arXiv:2605.00798.
-- AgentSPEX: An Agent SPecification and EXecution Language. arXiv:2604.13346.
-- AutoFlow: Automated Workflow Generation for Large Language Model Agents. arXiv:2407.12821.
+- Wang, Huang, Yao, Pan, Niu, Liu, Wang, Lu, Guo, Zhang. AgentSPEX: An Agent SPecification and EXecution Language. arXiv:2604.13346.
+- Xu, Li, Mei, Zhang. CoRE: LLM as Interpreter for Natural Language Programming, Pseudo-Code Programming, and Flow Programming of AI Agents. arXiv:2405.06907.
+- Li, Xu, Mei, Hua, Rama, Raheja, Wang, Zhu, Zhang. AutoFlow: Automated Workflow Generation for Large Language Model Agents. arXiv:2407.12821.
 - Vaziri, Mandel, Spiess, Hirzel. PDL: A Declarative Prompt Programming Language. arXiv:2410.19135.
 - Prifti, De Meo, Provetti. Specifying AI-SDLC Processes: A Protocol Language for Human-Agent Boundaries. arXiv:2606.20615.
-- Nguyen, Tran. Verify-Gated Completion as Admission Control in a Governed Multi-Agent Runtime. arXiv:2605.17998.
-- Huang et al. Proof-or-Stop. arXiv:2607.14890. (Cited through Hua; not read.)
-- Hua. Beyond the Agent Harness: Boundary Criteria for Software-Factory Orchestration. arXiv:2611.06946.
-- Spec-Driven Development: From Code to Contract. arXiv:2602.00180.
+- Nguyen, Tran. Verify-Gated Completion as Admission Control in a Governed Multi-Agent Runtime: A Bounded Architecture Case Study. arXiv:2605.17998.
+- Huang, Hsia, Sun, Shi, Huang, White. Proof-or-Stop: Don't Trust the Agent, Trust the Evidence. Loop Engineering for Verifiable Evidence-Gated Lifecycle Control. arXiv:2607.14890. (Cited through Hua; not read.)
+- Hua. Beyond the Agent Harness: Boundary Criteria for Software-Factory Orchestration. A Single-Operator Case Study. arXiv:2611.06946.
+- Piskala. Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants. arXiv:2602.00180.

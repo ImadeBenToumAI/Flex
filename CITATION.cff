@@ -5,5 +5,6 @@ type: software
 authors:
   - family-names: Ben
     given-names: Imade
+    affiliation: "ToumAI Analytics; INSEA (Institut National de Statistique et d'Économie Appliquée), Rabat"
 license: MIT
 repository-code: "https://github.com/ImadeBenToumAI/Flex"
