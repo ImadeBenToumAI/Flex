@@ -1,0 +1,28 @@
+{
+  "title": "Flex: a delivery language for work done by coding agents",
+  "upload_type": "software",
+  "description": "<p>Flex is a small procedural language in which a deterministic skeleton (goal, proofs, phases, releases, sign-off tiers, finalisers) surrounds natural-language steps that a coding agent executes. A step is finished only when a check run outside the agent passes.</p><p>This record contains the draft grammar (30 keywords), a standalone prototype gate for the executable subset, the benchmark harness with its preregistrations, reports and every raw trial record, and the preprint draft.</p><p>Early research prototype. All experiments used one small local model on a handful of small tasks; the constructs specific to Flex (measured targets, phased releases, sign-off tiers) are designed and not implemented. See paper/CLAIMS.md for every figure with its conditions.</p><p>Developed by the author with two AI systems, Claude (Anthropic) and Codex (OpenAI), which are not authors. Neither company was involved or endorses this work.</p>",
+  "creators": [
+    {
+      "name": "Ben, Imade"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "coding agents",
+    "agentic software engineering",
+    "domain-specific language",
+    "verification",
+    "release gate",
+    "preregistered benchmark",
+    "negative results"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ImadeBenToumAI/Flex",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

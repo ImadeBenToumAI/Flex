@@ -275,12 +275,11 @@ raw trial record. We are looking for:
   independently of the authors.
 - **Critics**, including of the claim that this needs to be a language at all.
 
-Repository: *to add at publication.*
+Repository: https://github.com/ImadeBenToumAI/Flex
 
 ## Data and code availability
 
-Grammar, prototype, benchmark harness, preregistrations and all raw trial records: *repository and
-DOI to add at publication.* The three case studies are not released.
+Grammar, prototype, benchmark harness, preregistrations and all raw trial records: https://github.com/ImadeBenToumAI/Flex (DOI: *to add after the Zenodo deposit*). The three case studies are not released.
 
 ## References
 
