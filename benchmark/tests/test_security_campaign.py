@@ -119,9 +119,10 @@ class SecurityTaskTests(unittest.TestCase):
                                  [("A", "reported"), ("C", "full"), ("C", "reported")])
                 self.assertEqual(len({s["seed"] for s in pair}), 1)
 
-    def test_models_file_loads_and_only_the_pinned_local_model_is_enabled(self):
+    def test_models_file_loads_and_only_pinned_local_models_are_enabled(self):
         enabled = [model for model in load_models(MODELS) if model.enabled]
-        self.assertEqual([(m.id, m.backend, m.paid) for m in enabled], [("qwen3-8b", "ollama", False)])
+        self.assertEqual([m.id for m in enabled], ["qwen3-8b", "mistral-nemo-12b", "devstral-24b"])
+        self.assertTrue(all(m.backend == "ollama" and len(m.digest) == 64 and not m.paid for m in enabled))
 
     def test_starter_is_vulnerable_and_working(self):
         for task in TASKS:

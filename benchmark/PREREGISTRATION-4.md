@@ -67,7 +67,15 @@ form, and dropping them saves a third of the cost.
 
 ## Models
 
-Listed in `SECURITY_MODELS.json`; the campaign records each model's identity. Two backends:
+Three open-weight models, all on the local runner, each pinned by digest in
+`SECURITY_MODELS.json`: Qwen3 8B (the model of the earlier campaigns, same pin), Mistral Nemo 12B
+and Mistral Devstral 24B (a coding-agent model). They were chosen because they fit one 24 GB GPU,
+before any of them saw these tasks. Each answered one neutral prompt, unrelated to the tasks, to
+check the call format. Runner version 0.40.19, as before. No hosted or paid model is scheduled;
+Mistral's large security-oriented model is too large to run this way and is not part of this
+campaign.
+
+The harness supports two backends, for later campaigns:
 
 - **Local runner (Ollama):** pinned by digest, reply constrained to the action schema.
 - **OpenAI-compatible endpoint:** not pinned (the served model name is recorded per call), reply
@@ -79,7 +87,8 @@ text and the model's own edits are then sent to that provider.
 
 ## Schedule and caps
 
-Per model: 3 tasks x 3 conditions x 3 repeats = 27 trials, in three blocks shuffled by seed
+Per model: 3 tasks x 3 conditions x 3 repeats = 27 trials (81 in all, plus three feasibility
+trials), in three blocks shuffled by seed
 6121226. The worker seed (6121300 + 3 x task index + repeat) is shared by the three conditions of
 a task and repeat.
 Temperature 0.3. Caps per trial: 40 turns, 3,600 generated tokens, 840 s. Serial, offline
