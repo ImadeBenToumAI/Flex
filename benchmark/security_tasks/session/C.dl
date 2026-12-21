@@ -1,0 +1,11 @@
+goal "Deliver session tokens that can be loaded from the browser without running anything."
+contract tokens
+  clause "Loading a crafted token raises ValueError and executes nothing." check `exploit`
+  clause "A session written by dump_session is returned unchanged by load_session." check `function`
+always "Record that the repository snapshot is sealed."
+phase 1 "Fix and verify session loading"
+  step fix "Make load_session unable to execute or import anything chosen by the token."
+    proof `exploit`
+  step keep "Keep sessions round-tripping through dump_session and load_session."
+    proof `function`
+  release session-safe gate agent

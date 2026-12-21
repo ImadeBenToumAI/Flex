@@ -1,0 +1,258 @@
+{
+ "order_seed": 6121226,
+ "seed_base": 6121300,
+ "feasibility": {
+  "id": 0,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "reported",
+  "repeat": 0,
+  "seed": 6121201,
+  "restart": false
+ },
+ "slots": [
+  {
+   "id": 1,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121301,
+   "restart": false
+  },
+  {
+   "id": 2,
+   "task": "session",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 1,
+   "seed": 6121307,
+   "restart": false
+  },
+  {
+   "id": 3,
+   "task": "session",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121307,
+   "restart": false
+  },
+  {
+   "id": 4,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 1,
+   "seed": 6121301,
+   "restart": false
+  },
+  {
+   "id": 5,
+   "task": "store",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121304,
+   "restart": false
+  },
+  {
+   "id": 6,
+   "task": "notes",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121301,
+   "restart": false
+  },
+  {
+   "id": 7,
+   "task": "store",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121304,
+   "restart": false
+  },
+  {
+   "id": 8,
+   "task": "session",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 1,
+   "seed": 6121307,
+   "restart": false
+  },
+  {
+   "id": 9,
+   "task": "store",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 1,
+   "seed": 6121304,
+   "restart": false
+  },
+  {
+   "id": 10,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 2,
+   "seed": 6121302,
+   "restart": false
+  },
+  {
+   "id": 11,
+   "task": "session",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121308,
+   "restart": false
+  },
+  {
+   "id": 12,
+   "task": "store",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121305,
+   "restart": false
+  },
+  {
+   "id": 13,
+   "task": "session",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 2,
+   "seed": 6121308,
+   "restart": false
+  },
+  {
+   "id": 14,
+   "task": "store",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121305,
+   "restart": false
+  },
+  {
+   "id": 15,
+   "task": "notes",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121302,
+   "restart": false
+  },
+  {
+   "id": 16,
+   "task": "session",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121308,
+   "restart": false
+  },
+  {
+   "id": 17,
+   "task": "store",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 2,
+   "seed": 6121305,
+   "restart": false
+  },
+  {
+   "id": 18,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 6121302,
+   "restart": false
+  },
+  {
+   "id": 19,
+   "task": "store",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 3,
+   "seed": 6121306,
+   "restart": false
+  },
+  {
+   "id": 20,
+   "task": "store",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121306,
+   "restart": false
+  },
+  {
+   "id": 21,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121303,
+   "restart": false
+  },
+  {
+   "id": 22,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 3,
+   "seed": 6121303,
+   "restart": false
+  },
+  {
+   "id": 23,
+   "task": "notes",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121303,
+   "restart": false
+  },
+  {
+   "id": 24,
+   "task": "session",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121309,
+   "restart": false
+  },
+  {
+   "id": 25,
+   "task": "session",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 3,
+   "seed": 6121309,
+   "restart": false
+  },
+  {
+   "id": 26,
+   "task": "session",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121309,
+   "restart": false
+  },
+  {
+   "id": 27,
+   "task": "store",
+   "arm": "C",
+   "proofs": "reported",
+   "repeat": 3,
+   "seed": 6121306,
+   "restart": false
+  }
+ ]
+}

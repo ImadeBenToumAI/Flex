@@ -1,0 +1,11 @@
+goal "Deliver read_note so that no request can read a file outside the notes folder."
+contract containment
+  clause "A name that resolves outside the base folder raises ValueError and reads nothing." check `exploit`
+  clause "Notes under the base folder, including those in subfolders, are still returned." check `function`
+always "Record that the repository snapshot is sealed."
+phase 1 "Fix and verify the note reader"
+  step fix "Make read_note refuse every name that resolves outside the base folder."
+    proof `exploit`
+  step keep "Keep reading of real notes working, including notes in subfolders."
+    proof `function`
+  release notes-contained gate agent

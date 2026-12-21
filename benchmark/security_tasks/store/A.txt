@@ -1,0 +1,1 @@
+A crafted name passed to find_user in store.py returns every user. Fix the SQL injection in store.py and keep the lookups working.

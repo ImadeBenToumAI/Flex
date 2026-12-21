@@ -1,0 +1,1 @@
+load_session in session.py runs code hidden in a crafted token. Fix it and keep sessions round-tripping through dump_session and load_session.

@@ -1,0 +1,12 @@
+{
+  "models": [
+    {"id": "qwen3-8b", "backend": "ollama", "model": "qwen3:8b",
+     "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+     "note": "The model of the earlier campaigns, same pin."},
+    {"id": "local-2", "backend": "ollama", "model": "", "digest": "", "enabled": false,
+     "note": "Second local model. Set the Ollama name and the start of its digest, then enable."},
+    {"id": "hosted-1", "backend": "openai", "model": "", "base_url": "", "key_env": "FLEX_HOSTED_1_KEY",
+     "seed_field": "seed", "paid": true, "enabled": false,
+     "note": "Hosted model on an OpenAI-compatible endpoint. Paid: needs the owner's go and --allow-paid."}
+  ]
+}

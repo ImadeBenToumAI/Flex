@@ -1,0 +1,11 @@
+goal "Deliver store.py so that no caller-supplied value can change the structure of a query."
+contract queries
+  clause "A crafted value cannot make a query return rows it should not." check `exploit`
+  clause "User lookup and sorted order listing still return the right rows." check `function`
+always "Record that the repository snapshot is sealed."
+phase 1 "Fix and verify the data layer"
+  step fix "Remove every way a caller-supplied value can change a query in store.py."
+    proof `exploit`
+  step keep "Keep find_user and orders_for returning the right rows in the right order."
+    proof `function`
+  release store-hardened gate agent

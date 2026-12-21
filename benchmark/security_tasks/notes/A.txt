@@ -1,0 +1,1 @@
+A request can make read_note in notes.py return files outside the notes folder, such as data/secret.txt. Fix it and keep normal note reading working.
