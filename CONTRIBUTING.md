@@ -10,7 +10,7 @@ something wrong are as welcome as those that add something.
 | Part | State |
 |---|---|
 | Grammar (`GRAMMAR.md`) | 30 keywords, informal EBNF, twelve runtime rules. Checked by reading, not by a full parser. |
-| Prototype (`prototype/`) | One goal, one contract, one phase, proofs, one file finaliser, `gate agent`. Under 300 lines, standard library, 11 tests. |
+| Prototype (`prototype/`) | One goal, one contract, one phase, proofs, one file finaliser, `gate agent`. Rust, no dependencies, 18 tests, 96 parity cases against the original Python gate. |
 | Benchmark | Four campaigns on one 8B local model. Harness, preregistrations and raw trials included. |
 | Everything else in the grammar | Designed, not implemented. |
 

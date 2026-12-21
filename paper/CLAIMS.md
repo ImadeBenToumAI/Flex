@@ -80,7 +80,11 @@ ten trials.
 
 ## Other figures used in the drafts
 
-- Prototype: `delivery.py` + `grammar.py` = 264 lines; 11 tests.
+- Prototype, original Python (commit `f8a69b1`, tag `python-prototype`): `delivery.py` + `grammar.py` =
+  264 lines; 11 tests.
+- Prototype, Rust port (current `prototype/`): 1,527 lines in `src/`; 7 unit and 11 end-to-end
+  tests; 96 of 96 parity cases identical to the Python gate's recorded answers. Run on one Intel
+  Mac only. The experiments did not use either prototype: they ran on `benchmark/runtime`.
 - Open problems listed in the paper: 13.
 - Grammar: 30 keywords, 17 from the sketch, 13 added by the case studies; 12 runtime rules.
 

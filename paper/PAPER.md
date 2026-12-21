@@ -139,8 +139,9 @@ gates, `scope`, `state`, skills, routines, and every keyword added by the case s
 experiment below therefore tests proof-gated completion and runtime cleanup. It does not test the
 constructs that distinguish Flex from prior work.
 
-A standalone prototype of the same gate (under 300 lines of Python, standard library only, MIT)
-is released with this paper.
+A standalone prototype of the same gate is released with this paper (MIT). It was written in
+Python (264 lines, standard library only) and has since been ported to Rust with no dependencies
+(about 1,500 lines); the Python version remains in the repository history.
 
 ## 5. Experiment
 

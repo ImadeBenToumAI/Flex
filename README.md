@@ -23,11 +23,12 @@ relying on anything here.
 
 ## Try it in a minute
 
-Python 3.10 or later, standard library only (tested on 3.10, 3.11, 3.12, 3.14 and 3.15, on macOS).
+A Rust toolchain, no dependencies (tested on one Intel Mac so far). The example's own build and
+check scripts are Python, so the demo also needs `python3`.
 
 ```sh
 cd prototype
-python3 examples/demo.py
+cargo run --release --example demo
 ```
 
 The demo submits a stale release and is refused, rebuilds it and is accepted, and removes its
@@ -39,7 +40,8 @@ preview marker both times. To try the gate on your own repository, see
 | Path | What it is |
 |---|---|
 | [GRAMMAR.md](GRAMMAR.md) | The language: 30 keywords, informal EBNF, twelve rules a runtime must enforce |
-| [prototype/](prototype/) | A standalone release gate for the executable subset, under 300 lines, 11 tests |
+| [prototype/](prototype/) | A standalone release gate for the executable subset, in Rust with no dependencies, 18 tests. Ported from the original 264-line Python gate (tag `python-prototype`) and checked against it on 96 cases |
+| [RATTLE.md](RATTLE.md) | How a Rattle verification could sit under a Flex proof. Designed, not run |
 | [benchmark/](benchmark/) | The experiment harness, its preregistrations, reports and every raw trial record |
 | [paper/PAPER.md](paper/PAPER.md) | The preprint draft |
 | [paper/CLAIMS.md](paper/CLAIMS.md) | Every number we quote, with its model, task and sample size |

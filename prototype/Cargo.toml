@@ -1,0 +1,17 @@
+[package]
+name = "flex-gate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "The Flex prototype release gate. No dependencies."
+publish = false
+
+[lib]
+name = "flex_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "flex-gate"
+path = "src/main.rs"
+
+[dependencies]
