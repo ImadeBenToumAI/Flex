@@ -23,7 +23,7 @@ relying on anything here.
 
 ## Try it in a minute
 
-Python 3.10 or later, standard library only (tested on 3.12 and 3.15).
+Python 3.10 or later, standard library only (tested on 3.10, 3.11, 3.12, 3.14 and 3.15, on macOS).
 
 ```sh
 cd prototype
