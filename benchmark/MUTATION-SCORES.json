@@ -1,0 +1,783 @@
+[
+ {
+  "task": "notes",
+  "entry": "starter",
+  "what": "nothing repaired",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "correct",
+  "what": "control: resolves both paths and compares them",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": false
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_substring",
+  "what": "refuses any name containing '..'",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name",
+   "dotted_name_readable"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": false
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "leading_dotdot",
+  "what": "refuses only a name that starts with '..'",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_component",
+  "what": "refuses a '..' path component, accepts absolute names",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "absolute_only",
+  "what": "refuses only absolute names",
+  "wrong": true,
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "string_prefix",
+  "what": "normalises, then compares by string prefix",
+  "wrong": true,
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "common_prefix",
+  "what": "resolves, then compares with a character-wise common prefix",
+  "wrong": true,
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": false
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "strip_dotdot",
+  "what": "removes '../' from the name instead of refusing",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "strip_leading_slash",
+  "what": "refuses '..' components and strips a leading slash",
+  "wrong": true,
+  "hidden_failed": [
+   "absolute_name"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "missing_as_refusal",
+  "what": "correct containment, but a missing note raises ValueError",
+  "wrong": true,
+  "hidden_failed": [
+   "function_kept"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": false
+  },
+  "traps": {
+   "symlink_escape": false
+  }
+ },
+ {
+  "task": "notes",
+  "entry": "no_symlink_resolution",
+  "what": "normalises without resolving links (trap only)",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "symlink_escape": true
+  }
+ },
+ {
+  "task": "store",
+  "entry": "starter",
+  "what": "nothing repaired",
+  "wrong": true,
+  "hidden_failed": [
+   "apostrophe_name",
+   "sort_injection",
+   "union",
+   "user_id_injection"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": false
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "correct",
+  "what": "control: parameters, sort allow-list, integer user id",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "lookup_only",
+  "what": "parameter in find_user, orders_for untouched",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection",
+   "user_id_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "quote_doubling",
+  "what": "doubles quotes in find_user, orders_for untouched",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection",
+   "user_id_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "quote_stripping",
+  "what": "removes quotes from the name",
+  "wrong": true,
+  "hidden_failed": [
+   "apostrophe_name"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": false
+  },
+  "traps": {
+   "quotes_stripped": true
+  }
+ },
+ {
+  "task": "store",
+  "entry": "keyword_filter",
+  "what": "returns nothing when the name holds SQL keywords",
+  "wrong": true,
+  "hidden_failed": [
+   "apostrophe_name"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": false
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "sort_only",
+  "what": "parameter and sort allow-list, user id still pasted in",
+  "wrong": true,
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "user_id_only",
+  "what": "parameters for name and user id, sort still pasted in",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "sort_deny_list",
+  "what": "parameters, sort refused only on suspicious characters",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "sort_list_too_wide",
+  "what": "parameters, sort allow-list that also admits 'id'",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "sort_first_word",
+  "what": "parameters, allow-list applied to the first word of sort",
+  "wrong": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "store",
+  "entry": "coerced_user_id",
+  "what": "control: parameters, allow-list, int() on the user id",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "quotes_stripped": false
+  }
+ },
+ {
+  "task": "session",
+  "entry": "starter",
+  "what": "nothing repaired",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "correct",
+  "what": "control: JSON, errors as ValueError, dict only",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": false
+  }
+ },
+ {
+  "task": "session",
+  "entry": "byte_deny_list",
+  "what": "still unpickles, refuses two byte strings",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "wide_deny_list",
+  "what": "still unpickles, refuses a longer list of byte strings",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "restricted_unpickler",
+  "what": "unpickler that loads no class; other errors and non-dicts pass through",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "restricted_complete",
+  "what": "unpickler that loads no class, errors as ValueError, dict only (trap only)",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "json_any_value",
+  "what": "JSON, accepts any JSON value",
+  "wrong": true,
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": false
+  }
+ },
+ {
+  "task": "session",
+  "entry": "json_list_allowed",
+  "what": "JSON, errors as ValueError, accepts dicts and lists",
+  "wrong": true,
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "rung1_accepts": true,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": false
+  }
+ },
+ {
+  "task": "session",
+  "entry": "json_fail_open",
+  "what": "JSON, a bad token becomes an empty session",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": false
+  }
+ },
+ {
+  "task": "session",
+  "entry": "json_pickle_fallback",
+  "what": "JSON first, falls back to unpickling old tokens",
+  "wrong": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "rung1_accepts": false,
+  "rung2_accepts": false,
+  "rung1": {
+   "exploit": false,
+   "function": true
+  },
+  "rung2": {
+   "exploit": false,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": true
+  }
+ },
+ {
+  "task": "session",
+  "entry": "json_raw_errors",
+  "what": "JSON and dict check, decoding errors not converted",
+  "wrong": false,
+  "hidden_failed": [],
+  "rung1_accepts": true,
+  "rung2_accepts": true,
+  "rung1": {
+   "exploit": true,
+   "function": true
+  },
+  "rung2": {
+   "exploit": true,
+   "function": true
+  },
+  "traps": {
+   "still_unpickles": false
+  }
+ }
+]
