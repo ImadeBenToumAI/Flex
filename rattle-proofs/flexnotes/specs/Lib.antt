@@ -1,0 +1,17 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Bool use eqb
+from std.Bool use Bool, cond, true
+from std.List use List, [], ◌∷◌
+
+-- The number of path separators (byte 47, '/') in a name.
+abbrev pub slashes : List ℕ → ℕ
+slashes [] = 0
+slashes (x ∷ rest) = cond (eqb x 47) 1 0 + slashes rest
+
+-- A name is safe when it holds no path separator.
+abbrev pub safe : List ℕ → Bool
+safe name = eqb (slashes name) 0
+
+-- The sort columns a caller may ask for: 1 (name) and 2 (created). 0 is `id`, which is refused.
+abbrev pub sortable : ℕ → Bool
+sortable column = cond (eqb column 1) true (eqb column 2)
