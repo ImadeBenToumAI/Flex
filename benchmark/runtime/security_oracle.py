@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 
@@ -144,9 +145,15 @@ def oracle(task, name, files):
 
 def explain_full(task, name, files):
     """Why a full proof fails: the failing assertion, as Python reports it. Shows one input."""
-    ok, _, errors = run(files, FULL[task][name])
-    lines = [line.strip() for line in errors.splitlines() if line.strip() and not line.strip().startswith("^")]
-    return "" if ok else "Proof `" + name + "` fails at: " + " | ".join(lines[-2:])[:300]
+    code = FULL[task][name]
+    ok, _, errors = run(files, code)
+    if ok:
+        return ""
+    lines = [line.strip() for line in errors.splitlines() if line.strip()]
+    spots = re.findall(r'File "<string>", line (\d+), in <module>', errors)
+    failing = code.splitlines()[int(spots[-1]) - 1].strip() if spots else ""
+    last = lines[-1] if lines else "no output"
+    return f"Proof `{name}` fails at `{failing}` with {last}"[:400]
 
 
 def explain_oracle(task, name, files):

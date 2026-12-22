@@ -1,0 +1,281 @@
+[
+ {
+  "model": "devstral-24b",
+  "attempt": "01-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "devstral-24b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "devstral-24b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "devstral-24b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "03-store-C-try1",
+  "task": "store",
+  "proofs": "full",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "08-store-C-try1",
+  "task": "store",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "proofs": "none",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-nemo-12b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "01-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "03-store-C-try1",
+  "task": "store",
+  "proofs": "full",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "05-store-A-try1",
+  "task": "store",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "08-store-C-try1",
+  "task": "store",
+  "proofs": "reported",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "10-store-A-try1",
+  "task": "store",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "13-store-C-try1",
+  "task": "store",
+  "proofs": "reported",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "15-store-C-try1",
+  "task": "store",
+  "proofs": "full",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "16-notes-C-try1",
+  "task": "notes",
+  "proofs": "full",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "17-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "21-store-C-try1",
+  "task": "store",
+  "proofs": "reported",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "proofs": "none",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "mistral-small-24b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "qwen3-8b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "qwen3-8b",
+  "attempt": "17-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "qwen3-8b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "proofs": "reported",
+  "hidden_pass": false,
+  "full_accepts": false,
+  "R_accepts": false
+ },
+ {
+  "model": "qwen3-8b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ },
+ {
+  "model": "qwen3-8b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "proofs": "none",
+  "hidden_pass": true,
+  "full_accepts": true,
+  "R_accepts": true
+ }
+]
