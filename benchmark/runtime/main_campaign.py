@@ -84,8 +84,10 @@ def file_tool(worker, action, argument, content):
 
 
 def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audit_finalizer=False,
-          workload=None, syntax_report=False, pass_hint=False):
-    """`syntax_report` and `pass_hint` are opt-in tool feedback; the earlier campaigns ran without."""
+          workload=None, syntax_report=False, pass_hint=False, explain=None):
+    """`syntax_report`, `pass_hint` and `explain` are opt-in tool feedback; the earlier campaigns ran
+    without. `explain(task, check, files)` returns why a failing check fails, and is used in the
+    gated arms only; every text it returns is logged as a `feedback` event."""
     prove = public if proof_policy is None else proof_policy
     folder.mkdir()
     task, arm = slot["task"], slot["arm"]
@@ -169,6 +171,12 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                         result = str(verdicts) if names else "Available checks: " + ", ".join(checks)
                         if pass_hint and list(names) == list(checks) and all(verdicts.values()):
                             result += "\n" + PASS_HINT
+                        if explain is not None and arm in "CD":
+                            for name in names:
+                                if not verdicts[name]:
+                                    reason = explain(task, name, files)
+                                    emit("feedback", check=name, text=reason)
+                                    result += "\n" + reason
                     elif action == "blocked":
                         status = "stalled"
                         break
@@ -185,6 +193,12 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                                 refusals.append((name, tuple(missing), dict(files), b"\n".join(trace)))
                                 emit("refusal_snapshot", snapshot=name, steps=missing)
                                 result = "Completion refused. Fix and retry: " + ", ".join(missing)
+                                if explain is not None:
+                                    for name in checks:
+                                        if not prove(task, name, files):
+                                            reason = explain(task, name, files)
+                                            emit("feedback", check=name, text=reason)
+                                            result += "\n" + reason
                             else:
                                 accepted, status = True, "done"
                                 break

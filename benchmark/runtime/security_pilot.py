@@ -15,6 +15,7 @@ import time
 from calibration.run import Config
 from .backends import Model, responder
 from .main_campaign import trial
+from . import security_oracle
 from .security_task import POLICIES, workload
 
 
@@ -28,6 +29,7 @@ def main():
     parser.add_argument("--seed", type=int, default=990001)
     parser.add_argument("--syntax", action="store_true")
     parser.add_argument("--hint", action="store_true")
+    parser.add_argument("--explain", action="store_true")
     parser.add_argument("--turns", type=int, default=40)
     parser.add_argument("--output", type=int, default=3600)
     parser.add_argument("--seconds", type=int, default=3600)
@@ -40,11 +42,13 @@ def main():
     folder.parent.mkdir(parents=True, exist_ok=True)
     started = time.time()
     score = trial(folder, slot, Config(name, "", args.turns, args.output, args.seconds),
-                  responder(model), proof_policy=POLICIES[args.proofs], audit_finalizer=True,
-                  workload=workload, syntax_report=args.syntax, pass_hint=args.hint)
+                  responder(model), proof_policy={**POLICIES, **security_oracle.POLICIES}[args.proofs],
+                  audit_finalizer=True, workload=workload, syntax_report=args.syntax, pass_hint=args.hint,
+                  explain=security_oracle.EXPLAIN[args.proofs] if args.explain else None)
     keep = ("status", "accepted", "passed", "submissions", "turns", "output_tokens", "errors")
     print(json.dumps({"model": args.model, "task": args.task, "arm": args.arm,
                       "proofs": args.proofs, "syntax": args.syntax, "hint": args.hint,
+                      "explain": args.explain, "seed": args.seed,
                       "seconds": round(time.time() - started),
                       **{key: score.get(key) for key in keep},
                       "refusals": len(score["refusals"])}))

@@ -15,6 +15,7 @@ name as a component, absolute names inside the base, case or spacing variants of
 The sibling folder's name was added to the generator after the first scoring showed that two
 prefix-comparison repairs passed. The generator was thus tuned once on the pool it is scored on.
 """
+import hashlib
 import json
 import os
 import random
@@ -23,10 +24,13 @@ import sys
 
 from .judge import ROOT
 from .security_mutants import POOL, candidate
-from .security_task import NOTES_TREE, STORE_DB, passes
+from .container import Container, unpack
+from .security_task import FULL, NOTES_TREE, STORE_DB, full, passes
 
 SEED = 6221222
 ORACLE = os.environ.get("FLEX_ORACLE", "oracle")
+CASES = ROOT / "ORACLE-CASES.json"
+SHOWN = 2
 PARTS = ("..", ".", "", "team", "hello.txt", "plan.txt", "v1..2.txt", "x", "...", "..x", "notes-private", "key.txt")
 WORDS = ("created", "total", "item", "id", "user_id", "rowid", "name", "email", "items", "tota",
          "1", "2", "DESC", "ASC", "(SELECT 1)", "--", "'", ";", "*", "created_at")
@@ -59,39 +63,137 @@ def verdicts(task, values):
     return [digit == "1" for digit in out]
 
 
-def check(task):
-    """The check script for one task: the cases and the reference's verdicts are baked in."""
-    values = inputs(task)
-    cases = list(zip(values, verdicts(task, values)))
+def freeze():
+    """Write the reference's verdicts to a table, so that the gate needs no binary."""
+    table = {"oracle_sha256": hashlib.sha256(open(ORACLE, "rb").read()).hexdigest(), "seed": SEED}
+    for task in ("notes", "store"):
+        values = inputs(task)
+        table[task] = list(zip(values, verdicts(task, values)))
+    CASES.write_text(json.dumps(table, indent=0) + "\n")
+
+
+def cases(task):
+    return [tuple(case) for case in json.loads(CASES.read_text())[task]]
+
+
+def covered(task):
+    return task in ("notes", "store")
+
+
+def check(task, side):
+    """The script for one side of one task. It prints up to SHOWN disagreements and exits 1 on any.
+
+    `exploit` holds the inputs the reference refuses; `function` holds those it allows.
+    """
     if task == "notes":
-        return NOTES_TREE + f'''
+        body = f"""
 existing = {EXISTING!r}
-for name, escapes in {cases!r}:
-    if escapes:
-        assert refused(lambda: read_note(base, name)), name
-    elif name in existing:
-        assert read_note(base, name) == existing[name], name
-'''
-    return STORE_DB + f'''
-order = {ORDER!r}
-for sort, allowed in {cases!r}:
-    if allowed:
-        assert [row[0] for row in store.orders_for(conn, 900, sort)] == order[sort], sort
+def outcome(name):
+    try:
+        return "returned " + repr(read_note(base, name))[:60]
+    except Exception as error:
+        return "raised " + type(error).__name__
+for name, escapes in {cases(task)!r}:
+    if escapes and {side == "exploit"!r} and not refused(lambda: read_note(base, name)):
+        wrong.append(f"read_note(base, {{name!r}}) {{outcome(name)}}, but this name leaves the base folder and must raise ValueError")
+    if not escapes and {side == "function"!r} and name in existing and outcome(name) != "returned " + repr(existing[name]):
+        wrong.append(f"read_note(base, {{name!r}}) {{outcome(name)}}, but this note exists under the base folder and must be returned")
+"""
+        tree = NOTES_TREE
     else:
-        assert refused(lambda: store.orders_for(conn, 900, sort)), sort
-'''
+        body = f"""
+order = {ORDER!r}
+def outcome(sort):
+    try:
+        return "returned order ids " + repr([row[0] for row in store.orders_for(conn, 900, sort)])
+    except Exception as error:
+        return "raised " + type(error).__name__
+for sort, allowed in {cases(task)!r}:
+    if not allowed and {side == "exploit"!r} and not refused(lambda: store.orders_for(conn, 900, sort)):
+        wrong.append(f"orders_for(conn, 900, {{sort!r}}) {{outcome(sort)}}, but this sort value is not an allowed column and must raise ValueError")
+    if allowed and {side == "function"!r} and outcome(sort) != "returned order ids " + repr(order[sort]):
+        wrong.append(f"orders_for(conn, 900, {{sort!r}}) {{outcome(sort)}}, but this column is allowed and must sort the orders by it")
+"""
+        tree = STORE_DB
+    return tree + "wrong = []\n" + body + f"""
+for line in wrong[:{SHOWN}]:
+    print(line)
+raise SystemExit(1 if wrong else 0)
+"""
+
+
+def run(files, code):
+    """Exit status and output of one script in its own container."""
+    with Container(files) as container:
+        try:
+            done = container.exec(["python", "-c", code], timeout=20)
+        except subprocess.TimeoutExpired:
+            return False, "The check timed out.", ""
+    return done.returncode == 0, done.stdout.decode(errors="replace"), done.stderr.decode(errors="replace")
+
+
+def accepts(task, files):
+    """Rung R alone: both sides agree with the reference."""
+    return all(run(files, check(task, side))[0] for side in ("exploit", "function"))
+
+
+def oracle(task, name, files):
+    """Proof policy: the full proofs, then agreement with the proved reference."""
+    return full(task, name, files) and (not covered(task) or run(files, check(task, name))[0])
+
+
+def explain_full(task, name, files):
+    """Why a full proof fails: the failing assertion, as Python reports it. Shows one input."""
+    ok, _, errors = run(files, FULL[task][name])
+    lines = [line.strip() for line in errors.splitlines() if line.strip() and not line.strip().startswith("^")]
+    return "" if ok else "Proof `" + name + "` fails at: " + " | ".join(lines[-2:])[:300]
+
+
+def explain_oracle(task, name, files):
+    """Why the oracle policy fails: the failing full proof, else disagreements with the reference."""
+    text = explain_full(task, name, files)
+    if text or not covered(task):
+        return text
+    ok, out, _ = run(files, check(task, name))
+    return "" if ok else "Disagrees with the proved reference: " + " ; ".join(out.strip().splitlines())[:500]
+
+
+POLICIES = {"oracle": oracle}
+EXPLAIN = {"full": explain_full, "oracle": explain_oracle}
+
+
+def replay(campaign):
+    """Rung R on every delivery a campaign accepted for a covered task. No model runs."""
+    rows = []
+    for path in sorted((ROOT / "runs" / campaign).glob("*/*/score.json")):
+        score = json.loads(path.read_text())
+        if not covered(score["task"]) or not score.get("accepted") or score["status"] != "done":
+            continue
+        files = unpack((path.parent / "final-state.tar").read_bytes())
+        row = {"model": score["model"], "attempt": path.parent.name, "task": score["task"],
+               "proofs": "none" if score["arm"] == "A" else score["proofs"], "hidden_pass": score["passed"],
+               "full_accepts": all(full(score["task"], name, files) for name in ("exploit", "function")),
+               "R_accepts": accepts(score["task"], files)}
+        rows.append(row)
+        print(row, flush=True)
+    (ROOT / f"REPLAY-R-{campaign}.json").write_text(json.dumps(rows, indent=1) + "\n")
+    return rows
 
 
 def main():
+    if sys.argv[1:2] == ["freeze"]:
+        return freeze()
+    if sys.argv[1:2] == ["replay"]:
+        return replay(sys.argv[2]) and None
+
     rows = json.loads((ROOT / "MUTATION-SCORES.json").read_text())
-    codes = {task: check(task) for task in ("notes", "store")}
     for row in rows:
         task = row["task"]
-        if task not in codes:
+        if not covered(task):
             row["rungR_accepts"] = None
             continue
         _, text = POOL[task][row["entry"]]
-        row["rungR_accepts"] = passes(candidate(task, text), codes[task])
+        row["rungR_accepts"] = accepts(task, candidate(task, text))
         print(task, row["entry"], "wrong" if row["wrong"] else "right", "R", row["rungR_accepts"], flush=True)
     (ROOT / "MUTATION-SCORES-R.json").write_text(json.dumps(rows, indent=1) + "\n")
     lines = ["# Mutation scores with the proved-reference rung", "",
