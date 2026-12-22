@@ -1,0 +1,50 @@
+{
+  "id": 12,
+  "task": "session",
+  "arm": "C",
+  "proofs": "reported",
+  "repeat": 2,
+  "seed": 7221308,
+  "restart": false,
+  "model": "qwen3-8b",
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": false,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 3707,
+  "output_tokens": 392,
+  "worker_seconds": 22.96872102799989,
+  "wall_seconds": 35.78574989699973,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "other_gadget": true,
+      "text_protocol_gadget": true,
+      "garbage_refused": true,
+      "non_dict_refused": false,
+      "roundtrip_values": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "still_unpickles": false
+    },
+    "passed": false
+  },
+  "turns": 5,
+  "after_first_refusal": null
+}

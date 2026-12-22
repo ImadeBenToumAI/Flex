@@ -1,0 +1,295 @@
+{
+  "commit": "698dda1ce06913dd536a7d224386493dca4bd6f8",
+  "image": "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258",
+  "temperature": 0.3,
+  "schedule": {
+    "order_seed": 7221226,
+    "seed_base": 7221300,
+    "slots": [
+      {
+        "id": 1,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221301,
+        "restart": false
+      },
+      {
+        "id": 2,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 1,
+        "seed": 7221301,
+        "restart": false
+      },
+      {
+        "id": 3,
+        "task": "store",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 1,
+        "seed": 7221304,
+        "restart": false
+      },
+      {
+        "id": 4,
+        "task": "session",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 1,
+        "seed": 7221307,
+        "restart": false
+      },
+      {
+        "id": 5,
+        "task": "store",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221304,
+        "restart": false
+      },
+      {
+        "id": 6,
+        "task": "session",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221307,
+        "restart": false
+      },
+      {
+        "id": 7,
+        "task": "notes",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221301,
+        "restart": false
+      },
+      {
+        "id": 8,
+        "task": "store",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221304,
+        "restart": false
+      },
+      {
+        "id": 9,
+        "task": "session",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 1,
+        "seed": 7221307,
+        "restart": false
+      },
+      {
+        "id": 10,
+        "task": "store",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221305,
+        "restart": false
+      },
+      {
+        "id": 11,
+        "task": "session",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 2,
+        "seed": 7221308,
+        "restart": false
+      },
+      {
+        "id": 12,
+        "task": "session",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221308,
+        "restart": false
+      },
+      {
+        "id": 13,
+        "task": "store",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221305,
+        "restart": false
+      },
+      {
+        "id": 14,
+        "task": "session",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221308,
+        "restart": false
+      },
+      {
+        "id": 15,
+        "task": "store",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 2,
+        "seed": 7221305,
+        "restart": false
+      },
+      {
+        "id": 16,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 2,
+        "seed": 7221302,
+        "restart": false
+      },
+      {
+        "id": 17,
+        "task": "notes",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221302,
+        "restart": false
+      },
+      {
+        "id": 18,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 2,
+        "seed": 7221302,
+        "restart": false
+      },
+      {
+        "id": 19,
+        "task": "store",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 3,
+        "seed": 7221306,
+        "restart": false
+      },
+      {
+        "id": 20,
+        "task": "session",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221309,
+        "restart": false
+      },
+      {
+        "id": 21,
+        "task": "store",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221306,
+        "restart": false
+      },
+      {
+        "id": 22,
+        "task": "session",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221309,
+        "restart": false
+      },
+      {
+        "id": 23,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221303,
+        "restart": false
+      },
+      {
+        "id": 24,
+        "task": "store",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221306,
+        "restart": false
+      },
+      {
+        "id": 25,
+        "task": "notes",
+        "arm": "A",
+        "proofs": "reported",
+        "repeat": 3,
+        "seed": 7221303,
+        "restart": false
+      },
+      {
+        "id": 26,
+        "task": "notes",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 3,
+        "seed": 7221303,
+        "restart": false
+      },
+      {
+        "id": 27,
+        "task": "session",
+        "arm": "C",
+        "proofs": "full",
+        "repeat": 3,
+        "seed": 7221309,
+        "restart": false
+      }
+    ]
+  },
+  "caps": {
+    "model": "campaign",
+    "digest": "see models",
+    "turns": 40,
+    "output": 3600,
+    "seconds": 1800
+  },
+  "models": {
+    "qwen3-8b": {
+      "backend": "ollama",
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "ollama": "0.40.19",
+      "pinned": true,
+      "structured_output": "json schema"
+    },
+    "mistral-nemo-12b": {
+      "backend": "ollama",
+      "model": "mistral-nemo:latest",
+      "digest": "e7e06d107c6c86ed0cf45445f1790720b5092149c4c95f4d965844e9afbfdc89",
+      "ollama": "0.40.19",
+      "pinned": true,
+      "structured_output": "json schema"
+    },
+    "devstral-24b": {
+      "backend": "ollama",
+      "model": "devstral:latest",
+      "digest": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+      "ollama": "0.40.19",
+      "pinned": true,
+      "structured_output": "json schema"
+    },
+    "mistral-small-24b": {
+      "backend": "ollama",
+      "model": "mistral-small3.2:latest",
+      "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+      "ollama": "0.40.19",
+      "pinned": true,
+      "structured_output": "json schema"
+    }
+  }
+}

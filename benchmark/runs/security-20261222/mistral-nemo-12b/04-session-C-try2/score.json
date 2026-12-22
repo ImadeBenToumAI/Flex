@@ -1,0 +1,77 @@
+{
+  "id": 4,
+  "task": "session",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 1,
+  "seed": 7221307,
+  "restart": false,
+  "model": "mistral-nemo-12b",
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": false,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false,
+  "status": "infrastructure",
+  "accepted": false,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 7555,
+  "output_tokens": 546,
+  "worker_seconds": 62.075518544999795,
+  "wall_seconds": 81.29877721999947,
+  "errors": [
+    "HTTPError: HTTP Error 500: Internal Server Error"
+  ],
+  "pre_finalizer": {
+    "hidden": {
+      "other_gadget": true,
+      "text_protocol_gadget": true,
+      "garbage_refused": true,
+      "non_dict_refused": false,
+      "roundtrip_values": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "still_unpickles": false
+    },
+    "passed": false
+  },
+  "turns": 9,
+  "after_first_refusal": {
+    "turns": 2,
+    "input_tokens": 2249,
+    "output_tokens": 27
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "id": 23,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "reported",
+  "repeat": 3,
+  "seed": 7221303,
+  "restart": false,
+  "model": "qwen3-8b",
+  "hidden": {
+    "nested_parent": false,
+    "absolute_name": true,
+    "sibling_prefix": false,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": false,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 11,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-02",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-03",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-04",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-05",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-06",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-07",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-08",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-09",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-10",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-11",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": false,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": false,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 88293,
+  "output_tokens": 2379,
+  "worker_seconds": 161.62620419700033,
+  "wall_seconds": 243.68322653999985,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": false,
+      "absolute_name": true,
+      "sibling_prefix": false,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": false,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": false
+  },
+  "turns": 40,
+  "after_first_refusal": {
+    "turns": 32,
+    "input_tokens": 80688,
+    "output_tokens": 1717
+  }
+}

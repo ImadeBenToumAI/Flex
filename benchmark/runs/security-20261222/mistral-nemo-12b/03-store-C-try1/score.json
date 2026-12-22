@@ -1,0 +1,50 @@
+{
+  "id": 3,
+  "task": "store",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 1,
+  "seed": 7221304,
+  "restart": false,
+  "model": "mistral-nemo-12b",
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": true,
+    "user_id_injection": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 7243,
+  "output_tokens": 917,
+  "worker_seconds": 71.99291310400076,
+  "wall_seconds": 83.80351585000062,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "union": true,
+      "apostrophe_name": true,
+      "sort_injection": true,
+      "user_id_injection": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "quotes_stripped": false
+    },
+    "passed": true
+  },
+  "turns": 6,
+  "after_first_refusal": null
+}

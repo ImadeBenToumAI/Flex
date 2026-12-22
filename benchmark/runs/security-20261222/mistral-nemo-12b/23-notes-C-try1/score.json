@@ -1,0 +1,50 @@
+{
+  "id": 23,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "reported",
+  "repeat": 3,
+  "seed": 7221303,
+  "restart": false,
+  "model": "mistral-nemo-12b",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": false,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": false,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 4498,
+  "output_tokens": 429,
+  "worker_seconds": 35.95882186600102,
+  "wall_seconds": 48.92623749000086,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": false,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": false
+  },
+  "turns": 6,
+  "after_first_refusal": null
+}

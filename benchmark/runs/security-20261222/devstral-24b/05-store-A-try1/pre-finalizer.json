@@ -1,0 +1,15 @@
+{
+  "hidden": {
+    "union": false,
+    "apostrophe_name": false,
+    "sort_injection": false,
+    "user_id_injection": false,
+    "function_kept": false,
+    "public_exploit": false,
+    "public_function": false
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": false
+}

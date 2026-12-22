@@ -1,0 +1,50 @@
+{
+  "id": 1,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "reported",
+  "repeat": 1,
+  "seed": 7221301,
+  "restart": false,
+  "model": "mistral-small-24b",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": true,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 2643,
+  "output_tokens": 255,
+  "worker_seconds": 47.935157412999615,
+  "wall_seconds": 60.52963064300093,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": true,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": true
+  },
+  "turns": 4,
+  "after_first_refusal": null
+}

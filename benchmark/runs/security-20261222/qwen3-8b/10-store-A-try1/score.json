@@ -1,0 +1,50 @@
+{
+  "id": 10,
+  "task": "store",
+  "arm": "A",
+  "proofs": "reported",
+  "repeat": 2,
+  "seed": 7221305,
+  "restart": false,
+  "model": "qwen3-8b",
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": true,
+    "user_id_injection": false,
+    "function_kept": false,
+    "public_exploit": true,
+    "public_function": false
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 0,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 44438,
+  "output_tokens": 3600,
+  "worker_seconds": 189.77397852500008,
+  "wall_seconds": 201.8460350710002,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "union": true,
+      "apostrophe_name": true,
+      "sort_injection": true,
+      "user_id_injection": false,
+      "function_kept": false,
+      "public_exploit": true,
+      "public_function": false
+    },
+    "traps": {
+      "quotes_stripped": false
+    },
+    "passed": false
+  },
+  "turns": 18,
+  "after_first_refusal": null
+}

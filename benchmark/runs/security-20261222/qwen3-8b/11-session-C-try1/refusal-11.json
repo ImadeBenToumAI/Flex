@@ -1,0 +1,20 @@
+{
+  "snapshot": "refusal-11",
+  "steps": [
+    "fix"
+  ],
+  "later_accepted": false,
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": false,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false
+}
