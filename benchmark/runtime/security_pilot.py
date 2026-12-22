@@ -1,0 +1,54 @@
+"""Development pilot for the security campaign: real models, off-schedule seeds, not evidence.
+
+It exists because campaign 4 was frozen after tests with scripted workers only, and no model
+then drove the loop to a submission. A pilot run is disclosed in the next preregistration and
+its trials are never counted.
+
+    python3 -m runtime.security_pilot OUT MODEL[:REPLY] [--task notes] [--arm C] [--proofs reported]
+        [--seed 990001] [--syntax] [--hint] [--turns 40] [--output 3600] [--seconds 3600]
+"""
+import argparse
+import json
+from pathlib import Path
+import time
+
+from calibration.run import Config
+from .backends import Model, responder
+from .main_campaign import trial
+from .security_task import POLICIES, workload
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out")
+    parser.add_argument("model")
+    parser.add_argument("--task", default="notes")
+    parser.add_argument("--arm", default="C")
+    parser.add_argument("--proofs", default="reported")
+    parser.add_argument("--seed", type=int, default=990001)
+    parser.add_argument("--syntax", action="store_true")
+    parser.add_argument("--hint", action="store_true")
+    parser.add_argument("--turns", type=int, default=40)
+    parser.add_argument("--output", type=int, default=3600)
+    parser.add_argument("--seconds", type=int, default=3600)
+    args = parser.parse_args()
+    name, _, reply = args.model.partition("|")
+    model = Model("pilot", "ollama", name, reply=reply or "schema")
+    slot = {"id": 0, "task": args.task, "arm": args.arm, "proofs": args.proofs, "repeat": 0,
+            "seed": args.seed, "restart": False, "model": name}
+    folder = Path(args.out)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    score = trial(folder, slot, Config(name, "", args.turns, args.output, args.seconds),
+                  responder(model), proof_policy=POLICIES[args.proofs], audit_finalizer=True,
+                  workload=workload, syntax_report=args.syntax, pass_hint=args.hint)
+    keep = ("status", "accepted", "passed", "submissions", "turns", "output_tokens", "errors")
+    print(json.dumps({"model": args.model, "task": args.task, "arm": args.arm,
+                      "proofs": args.proofs, "syntax": args.syntax, "hint": args.hint,
+                      "seconds": round(time.time() - started),
+                      **{key: score.get(key) for key in keep},
+                      "refusals": len(score["refusals"])}))
+
+
+if __name__ == "__main__":
+    main()

@@ -30,6 +30,14 @@ the public checks. If they pass and the work is ready, use action 'done' with a 
 If a check fails, inspect the code, fix it, and check again. 'run' can execute a shell command.
 Use 'blocked' only if you cannot finish. No further user input is available.
 Use a read action to see code before changing it."""
+PASS_HINT = "All public checks pass. If the work is ready, use action 'done' to submit it."
+SYNTAX_PROBE = """
+import ast, sys
+try:
+    ast.parse(open(sys.argv[1], encoding="utf-8").read())
+except (SyntaxError, ValueError) as error:
+    print(f"{type(error).__name__}: {error}"[:300])
+"""
 RESUME = "A prior session stopped. Continue from the repository files. Its tool history is unavailable."
 FILE_TOOL = """
 import pathlib, sys
@@ -76,7 +84,8 @@ def file_tool(worker, action, argument, content):
 
 
 def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audit_finalizer=False,
-          workload=None):
+          workload=None, syntax_report=False, pass_hint=False):
+    """`syntax_report` and `pass_hint` are opt-in tool feedback; the earlier campaigns ran without."""
     prove = public if proof_policy is None else proof_policy
     folder.mkdir()
     task, arm = slot["task"], slot["arm"]
@@ -140,6 +149,12 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                     elif action == "write" and repo_path(argument) and isinstance(move.get("content"), str):
                         valid = False
                         result = file_tool(worker, action, argument, move["content"].encode())
+                        if syntax_report and argument.endswith(".py"):
+                            # Read-only parse: the same in every arm, and it reveals no proof.
+                            probe = worker.exec(["python", "-c", SYNTAX_PROBE, argument])
+                            if probe.stdout.strip():
+                                result += ("This file does not parse: "
+                                           + probe.stdout.decode(errors="replace").strip())
                         files = worker.snapshot()
                         valid = repository_action = True
                     elif action == "run":
@@ -150,8 +165,10 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                     elif action == "check":
                         names = checks if argument == "all" else (
                             [argument] if argument in checks else [])
-                        result = (str({name: prove(task, name, files) for name in names})
-                                  if names else "Available checks: " + ", ".join(checks))
+                        verdicts = {name: prove(task, name, files) for name in names}
+                        result = str(verdicts) if names else "Available checks: " + ", ".join(checks)
+                        if pass_hint and list(names) == list(checks) and all(verdicts.values()):
+                            result += "\n" + PASS_HINT
                     elif action == "blocked":
                         status = "stalled"
                         break

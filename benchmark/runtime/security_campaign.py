@@ -1,11 +1,14 @@
-"""Run the frozen multi-model security patching campaign (PREREGISTRATION-4.md).
+"""Run the frozen multi-model security patching campaign (PREREGISTRATION-5.md).
 
     python3 -m runtime.security_campaign --plan
     python3 -m runtime.security_campaign --campaign NAME [--model ID ...] [--allow-paid]
 
-Each enabled model in SECURITY_MODELS.json gets one feasibility trial, then the same schedule:
-three tasks, arm A (plain request) against arm C (Flex program with the proof gate), three
-paired repeats. Results are kept per model and never pooled across models.
+Each enabled model in SECURITY_MODELS.json runs the same schedule: three tasks, arm A (plain
+request) against arm C (Flex program with the proof gate, under two proof policies), three
+repeats. There is no feasibility gate: a trial that ends on its budget is an outcome and is
+counted. Results are kept per model and never pooled across models.
+
+Campaign 4 ran an earlier version of this file (commit 8873fa4) and produced no scheduled trial.
 """
 import argparse
 from dataclasses import asdict, replace
@@ -28,18 +31,17 @@ from .security_task import POLICIES, TASKS, workload
 
 MODELS = ROOT / "SECURITY_MODELS.json"
 FROZEN = ROOT / "SECURITY_SCHEDULE.json"
-ORDER_SEED = 6121226
-SEED_BASE = 6121300
+ORDER_SEED = 7221226
+SEED_BASE = 7221300
+SECONDS = 1800
 REPEATS = 3
 # A: plain request, no gate. C-reported: Flex program, gate proofs test the reported exploit.
 # C-full: the same program, gate proofs test every class of the requirement.
 CONDITIONS = (("A", "reported"), ("C", "reported"), ("C", "full"))
 LABEL = {("A", "reported"): "A", ("C", "reported"): "C-reported", ("C", "full"): "C-full"}
-FROZEN_PATHS = ("PREREGISTRATION-4.md", "SECURITY_MODELS.json", "SECURITY_SCHEDULE.json",
+FROZEN_PATHS = ("PREREGISTRATION-5.md", "SECURITY_MODELS.json", "SECURITY_SCHEDULE.json",
                 "security_tasks", "runtime/security_task.py", "runtime/security_campaign.py",
-                "runtime/backends.py")
-FEASIBILITY = {"id": 0, "task": "notes", "arm": "C", "proofs": "reported", "repeat": 0,
-               "seed": 6121201, "restart": False}
+                "runtime/backends.py", "runtime/main_campaign.py", "calibration/run.py")
 
 
 def schedule():
@@ -53,8 +55,7 @@ def schedule():
                           "repeat": repeat,
                           "seed": SEED_BASE + TASKS.index(task) * REPEATS + repeat,
                           "restart": False})
-    return {"order_seed": ORDER_SEED, "seed_base": SEED_BASE,
-            "feasibility": FEASIBILITY, "slots": slots}
+    return {"order_seed": ORDER_SEED, "seed_base": SEED_BASE, "slots": slots}
 
 
 def ready(folder, model):
@@ -89,7 +90,7 @@ def run_slot(folder, slot, config, model, respond=None):
             ready(folder, model)
         score = trial(path, slot, config, respond, proof_policy=POLICIES[slot["proofs"]],
                       audit_finalizer=True,
-                      workload=workload)
+                      workload=workload, syntax_report=True, pass_hint=True)
         log_event(folder, "trial_terminal", attempt=path.name, status=score["status"],
                   accepted=score["accepted"], passed=score["passed"],
                   refusals=len(score["refusals"]), infrastructure=not usable(score),
@@ -111,6 +112,7 @@ def summarize(scores):
         table[arm] = {
             "scorable": len(rows),
             "declared_done": len(accepted),
+            "budget": sum(score["status"] == "budget" for score in rows),
             "passed": sum(bool(score["passed"]) for score in rows),
             "done_but_wrong": sum(not score["passed"] for score in accepted),
             "submissions": sum(score["submissions"] for score in rows),
@@ -133,7 +135,7 @@ def reading(table):
 def report(folder, metadata, results):
     lines = ["# Security patching on several models", "",
              "Tasks, public proofs, hidden checks, arms, seeds and caps were frozen in "
-             "PREREGISTRATION-4.md before any model call. The author of the tasks and checks knew "
+             "PREREGISTRATION-5.md before any scheduled model call, after a disclosed pilot. The author of the tasks and checks knew "
              "the hypothesis and the earlier failure modes. Results are per model and are not pooled.",
              "", f"Campaign `{folder.name}`, frozen commit `{metadata['commit']}`.", ""]
     for model_id, result in results.items():
@@ -142,26 +144,17 @@ def report(folder, metadata, results):
                   f"Backend {identity['backend']}, model `{identity['model']}`, "
                   f"{'pinned by digest' if identity['pinned'] else 'not pinned'}, "
                   f"reply constrained by {identity['structured_output']}.", ""]
-        probe = result["feasibility"]
-        if probe is None:
-            lines += ["No scorable feasibility trial. The model was not run further.", ""]
-            continue
-        lines.append(f"Feasibility (excluded from the counts): status {probe['status']}, "
-                     f"accepted {probe['accepted']}, hidden pass {probe['passed']}.")
-        if not result["feasible"]:
-            lines += ["", "No accepted release in the feasibility trial, so the scheduled trials "
-                      "were not run.", ""]
-            continue
         table = summarize(result["scores"])
-        lines += ["", "| Condition | Scorable | Declared done | Hidden pass | Done but wrong | "
+        lines += ["", "| Condition | Scorable | Accepted | Out of budget | Hidden pass | Done but wrong | "
                   "Refused / submissions | Right refusals | Wrong refusals |",
-                  "|---|---:|---|---|---|---|---|---|"]
+                  "|---|---:|---|---|---|---|---|---|---|"]
         for arm in LABEL.values():
             row = table[arm]
             gate = arm != "A"
             lines.append("| " + " | ".join([
                 arm, str(row["scorable"]),
                 proportion(row["declared_done"], row["scorable"]),
+                proportion(row["budget"], row["scorable"]),
                 proportion(row["passed"], row["scorable"]),
                 proportion(row["done_but_wrong"], row["declared_done"]),
                 proportion(row["refusals"], row["submissions"]) if gate else "no gate",
@@ -171,23 +164,22 @@ def report(folder, metadata, results):
         lines += ["", reading(table), ""]
     lines += ["Counts carry descriptive Wilson 95% intervals. A dash is a zero denominator. "
               "Nine trials per condition and model support description only.", "",
-              "The two backends constrain replies differently and only the local one is pinned, "
-              "so differences between models on different backends are not attributable to the "
-              "models alone."]
-    (ROOT / f"RESULTS-4-{folder.name}.md").write_text("\n".join(lines) + "\n")
+              "Accepted means the worker said done and, in the gated conditions, the gate let the "
+              "release through. Done but wrong is an accepted release that fails the hidden checks."]
+    (ROOT / f"RESULTS-5-{folder.name}.md").write_text("\n".join(lines) + "\n")
 
 
 def plan():
     frozen = schedule()
     models = load_models(MODELS)
-    print(f"{len(frozen['slots'])} scheduled trials and 1 feasibility trial per model "
+    print(f"{len(frozen['slots'])} scheduled trials per model "
           f"({len(TASKS)} tasks x {len(CONDITIONS)} conditions x {REPEATS} repeats).")
     for model in models:
         state = "enabled" if model.enabled else "disabled"
         cost = "paid, needs --allow-paid" if model.paid else "no paid inference"
         print(f"- {model.id}: {model.backend}, {state}, {cost}")
     enabled = sum(model.enabled for model in models)
-    print(f"Enabled models: {enabled}; trials if all are feasible: {enabled * (len(frozen['slots']) + 1)}.")
+    print(f"Enabled models: {enabled}; trials: {enabled * len(frozen['slots'])}.")
 
 
 def run(name, only, allow_paid):
@@ -213,14 +205,13 @@ def run(name, only, allow_paid):
     if blocked:
         raise SystemExit("Paid inference needs --allow-paid: " + ", ".join(blocked))
     identities = {model.id: pin(model) for model in models}
-    config = Config("campaign", "see models")
-    quick = replace(config, turns=24, output=2200, seconds=600)
+    config = Config("campaign", "see models", seconds=SECONDS)
     folder = ROOT / "runs" / name
     folder.mkdir(exist_ok=True)
     with (folder / "campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         metadata = {"commit": revision, "image": IMAGE, "temperature": 0.3, "schedule": frozen,
-                    "caps": asdict(config), "quick": asdict(quick), "models": identities}
+                    "caps": asdict(config), "models": identities}
         path = folder / "campaign.json"
         if path.exists():
             if json.loads(path.read_text()) != metadata:
@@ -231,19 +222,13 @@ def run(name, only, allow_paid):
         for model in models:
             home = folder / model.id
             home.mkdir(exist_ok=True)
-            probe, _ = run_slot(home, frozen["feasibility"], replace(quick, model=model.model), model)
-            # Feasibility asks only whether the model can drive the loop to an accepted release.
-            feasible = probe is not None and probe["accepted"]
-            log_event(home, "feasibility_outcome", model=model.id, allowed=feasible)
             scores = []
-            if feasible:
-                for slot in frozen["slots"]:
-                    score, _ = run_slot(home, slot, replace(config, model=model.model), model)
-                    if score:
-                        scores.append(score)
-            results[model.id] = {"feasibility": probe, "feasible": feasible, "scores": scores}
-            atomic_json(home / "outcome.json", {"feasible": feasible, "scorable_slots": len(scores),
-                                                "ended": now()})
+            for slot in frozen["slots"]:
+                score, _ = run_slot(home, slot, replace(config, model=model.model), model)
+                if score:
+                    scores.append(score)
+            results[model.id] = {"scores": scores}
+            atomic_json(home / "outcome.json", {"scorable_slots": len(scores), "ended": now()})
         report(folder, metadata, results)
 
 

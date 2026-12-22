@@ -18,6 +18,8 @@ from calibration.run import invoke_model, read_config
 from .runner import request
 
 BACKENDS = ("ollama", "openai")
+# How a local model's reply is constrained: the action schema, any JSON object, or nothing.
+REPLIES = {"schema": None, "json": "json", "free": ""}
 JSON_HINT = ("Reply with one JSON object with the keys action and argument, "
              "and content when writing a file.")
 
@@ -33,6 +35,7 @@ class Model:
     seed_field: str = "seed"
     paid: bool = False
     enabled: bool = True
+    reply: str = "schema"
     note: str = ""
 
 
@@ -40,7 +43,8 @@ def load_models(path):
     models = [Model(**entry) for entry in json.loads(path.read_text())["models"]]
     seen = set()
     for model in models:
-        usable = model.id and model.id not in seen and model.backend in BACKENDS
+        usable = (model.id and model.id not in seen and model.backend in BACKENDS
+                  and model.reply in REPLIES)
         if not usable or not all(part.isalnum() or part in "-." for part in model.id):
             raise SystemExit(f"Invalid model entry: {model.id!r}")
         seen.add(model.id)
@@ -57,7 +61,9 @@ def pin(model):
     if model.backend == "ollama":
         config, version = read_config(model.model, model.digest)
         return {"backend": "ollama", "model": config.model, "digest": config.digest,
-                "ollama": version, "pinned": True, "structured_output": "json schema"}
+                "ollama": version, "pinned": True,
+                "structured_output": {"schema": "json schema", "json": "json object",
+                                      "free": "none"}[model.reply]}
     if model.key_env and not os.environ.get(model.key_env):
         raise SystemExit(f"Model {model.id} needs the environment variable {model.key_env}")
     return {"backend": "openai", "model": model.model, "base_url": model.base_url,
@@ -71,8 +77,19 @@ def reachable(model):
 
 def responder(model):
     """A function with the signature the trial loop expects, for this model."""
-    if model.backend == "ollama":
+    if model.backend == "ollama" and model.reply == "schema":
         return invoke_model
+    if model.backend == "ollama":
+        def loose(config, messages, seed, tokens, timeout):
+            body = {"model": config.model, "stream": False, "think": False, "keep_alive": "10m",
+                    "messages": [{**messages[0], "content": messages[0]["content"] + "\n" + JSON_HINT},
+                                 *messages[1:]],
+                    "options": {"seed": seed, "temperature": 0.3, "num_ctx": 8192,
+                                "num_predict": min(1000, tokens)}}
+            if REPLIES[model.reply]:
+                body["format"] = REPLIES[model.reply]
+            return request("/api/chat", body, timeout=timeout)
+        return loose
 
     def respond(config, messages, seed, tokens, timeout):
         body = {"model": model.model, "temperature": 0.3, "max_tokens": min(1000, tokens),

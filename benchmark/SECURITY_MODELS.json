@@ -10,8 +10,8 @@
      "digest": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
      "note": "Mistral Devstral 23.6B, Q4_K_M. Coding-agent model."},
     {"id": "mistral-small-24b", "backend": "ollama", "model": "mistral-small3.2:latest",
-     "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b", "enabled": false,
-     "note": "Mistral Small 3.2 24.0B, Q4_K_M. Pulled and smoke-tested; not scheduled, to bound the run."},
+     "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+     "note": "Mistral Small 3.2 24.0B, Q4_K_M. General model."},
     {"id": "hosted-1", "backend": "openai", "model": "", "base_url": "", "key_env": "FLEX_HOSTED_1_KEY",
      "seed_field": "seed", "paid": true, "enabled": false,
      "note": "Hosted model on an OpenAI-compatible endpoint. Paid: needs the owner's go and --allow-paid."}

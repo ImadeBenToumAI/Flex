@@ -111,7 +111,7 @@ class SecurityTaskTests(unittest.TestCase):
         plan = schedule()
         self.assertEqual(plan, json.loads(Path("SECURITY_SCHEDULE.json").read_text()))
         self.assertEqual(len(plan["slots"]), 27)
-        self.assertNotIn(plan["feasibility"]["seed"], {slot["seed"] for slot in plan["slots"]})
+        self.assertNotIn("feasibility", plan)
         for repeat in range(1, 4):
             for task in TASKS:
                 pair = [s for s in plan["slots"] if s["repeat"] == repeat and s["task"] == task]
@@ -121,7 +121,8 @@ class SecurityTaskTests(unittest.TestCase):
 
     def test_models_file_loads_and_only_pinned_local_models_are_enabled(self):
         enabled = [model for model in load_models(MODELS) if model.enabled]
-        self.assertEqual([m.id for m in enabled], ["qwen3-8b", "mistral-nemo-12b", "devstral-24b"])
+        self.assertEqual([m.id for m in enabled], ["qwen3-8b", "mistral-nemo-12b", "devstral-24b",
+                                                    "mistral-small-24b"])
         self.assertTrue(all(m.backend == "ollama" and len(m.digest) == 64 and not m.paid for m in enabled))
 
     def test_starter_is_vulnerable_and_working(self):
@@ -176,6 +177,28 @@ class SecurityTaskTests(unittest.TestCase):
             refusal, = score["refusals"]
             self.assertFalse(refusal["passed"])
             self.assertEqual(list(refusal["steps"]), ["fix"])
+
+    def test_tool_feedback_reports_syntax_and_passing_checks(self):
+        name, text = GOOD["notes"]
+        answers = iter([
+            {"action": "write", "argument": name, "content": "def read_note(base, name:\n"},
+            {"action": "write", "argument": name, "content": text},
+            {"action": "check", "argument": "all"},
+            {"action": "done", "argument": "contained"},
+        ])
+        with TemporaryDirectory() as location:
+            slot = next(s for s in schedule()["slots"] if s["task"] == "notes" and s["arm"] == "A")
+            folder = Path(location) / "scripted"
+            score = trial(folder, slot, Config("scripted", "test", seconds=120),
+                          lambda *_: reply(next(answers)), proof_policy=public,
+                          audit_finalizer=True, workload=workload, syntax_report=True, pass_hint=True)
+            self.assertTrue(score["accepted"] and score["passed"])
+            results = [json.loads(line)["result"] for line in
+                       (folder / "transcript.jsonl").read_text().splitlines()
+                       if json.loads(line)["type"] == "tool"]
+            self.assertIn("does not parse", results[0])
+            self.assertNotIn("does not parse", results[1])
+            self.assertIn("use action 'done'", results[2])
 
     def test_plain_arm_can_declare_done_while_wrong(self):
         name, text = NAIVE["notes"]

@@ -1,15 +1,6 @@
 {
- "order_seed": 6121226,
- "seed_base": 6121300,
- "feasibility": {
-  "id": 0,
-  "task": "notes",
-  "arm": "C",
-  "proofs": "reported",
-  "repeat": 0,
-  "seed": 6121201,
-  "restart": false
- },
+ "order_seed": 7221226,
+ "seed_base": 7221300,
  "slots": [
   {
    "id": 1,
@@ -17,151 +8,151 @@
    "arm": "C",
    "proofs": "reported",
    "repeat": 1,
-   "seed": 6121301,
+   "seed": 7221301,
    "restart": false
   },
   {
    "id": 2,
-   "task": "session",
-   "arm": "C",
-   "proofs": "full",
-   "repeat": 1,
-   "seed": 6121307,
-   "restart": false
-  },
-  {
-   "id": 3,
-   "task": "session",
-   "arm": "A",
-   "proofs": "reported",
-   "repeat": 1,
-   "seed": 6121307,
-   "restart": false
-  },
-  {
-   "id": 4,
    "task": "notes",
    "arm": "C",
    "proofs": "full",
    "repeat": 1,
-   "seed": 6121301,
+   "seed": 7221301,
+   "restart": false
+  },
+  {
+   "id": 3,
+   "task": "store",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 1,
+   "seed": 7221304,
+   "restart": false
+  },
+  {
+   "id": 4,
+   "task": "session",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 1,
+   "seed": 7221307,
    "restart": false
   },
   {
    "id": 5,
    "task": "store",
-   "arm": "C",
+   "arm": "A",
    "proofs": "reported",
    "repeat": 1,
-   "seed": 6121304,
+   "seed": 7221304,
    "restart": false
   },
   {
    "id": 6,
-   "task": "notes",
+   "task": "session",
    "arm": "A",
    "proofs": "reported",
    "repeat": 1,
-   "seed": 6121301,
+   "seed": 7221307,
    "restart": false
   },
   {
    "id": 7,
-   "task": "store",
+   "task": "notes",
    "arm": "A",
    "proofs": "reported",
    "repeat": 1,
-   "seed": 6121304,
+   "seed": 7221301,
    "restart": false
   },
   {
    "id": 8,
-   "task": "session",
+   "task": "store",
    "arm": "C",
    "proofs": "reported",
    "repeat": 1,
-   "seed": 6121307,
+   "seed": 7221304,
    "restart": false
   },
   {
    "id": 9,
-   "task": "store",
+   "task": "session",
    "arm": "C",
-   "proofs": "full",
+   "proofs": "reported",
    "repeat": 1,
-   "seed": 6121304,
+   "seed": 7221307,
    "restart": false
   },
   {
    "id": 10,
-   "task": "notes",
-   "arm": "C",
-   "proofs": "full",
+   "task": "store",
+   "arm": "A",
+   "proofs": "reported",
    "repeat": 2,
-   "seed": 6121302,
+   "seed": 7221305,
    "restart": false
   },
   {
    "id": 11,
    "task": "session",
-   "arm": "A",
-   "proofs": "reported",
+   "arm": "C",
+   "proofs": "full",
    "repeat": 2,
-   "seed": 6121308,
+   "seed": 7221308,
    "restart": false
   },
   {
    "id": 12,
-   "task": "store",
-   "arm": "A",
+   "task": "session",
+   "arm": "C",
    "proofs": "reported",
    "repeat": 2,
-   "seed": 6121305,
+   "seed": 7221308,
    "restart": false
   },
   {
    "id": 13,
-   "task": "session",
+   "task": "store",
    "arm": "C",
-   "proofs": "full",
+   "proofs": "reported",
    "repeat": 2,
-   "seed": 6121308,
+   "seed": 7221305,
    "restart": false
   },
   {
    "id": 14,
-   "task": "store",
-   "arm": "C",
+   "task": "session",
+   "arm": "A",
    "proofs": "reported",
    "repeat": 2,
-   "seed": 6121305,
+   "seed": 7221308,
    "restart": false
   },
   {
    "id": 15,
-   "task": "notes",
-   "arm": "A",
-   "proofs": "reported",
-   "repeat": 2,
-   "seed": 6121302,
-   "restart": false
-  },
-  {
-   "id": 16,
-   "task": "session",
-   "arm": "C",
-   "proofs": "reported",
-   "repeat": 2,
-   "seed": 6121308,
-   "restart": false
-  },
-  {
-   "id": 17,
    "task": "store",
    "arm": "C",
    "proofs": "full",
    "repeat": 2,
-   "seed": 6121305,
+   "seed": 7221305,
+   "restart": false
+  },
+  {
+   "id": 16,
+   "task": "notes",
+   "arm": "C",
+   "proofs": "full",
+   "repeat": 2,
+   "seed": 7221302,
+   "restart": false
+  },
+  {
+   "id": 17,
+   "task": "notes",
+   "arm": "A",
+   "proofs": "reported",
+   "repeat": 2,
+   "seed": 7221302,
    "restart": false
   },
   {
@@ -170,7 +161,7 @@
    "arm": "C",
    "proofs": "reported",
    "repeat": 2,
-   "seed": 6121302,
+   "seed": 7221302,
    "restart": false
   },
   {
@@ -179,79 +170,79 @@
    "arm": "C",
    "proofs": "full",
    "repeat": 3,
-   "seed": 6121306,
+   "seed": 7221306,
    "restart": false
   },
   {
    "id": 20,
-   "task": "store",
-   "arm": "A",
+   "task": "session",
+   "arm": "C",
    "proofs": "reported",
    "repeat": 3,
-   "seed": 6121306,
+   "seed": 7221309,
    "restart": false
   },
   {
    "id": 21,
-   "task": "notes",
+   "task": "store",
    "arm": "C",
    "proofs": "reported",
    "repeat": 3,
-   "seed": 6121303,
+   "seed": 7221306,
    "restart": false
   },
   {
    "id": 22,
-   "task": "notes",
-   "arm": "C",
-   "proofs": "full",
+   "task": "session",
+   "arm": "A",
+   "proofs": "reported",
    "repeat": 3,
-   "seed": 6121303,
+   "seed": 7221309,
    "restart": false
   },
   {
    "id": 23,
    "task": "notes",
-   "arm": "A",
+   "arm": "C",
    "proofs": "reported",
    "repeat": 3,
-   "seed": 6121303,
+   "seed": 7221303,
    "restart": false
   },
   {
    "id": 24,
-   "task": "session",
+   "task": "store",
    "arm": "A",
    "proofs": "reported",
    "repeat": 3,
-   "seed": 6121309,
+   "seed": 7221306,
    "restart": false
   },
   {
    "id": 25,
-   "task": "session",
-   "arm": "C",
-   "proofs": "full",
+   "task": "notes",
+   "arm": "A",
+   "proofs": "reported",
    "repeat": 3,
-   "seed": 6121309,
+   "seed": 7221303,
    "restart": false
   },
   {
    "id": 26,
-   "task": "session",
+   "task": "notes",
    "arm": "C",
-   "proofs": "reported",
+   "proofs": "full",
    "repeat": 3,
-   "seed": 6121309,
+   "seed": 7221303,
    "restart": false
   },
   {
    "id": 27,
-   "task": "store",
+   "task": "session",
    "arm": "C",
-   "proofs": "reported",
+   "proofs": "full",
    "repeat": 3,
-   "seed": 6121306,
+   "seed": 7221309,
    "restart": false
   }
  ]
