@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.flexcore.crate.given use escapes-given, spells-given
+from Rattle.flexcore.specs use walk, spells as spells_spec
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub escapes {𝓁} : escapes-given {𝓁, _}
+escapes = record {
+  loop-b = λ now. (walk now.bad now.depth now.comp now.b-iterator ≡ walk 0 0 4 now.name.now) × (now.depth + length now.b-iterator ≤ length now.name.now);
+}
+
+abbrev pub spells {𝓁} : spells-given {𝓁, _}
+spells = record {
+  loop-b = λ now. (spells_spec now.word now.i now.ok now.b-iterator ≡ spells_spec now.word 0 1 now.name.now) × (now.i + length now.b-iterator ≤ length now.name.now);
+}

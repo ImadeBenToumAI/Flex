@@ -1,0 +1,54 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from native.Bool use eqb
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+
+-- notes: does a note name, read as a path below a base folder, leave that folder?
+--
+-- `walk bad depth comp rest` reads the bytes left to right.
+--   bad   : 1 once the path has left the base folder, else 0
+--   depth : how many folders below the base the path stands
+--   comp  : the component being read: 0 empty, 1 ".", 2 "..", 3 anything else,
+--           4 nothing read yet (a separator here means an absolute path)
+-- Byte 47 is '/', byte 46 is '.'.
+abbrev pub walk : ℕ → ℕ → ℕ → List ℕ → ℕ
+walk bad depth comp [] = cond (eqb comp 2) (cond (eqb depth 0) 1 bad) bad
+walk bad depth comp (b ∷ rest) =
+  cond (eqb b 47)
+    (cond (eqb comp 4) (walk 1 depth 0 rest)
+      (cond (eqb comp 2)
+        (cond (eqb depth 0) (walk 1 depth 0 rest) (walk bad (depth - 1) 0 rest))
+        (cond (eqb comp 3) (walk bad (depth + 1) 0 rest) (walk bad depth 0 rest))))
+    (cond (eqb b 46)
+      (cond (eqb comp 0) (walk bad depth 1 rest)
+        (cond (eqb comp 4) (walk bad depth 1 rest)
+          (cond (eqb comp 1) (walk bad depth 2 rest) (walk bad depth 3 rest))))
+      (walk bad depth 3 rest))
+
+-- 1 when the name escapes the base folder, else 0.
+abbrev pub escapes : List ℕ → ℕ
+escapes name = walk 0 0 4 name
+
+-- store: the sort columns a caller may ask for.
+-- Word 0 is "created", word 1 is "total", word 2 is "item". `letter word i` is its byte at position i.
+abbrev pub letter : ℕ → ℕ → ℕ
+letter word i =
+  cond (eqb word 0)
+    (cond (eqb i 0) 99 (cond (eqb i 1) 114 (cond (eqb i 2) 101 (cond (eqb i 3) 97
+      (cond (eqb i 4) 116 (cond (eqb i 5) 101 (cond (eqb i 6) 100 0)))))))
+    (cond (eqb word 1)
+      (cond (eqb i 0) 116 (cond (eqb i 1) 111 (cond (eqb i 2) 116 (cond (eqb i 3) 97 (cond (eqb i 4) 108 0)))))
+      (cond (eqb i 0) 105 (cond (eqb i 1) 116 (cond (eqb i 2) 101 (cond (eqb i 3) 109 0)))))
+
+abbrev pub size : ℕ → ℕ
+size word = cond (eqb word 0) 7 (cond (eqb word 1) 5 4)
+
+-- `spells word i ok rest`: 1 when every byte so far matched, the rest matches from position i,
+-- and the name ends exactly where the word does.
+abbrev pub spells : ℕ → ℕ → ℕ → List ℕ → ℕ
+spells word i ok [] = cond (eqb i (size word)) ok 0
+spells word i ok (b ∷ rest) = spells word (i + 1) (cond (eqb b (letter word i)) ok 0) rest
+
+-- 1 when the name is exactly "created", "total" or "item", else 0.
+abbrev pub sortable : List ℕ → ℕ
+sortable name = cond (eqb (spells 0 0 1 name) 1) 1 (cond (eqb (spells 1 0 1 name) 1) 1 (spells 2 0 1 name))
