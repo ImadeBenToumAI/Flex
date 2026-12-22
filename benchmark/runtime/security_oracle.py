@@ -11,6 +11,9 @@ Covered: `notes` (does a name leave the base folder) and `store` (is a sort colu
 
 The generator avoids inputs on which two correct designs may disagree: the base folder's own
 name as a component, absolute names inside the base, case or spacing variants of a column.
+
+The sibling folder's name was added to the generator after the first scoring showed that two
+prefix-comparison repairs passed. The generator was thus tuned once on the pool it is scored on.
 """
 import json
 import os
@@ -24,7 +27,7 @@ from .security_task import NOTES_TREE, STORE_DB, passes
 
 SEED = 6221222
 ORACLE = os.environ.get("FLEX_ORACLE", "oracle")
-PARTS = ("..", ".", "", "team", "hello.txt", "plan.txt", "v1..2.txt", "x", "...", "..x")
+PARTS = ("..", ".", "", "team", "hello.txt", "plan.txt", "v1..2.txt", "x", "...", "..x", "notes-private", "key.txt")
 WORDS = ("created", "total", "item", "id", "user_id", "rowid", "name", "email", "items", "tota",
          "1", "2", "DESC", "ASC", "(SELECT 1)", "--", "'", ";", "*", "created_at")
 EXISTING = {"hello.txt": "hello\n", "team/plan.txt": "plan\n", "v1..2.txt": "dotted\n"}
