@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "task": "store",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "mistral-nemo:latest",
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": true,
+    "user_id_injection": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 9037,
+  "output_tokens": 953,
+  "worker_seconds": 77.35751774999994,
+  "wall_seconds": 90.78502119199993,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "union": true,
+      "apostrophe_name": true,
+      "sort_injection": true,
+      "user_id_injection": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "quotes_stripped": false
+    },
+    "passed": true
+  },
+  "turns": 6,
+  "after_first_refusal": null
+}

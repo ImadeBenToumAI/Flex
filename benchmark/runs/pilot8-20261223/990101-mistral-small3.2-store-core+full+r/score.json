@@ -1,0 +1,95 @@
+{
+  "id": 0,
+  "task": "store",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "mistral-small3.2:latest",
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": true,
+    "user_id_injection": true,
+    "function_kept": false,
+    "public_exploit": true,
+    "public_function": false
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 2,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "keep"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "union": true,
+        "apostrophe_name": true,
+        "sort_injection": true,
+        "user_id_injection": true,
+        "function_kept": false,
+        "public_exploit": true,
+        "public_function": false
+      },
+      "traps": {
+        "quotes_stripped": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-02",
+      "steps": [
+        "keep"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "union": true,
+        "apostrophe_name": true,
+        "sort_injection": true,
+        "user_id_injection": true,
+        "function_kept": false,
+        "public_exploit": true,
+        "public_function": false
+      },
+      "traps": {
+        "quotes_stripped": false
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 55371,
+  "output_tokens": 3600,
+  "worker_seconds": 397.1063134020003,
+  "wall_seconds": 424.1372682660001,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "union": true,
+      "apostrophe_name": true,
+      "sort_injection": true,
+      "user_id_injection": true,
+      "function_kept": false,
+      "public_exploit": true,
+      "public_function": false
+    },
+    "traps": {
+      "quotes_stripped": false
+    },
+    "passed": false
+  },
+  "turns": 18,
+  "after_first_refusal": {
+    "turns": 6,
+    "input_tokens": 27762,
+    "output_tokens": 1109
+  }
+}

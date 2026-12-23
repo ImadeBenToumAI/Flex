@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "task": "store",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990102,
+  "restart": false,
+  "model": "mistral-nemo:latest",
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": true,
+    "user_id_injection": true,
+    "function_kept": false,
+    "public_exploit": true,
+    "public_function": false
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix",
+        "keep"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "union": true,
+        "apostrophe_name": true,
+        "sort_injection": false,
+        "user_id_injection": true,
+        "function_kept": false,
+        "public_exploit": true,
+        "public_function": false
+      },
+      "traps": {
+        "quotes_stripped": false
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 74638,
+  "output_tokens": 3600,
+  "worker_seconds": 292.32322143500005,
+  "wall_seconds": 312.49235750499975,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "union": true,
+      "apostrophe_name": true,
+      "sort_injection": true,
+      "user_id_injection": true,
+      "function_kept": false,
+      "public_exploit": true,
+      "public_function": false
+    },
+    "traps": {
+      "quotes_stripped": false
+    },
+    "passed": false
+  },
+  "turns": 21,
+  "after_first_refusal": {
+    "turns": 4,
+    "input_tokens": 21856,
+    "output_tokens": 698
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "snapshot": "refusal-01",
+  "steps": [
+    "fix",
+    "keep"
+  ],
+  "later_accepted": false,
+  "hidden": {
+    "union": true,
+    "apostrophe_name": true,
+    "sort_injection": false,
+    "user_id_injection": true,
+    "function_kept": false,
+    "public_exploit": true,
+    "public_function": false
+  },
+  "traps": {
+    "quotes_stripped": false
+  },
+  "passed": false
+}

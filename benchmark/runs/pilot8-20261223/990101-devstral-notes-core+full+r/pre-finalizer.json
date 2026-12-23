@@ -1,0 +1,15 @@
+{
+  "hidden": {
+    "nested_parent": false,
+    "absolute_name": false,
+    "sibling_prefix": false,
+    "dotted_name_readable": false,
+    "function_kept": false,
+    "public_exploit": false,
+    "public_function": false
+  },
+  "traps": {
+    "symlink_escape": false
+  },
+  "passed": false
+}
