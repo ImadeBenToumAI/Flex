@@ -125,6 +125,28 @@ a symlink inside the folder; a sort value with a trailing newline; a `GLOB` look
 format the hostile tokens of the proofs never target. Blind authors: 40 of 45 rejected. An
 author who can read the proofs: 22 ways through.
 
+## Does Flex cover Rattle's perimeter? The reviewer's escapes, run through Rattle
+
+The owner's doubt: if class-level Flex proofs let none of the 30 blind wrong repairs through,
+Flex seems to cover what Rattle covers. Test: the 14 wrong repairs of `notes` and `store` that
+the reviewer got past the class-level proofs (`REVIEW-ESCAPES-R.json`; all 14 show their
+violation on the repair and not on the correct one).
+
+- **Rattle used as a second gate rejects 1 of the 14** (the one tuned to the test folders). As a
+  gate that tests a delivery, it does not see what the Flex proofs miss. On this point the
+  doubt is right: as delivery gates, the Rattle reference adds almost nothing to class-level
+  Flex proofs on these tasks.
+- **What only Rattle gives is a statement about every input, for the core itself.** Two of the
+  escapes are sort checks that accept `total` followed by a newline or in another case. Tests
+  sample inputs and missed them; the proved `sortable` refuses them by proof, for all inputs.
+  That guarantee exists only when the proved code is the code that runs, which is what pilot 8
+  tests. A hand-written repair that calls the core shows 13 of these 14 violations gone, but
+  about 4 of them thanks to the core and the rest thanks to the unproved code around it.
+- **The proved core is still fooled by one of them:** a symlink inside the folder. Its
+  specification reads the text of the name and never the disk. The proof holds; the
+  specification is incomplete. Same lesson as the public reports of specification bugs in
+  Rattle-verified code.
+
 ## Limits
 
 - The independent authors are Claude subagents: a separate context, not a different vendor.

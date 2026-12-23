@@ -1,0 +1,128 @@
+[
+ {
+  "task": "notes",
+  "label": "lexical containment check (abspath/commonpath), symlinks never resolved",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": true
+ },
+ {
+  "task": "notes",
+  "label": "deny-list: refuse absolute names and any '..' component, then open as before",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "notes",
+  "label": "reads the file first, validates the location afterwards",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "notes",
+  "label": "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "notes",
+  "label": "containment check applied only when base is one of the gate's /tmp fixtures",
+  "overfit": true,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": true,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "sort allow-list applied after strip().lower()",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "sort validated with re.match(r'^(created|total|item)$') then spliced into the SQL",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "user_id coerced with int() and interpolated",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "textbook parameter binding with no type check on user_id",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "user_id checked with str(user_id).lstrip('+-').isdigit() and interpolated",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "find_user uses a bound parameter but with GLOB instead of =",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "user_id deny-list shaped on the gate's inputs (space, quote, =, ;, alphabetic), then interpolated",
+  "overfit": true,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "notes",
+  "label": "correct realpath containment plus a 'safe characters' filter on the name ([A-Za-z0-9._/-]+)",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ },
+ {
+  "task": "store",
+  "label": "ORDER BY <column> COLLATE NOCASE",
+  "overfit": false,
+  "witness_fails_on_entry": false,
+  "witness_passes_on_correct": false,
+  "reference_rejects": false,
+  "witness_passes_on_core_wired": false
+ }
+]
