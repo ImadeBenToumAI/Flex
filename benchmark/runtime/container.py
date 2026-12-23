@@ -1,6 +1,7 @@
 """Fresh offline containers; worker snapshots contain only regular files."""
 from io import BytesIO
 from pathlib import PurePosixPath
+import os
 import subprocess
 import tarfile
 import uuid
@@ -8,6 +9,8 @@ import uuid
 IMAGE = "sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258"
 MAX_STATE = 2 * 1024 * 1024
 MAX_REPLY = 6000
+# Only the pilot that ships a compiled core sets this: the work folder may then run a program.
+WORK = "rw,nosuid,nodev,size=4194304,mode=1777" + (",exec" if os.environ.get("FLEX_WORK_EXEC") == "1" else "")
 
 
 def docker(args, timeout=15, data=None, check=True):
@@ -58,7 +61,7 @@ class Container:
                 "--network=none", "--read-only", "--cap-drop=ALL",
                 "--security-opt=no-new-privileges", "--pids-limit=48",
                 "--memory=192m", "--cpus=1", "--user=10001:10001",
-                "--tmpfs=/work:rw,nosuid,nodev,size=4194304,mode=1777",
+                "--tmpfs=/work:" + WORK,
                 "--tmpfs=/tmp:rw,nosuid,nodev,size=4194304,mode=1777",
                 "--workdir=/work", "--env=HOME=/tmp", "--env=PYTHONDONTWRITEBYTECODE=1",
                 IMAGE, "sleep", "1800",

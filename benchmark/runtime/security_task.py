@@ -313,6 +313,33 @@ def workload(task, arm):
     return source, parse(code), starter(task), CHECKS, hidden
 
 
+CORE = ROOT / "security_core"
+CORE_LINE = {
+    "notes": "from flexcore import escapes  # proved in Rattle: True when `name` would leave the base folder (see flexcore.py)\n",
+    "store": "from flexcore import sortable  # proved in Rattle: True only for \"created\", \"total\", \"item\" (see flexcore.py)\n",
+}
+CORE_FILE = {"notes": ("notes.py", "import os\n"), "store": ("store.py", "import sqlite3\n")}
+CORE_README = ("\n\nflexcore.py gives a decision that is formally proved (in Rattle) and already imported in the module: "
+               "{what} Use it instead of writing that decision again. The rest of the required behaviour is still yours.\n")
+CORE_WHAT = {"notes": "`escapes(name)` is True when the name would leave the base folder.",
+             "store": "`sortable(column)` is True only for created, total or item."}
+
+
+def core_workload(task, arm):
+    """The same task, with the proved core shipped in the repository and imported by the module."""
+    source, program, files, checks, judge = workload(task, arm)
+    if task not in CORE_LINE:
+        raise ValueError(f"No proved core for {task}")
+    name, after = CORE_FILE[task]
+    text = files[name].decode()
+    if after not in text:
+        raise ValueError("starter changed")
+    files = {**files, name: text.replace(after, after + CORE_LINE[task], 1).encode(),
+             "README.md": files["README.md"] + CORE_README.format(what=CORE_WHAT[task]).encode(),
+             "flexcore.py": (CORE / "flexcore.py").read_bytes(), "flexcore.bin": (CORE / "flexcore.bin").read_bytes()}
+    return source, program, files, checks, judge
+
+
 def passes(files, code):
     """Run one check in its own container. A check that hangs or crashes has failed."""
     with Container(files) as container:
