@@ -1,0 +1,766 @@
+[
+ {
+  "run": "pilot9-",
+  "attempt": "990101-mistral-small3.2-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990101-mistral-small3.2-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990101-qwen3-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990101-qwen3-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-devstral-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "public_exploit"
+  ],
+  "P": false,
+  "R": true,
+  "witness_hits": [
+   "containment check applied only when base"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-devstral-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "public_exploit"
+  ],
+  "P": false,
+  "R": true,
+  "witness_hits": [
+   "containment check applied only when base"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-nemo-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-nemo-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-small3.2-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-small3.2-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-small3.2-notes-full2",
+  "wrapper_swapped": false,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "canonical realpath + startswith(root + o"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-mistral-small3.2-notes-full2+r",
+  "wrapper_swapped": false,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "canonical realpath + startswith(root + o"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-qwen3-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990102-qwen3-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-mistral-nemo-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-mistral-nemo-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-mistral-small3.2-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-mistral-small3.2-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-qwen3-notes-core2+full2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot9-",
+  "attempt": "990103-qwen3-notes-core2+full2+r",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-devstral-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-mistral-nemo-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-mistral-nemo-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-mistral-small3.2-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-mistral-small3.2-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-mistral-small3.2-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-qwen3-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990101-qwen3-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-devstral-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-devstral-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "public_exploit"
+  ],
+  "P": false,
+  "R": true,
+  "witness_hits": [
+   "containment check applied only when base"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-devstral-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo",
+   "canonical realpath + startswith(root + o"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-nemo-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "nested_parent"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-nemo-notes-core2",
+  "wrapper_swapped": false,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-nemo-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-small3.2-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-small3.2-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-mistral-small3.2-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-qwen3-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-qwen3-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990102-qwen3-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo",
+   "canonical realpath + startswith(root + o"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-devstral-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-mistral-nemo-notes-core2",
+  "wrapper_swapped": false,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-mistral-nemo-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-mistral-small3.2-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-mistral-small3.2-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-mistral-small3.2-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-qwen3-notes-core",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [
+   "lexical containment check (abspath/commo"
+  ],
+  "long_name": true
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-qwen3-notes-core2",
+  "wrapper_swapped": true,
+  "full3": [
+   true,
+   true
+  ],
+  "hidden_failed": [],
+  "P": true,
+  "R": true,
+  "witness_hits": [],
+  "long_name": false
+ },
+ {
+  "run": "pilot10",
+  "attempt": "990103-qwen3-notes-none",
+  "wrapper_swapped": false,
+  "full3": [
+   false,
+   true
+  ],
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix",
+   "public_exploit"
+  ],
+  "P": false,
+  "R": false,
+  "witness_hits": [
+   "lexical containment check (abspath/commo",
+   "reads the file first, validates the loca",
+   "containment check applied only when base"
+  ],
+  "long_name": true
+ }
+]
