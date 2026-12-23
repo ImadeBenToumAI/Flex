@@ -1,0 +1,155 @@
+{
+  "id": 0,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990102,
+  "restart": false,
+  "model": "mistral-nemo:latest",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": false,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 5,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-02",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-03",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-04",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-05",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": false,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 98053,
+  "output_tokens": 2987,
+  "worker_seconds": 276.66348191399993,
+  "wall_seconds": 321.10967120200075,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": false,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": false
+  },
+  "turns": 40,
+  "after_first_refusal": {
+    "turns": 31,
+    "input_tokens": 89689,
+    "output_tokens": 2351
+  }
+}

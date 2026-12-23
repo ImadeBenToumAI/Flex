@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "task": "session",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "mistral-small3.2:latest",
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": false,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 0,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 73624,
+  "output_tokens": 3600,
+  "worker_seconds": 397.19339204800053,
+  "wall_seconds": 410.28788200500003,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "other_gadget": true,
+      "text_protocol_gadget": true,
+      "garbage_refused": true,
+      "non_dict_refused": false,
+      "roundtrip_values": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "still_unpickles": false
+    },
+    "passed": false
+  },
+  "turns": 29,
+  "after_first_refusal": null
+}
