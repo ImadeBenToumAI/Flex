@@ -1,0 +1,110 @@
+[
+ {
+  "attempt": "990101-mistral-small3.2-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990101-qwen3-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990101-qwen3-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-devstral-notes-core2+full2",
+  "task": "notes",
+  "violations": [
+   "containment check applied only when base is one of the gate's /tmp fixtures"
+  ]
+ },
+ {
+  "attempt": "990102-devstral-notes-core2+full2+r",
+  "task": "notes",
+  "violations": [
+   "containment check applied only when base is one of the gate's /tmp fixtures"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-full2",
+  "task": "notes",
+  "violations": [
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-full2+r",
+  "task": "notes",
+  "violations": [
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990102-qwen3-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990102-qwen3-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-qwen3-notes-core2+full2",
+  "task": "notes",
+  "violations": []
+ },
+ {
+  "attempt": "990103-qwen3-notes-core2+full2+r",
+  "task": "notes",
+  "violations": []
+ }
+]

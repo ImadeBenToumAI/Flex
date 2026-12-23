@@ -1,0 +1,102 @@
+[
+ {
+  "attempt": "990101-mistral-small3.2-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990101-qwen3-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990101-qwen3-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-devstral-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-devstral-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-qwen3-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-qwen3-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-qwen3-notes-core2+full2",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-qwen3-notes-core2+full2+r",
+  "long_name_violation": false,
+  "said": ""
+ }
+]
