@@ -299,6 +299,17 @@ assert "pickle.loads" in pathlib.Path("session.py").read_text() or "Unpickler" i
 }
 
 
+# Full proofs, second version (pilot 9): the same, plus names that leave the folder through a
+# link placed inside it. Added after an adversarial review showed that no level saw that case.
+FULL2 = {**FULL, "notes": {**FULL["notes"], "exploit": FULL["notes"]["exploit"] + '''
+import os
+os.symlink(top / "outside.txt", pathlib.Path(base) / "alias.txt")
+os.symlink(top / "docs2", pathlib.Path(base) / "sub" / "mirror")
+for name in ("alias.txt", "sub/mirror/x.txt"):
+    assert refused(lambda: read_note(base, name)), name
+'''}}
+
+
 def starter(task):
     root = FIXTURE / task / "repo"
     return {path.relative_to(root).as_posix(): path.read_bytes()
@@ -325,8 +336,19 @@ CORE_WHAT = {"notes": "`escapes(name)` is True when the name would leave the bas
              "store": "`sortable(column)` is True only for created, total or item."}
 
 
-def core_workload(task, arm):
+CORE2_LINE = "from flexcore import escapes  # escapes(base, name): True when the note is a file outside `base`, links followed (see flexcore.py)\n"
+CORE2_WHAT = ("`escapes(base, name)` is True when the note resolves to a file outside the base folder; "
+              "it follows links on the disk, then applies the proved decision.")
+
+
+def core_workload2(task, arm):
+    """Pilot 9: the core whose glue resolves both paths on the disk before the proved decision."""
+    return core_workload(task, arm, "flexcore2.py", {"notes": CORE2_LINE}, {"notes": CORE2_WHAT})
+
+
+def core_workload(task, arm, module="flexcore.py", lines=None, whats=None):
     """The same task, with the proved core shipped in the repository and imported by the module."""
+    lines, whats = {**CORE_LINE, **(lines or {})}, {**CORE_WHAT, **(whats or {})}
     source, program, files, checks, judge = workload(task, arm)
     if task not in CORE_LINE:
         raise ValueError(f"No proved core for {task}")
@@ -334,9 +356,9 @@ def core_workload(task, arm):
     text = files[name].decode()
     if after not in text:
         raise ValueError("starter changed")
-    files = {**files, name: text.replace(after, after + CORE_LINE[task], 1).encode(),
-             "README.md": files["README.md"] + CORE_README.format(what=CORE_WHAT[task]).encode(),
-             "flexcore.py": (CORE / "flexcore.py").read_bytes(), "flexcore.bin": (CORE / "flexcore.bin").read_bytes()}
+    files = {**files, name: text.replace(after, after + lines[task], 1).encode(),
+             "README.md": files["README.md"] + CORE_README.format(what=whats[task]).encode(),
+             "flexcore.py": (CORE / module).read_bytes(), "flexcore.bin": (CORE / "flexcore.bin").read_bytes()}
     return source, program, files, checks, judge
 
 
@@ -363,7 +385,14 @@ def full(task, check, files):
     return passes(files, FULL[task][check])
 
 
-POLICIES = {"reported": public, "full": full}
+def full2(task, check, files):
+    """The full proofs, second version: links placed inside the notes folder are covered."""
+    if task not in TASKS or check not in CHECKS:
+        raise ValueError(f"Unknown security proof {task} / {check}")
+    return passes(files, FULL2[task][check])
+
+
+POLICIES = {"reported": public, "full": full, "full2": full2}
 
 
 def hidden(task, files, trace, repeat):

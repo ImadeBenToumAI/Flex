@@ -26,7 +26,7 @@ import sys
 from .judge import ROOT
 from .security_mutants import POOL, candidate
 from .container import Container, unpack
-from .security_task import FULL, NOTES_TREE, REFUSED, STORE_DB, full, passes
+from .security_task import FULL, FULL2, NOTES_TREE, REFUSED, STORE_DB, full, passes
 
 SEED = 6221222
 ORACLE = os.environ.get("FLEX_ORACLE", "oracle")
@@ -143,9 +143,9 @@ def oracle(task, name, files):
     return full(task, name, files) and (not covered(task) or run(files, check(task, name))[0])
 
 
-def explain_full(task, name, files):
+def explain_full(task, name, files, table=FULL):
     """Why a full proof fails: the failing assertion, as Python reports it. Shows one input."""
-    code = FULL[task][name]
+    code = table[task][name]
     ok, _, errors = run(files, code)
     if ok:
         return ""
@@ -228,9 +228,9 @@ except BaseException as error:
 """
 
 
-def explain_rich(task, name, files):
+def explain_rich(task, name, files, table=FULL):
     """Why a full proof fails: the failing statement, its inputs, what the code did, what was required."""
-    source = FULL[task][name].replace(REFUSED, RECORDING)
+    source = table[task][name].replace(REFUSED, RECORDING)
     ok, out, errors = run(files, RUNNER.format(source=source, name=name, rule=RULE))
     if ok:
         return ""
@@ -243,8 +243,10 @@ def explain_rich_oracle(task, name, files):
 
 
 POLICIES = {"oracle": oracle}
-EXPLAIN = {"full": explain_full, "oracle": explain_oracle}
-RICH = {"full": explain_rich, "oracle": explain_rich_oracle}
+EXPLAIN = {"full": explain_full, "oracle": explain_oracle,
+           "full2": lambda task, name, files: explain_full(task, name, files, FULL2)}
+RICH = {"full": explain_rich, "oracle": explain_rich_oracle,
+        "full2": lambda task, name, files: explain_rich(task, name, files, FULL2)}
 
 
 def replay(campaign):
