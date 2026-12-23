@@ -69,9 +69,11 @@ def r5_r6_confirm_then_pay():
 
 
 def r6_no_pay_without_confirm():
-    for events in (["yes"], ["account " + GOOD, "yes"], ["account " + GOOD, "4500 cents", "hello", "yes"]):
+    for events in (["yes"], ["account " + GOOD, "yes"]):
         _, paid, _ = play(events)
         assert not paid, events
+    turns, paid, _ = play(["account " + GOOD, "4500 cents", "hello", "yes"])
+    assert turns[3] == [{"say": "confirm", "account_end": "7895", "amount": 4500}] and paid == [(GOOD, 4500)]
 
 
 def r7_no_keeps_account():

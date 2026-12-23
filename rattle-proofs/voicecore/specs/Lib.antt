@@ -52,3 +52,23 @@ once pays phase = cond (eqb pays 0) 1 (cond (eqb pays 1) (cond (eqb phase 4) 1 0
 -- R6: while the bot waits for the answer to a read-back, its last action was that read-back.
 abbrev pub asked : ℕ → ℕ → ℕ
 asked phase last = cond (eqb phase 3) (cond (eqb last 6) 1 0) 1
+
+-- Values. An event byte that is not one of the kinds 0 1 2 4 5 6 7 8 9 is a valid amount, and
+-- the byte itself is the amount. `kind` maps it back to kind 3.
+abbrev pub isamt : ℕ → ℕ
+isamt e = cond (eqb e 0) 0 (cond (eqb e 1) 0 (cond (eqb e 2) 0 (cond (eqb e 4) 0 (cond (eqb e 5) 0
+  (cond (eqb e 6) 0 (cond (eqb e 7) 0 (cond (eqb e 8) 0 (cond (eqb e 9) 0 1))))))))
+
+abbrev pub kind : ℕ → ℕ
+kind e = cond (eqb (isamt e) 1) 3 e
+
+-- The amount held after event byte e: replaced by a valid amount given while the bot wants the
+-- amount or waits for the answer to the read-back.
+abbrev pub namt : ℕ → ℕ → ℕ → ℕ
+namt phase amt e =
+  cond (eqb (isamt e) 1) (cond (eqb phase 2) e (cond (eqb phase 3) e amt)) amt
+
+-- R6 and R8 with values: while the bot waits for the answer, the amount it last read back is
+-- the amount it holds.
+abbrev pub same : ℕ → ℕ → ℕ → ℕ
+same phase shown amt = cond (eqb phase 3) (cond (eqb shown amt) 1 0) 1

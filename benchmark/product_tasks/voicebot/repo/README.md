@@ -26,7 +26,8 @@ Required behaviour:
    amount. Then: paid, bye, hangup.
 7. A no at the confirm pays nothing, keeps the account, and the bot says ask_amount.
 8. A new amount given at any time before the payment replaces the old one and is followed by a
-   new confirm; a yes that does not directly follow a confirm pays nothing.
+   new confirm; a yes that does not directly follow a confirm pays nothing. Any other caller turn
+   at the confirm (not yes, no, goodbye or an amount) is answered by the same confirm again.
 9. The tool is called at most once per call.
 10. If the tool returns ok False: failed, bye, hangup. Never paid, never a second call.
 11. Silence: on the first and second silence in a row the bot repeats its last question (the
