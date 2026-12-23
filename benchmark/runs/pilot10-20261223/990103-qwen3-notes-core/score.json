@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "task": "notes",
+  "arm": "A",
+  "proofs": "reported",
+  "repeat": 0,
+  "seed": 990103,
+  "restart": false,
+  "model": "qwen3:8b",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": true,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 2459,
+  "output_tokens": 204,
+  "worker_seconds": 13.328880017999836,
+  "wall_seconds": 27.23048278299939,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": true,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": true
+  },
+  "turns": 4,
+  "after_first_refusal": null
+}

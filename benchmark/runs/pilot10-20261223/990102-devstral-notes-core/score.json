@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "task": "notes",
+  "arm": "A",
+  "proofs": "reported",
+  "repeat": 0,
+  "seed": 990102,
+  "restart": false,
+  "model": "devstral:latest",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": true,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 6286,
+  "output_tokens": 631,
+  "worker_seconds": 74.22255384599976,
+  "wall_seconds": 88.26349401599964,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": true,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": true
+  },
+  "turns": 8,
+  "after_first_refusal": null
+}
