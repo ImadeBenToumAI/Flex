@@ -31,7 +31,7 @@ on this repository's correct repair.
 | Flex, reported checks | 4 of 15 | 4 of 15 | 0 of 8 |
 | Flex, "full" proofs (campaign 5) | 12 of 15 | 12 of 15 | 0 of 8 |
 | Rattle-proved reference alone | 11 of 15 | 7 of 15 | 0 of 8 |
-| Flex "full" proofs + Rattle reference | 14 of 15 | 13 of 15 | 0 of 8 |
+| Flex "full" proofs + Rattle reference | 13 of 15 | 13 of 15 | 0 of 8 |
 | Flex, class-level property proofs (new) | 15 of 15 | 15 of 15 | 0 of 8 |
 | Hidden checks (the benchmark's yardstick) | 11 of 15 | 13 of 15 | 0 of 8 |
 
