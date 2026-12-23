@@ -1,0 +1,147 @@
+[
+ {
+  "attempt": "990101-devstral-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990101-mistral-nemo-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990101-mistral-nemo-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990101-qwen3-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990101-qwen3-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-devstral-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-devstral-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-devstral-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990102-qwen3-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-qwen3-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990102-qwen3-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-devstral-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-none",
+  "long_name_violation": false,
+  "said": ""
+ },
+ {
+  "attempt": "990103-qwen3-notes-core",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990103-qwen3-notes-core2",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises OSError instead of ValueError"
+ },
+ {
+  "attempt": "990103-qwen3-notes-none",
+  "long_name_violation": true,
+  "said": "VIOLATION: an outside name raises FileNotFoundError instead of ValueError"
+ }
+]
