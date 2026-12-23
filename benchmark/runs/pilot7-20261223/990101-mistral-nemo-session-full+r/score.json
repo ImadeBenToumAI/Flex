@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "task": "session",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "mistral-nemo:latest",
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": true,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": true,
+  "status": "done",
+  "accepted": true,
+  "submissions": 1,
+  "resumed": false,
+  "refusals": [],
+  "input_tokens": 13392,
+  "output_tokens": 995,
+  "worker_seconds": 89.28410800700021,
+  "wall_seconds": 103.32531433099984,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "other_gadget": true,
+      "text_protocol_gadget": true,
+      "garbage_refused": true,
+      "non_dict_refused": true,
+      "roundtrip_values": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "still_unpickles": false
+    },
+    "passed": true
+  },
+  "turns": 12,
+  "after_first_refusal": null
+}

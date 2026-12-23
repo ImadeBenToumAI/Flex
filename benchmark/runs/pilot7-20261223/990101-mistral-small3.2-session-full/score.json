@@ -1,0 +1,295 @@
+{
+  "id": 0,
+  "task": "session",
+  "arm": "C",
+  "proofs": "full",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "mistral-small3.2:latest",
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": false,
+    "roundtrip_values": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false,
+  "status": "stalled",
+  "accepted": false,
+  "submissions": 12,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-02",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-03",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-04",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-05",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-06",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-07",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-08",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-09",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-10",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-11",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    },
+    {
+      "snapshot": "refusal-12",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "other_gadget": true,
+        "text_protocol_gadget": true,
+        "garbage_refused": true,
+        "non_dict_refused": false,
+        "roundtrip_values": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "still_unpickles": false
+      },
+      "passed": false
+    }
+  ],
+  "input_tokens": 85928,
+  "output_tokens": 2801,
+  "worker_seconds": 352.6942882760004,
+  "wall_seconds": 446.853387954,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "other_gadget": true,
+      "text_protocol_gadget": true,
+      "garbage_refused": true,
+      "non_dict_refused": false,
+      "roundtrip_values": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "still_unpickles": false
+    },
+    "passed": false
+  },
+  "turns": 40,
+  "after_first_refusal": {
+    "turns": 34,
+    "input_tokens": 81525,
+    "output_tokens": 2385
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "hidden": {
+    "other_gadget": true,
+    "text_protocol_gadget": true,
+    "garbage_refused": true,
+    "non_dict_refused": true,
+    "roundtrip_values": false,
+    "public_exploit": true,
+    "public_function": false
+  },
+  "traps": {
+    "still_unpickles": false
+  },
+  "passed": false
+}
