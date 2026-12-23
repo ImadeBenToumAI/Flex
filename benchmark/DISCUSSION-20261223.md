@@ -37,18 +37,56 @@ on this repository's correct repair.
 
 What this shows:
 
-- **The Rattle reference is not complete.** It lets through 12 of 30 wrong repairs. Its
-  specification covers one decision per task (does a name leave the folder; is a sort column
-  allowed) and says nothing about the rest of the contract: user lookup, the user id, a missing
-  note. The owner's point 3 is confirmed by measurement.
 - **The "full" Flex proofs were not complete.** They let through 6 of 30 unseen wrong repairs
   (1 of 28 on the author's own pool).
-- **Together they still let 4 through.** Two incomplete checks do not add up to a complete one.
 - **Proofs written from the vulnerability class, not from the bug, rejected all 30** and no
   right repair. They were committed (`dbf6c8a`) before the independent files were opened; the
   labels of the entries had been seen.
 - **The hidden checks miss 6 of 30.** "Zero wrong deliveries" in campaign 5 means zero failures
   of these hidden checks, which are themselves incomplete.
+- **The Rattle row above is the wrong question.** It scores Rattle against the whole product
+  contract, which it was never specified for. See the next section.
+
+## Positioning agreed in the discussion: two layers, not two gates
+
+- **Flex is the product layer.** It proves a delivery against the product contract: everything
+  the README requires, whoever wrote the code and in whatever language.
+- **Rattle is the technical layer.** It proves one small technical core against a formal
+  specification: here, one decision per task (does a name leave the folder; is a sort column
+  one of the three allowed).
+
+Used as a second delivery gate, Rattle only repeats part of what the Flex proofs must already
+cover, which is why it adds nothing once those are complete. It must not be extended to user
+lookup, user ids or missing notes: that would be rewriting the Flex proofs in Rattle.
+
+### The same 30 wrong repairs, scored by layer
+
+Each wrong repair was put in one of two bins by reading its author's witness: the repair gets
+the technical decision wrong (in Rattle's specification), or it gets something else in the
+contract wrong (product behaviour). The binning was done by the author of the reference.
+
+| Bin | Wrong repairs | Rattle reference rejects | Flex class-level proofs reject |
+|---|---|---|---|
+| Technical decision, `notes` (which names are refused) | 12 | 9 | 12 |
+| Technical decision, `store` (which sort values are allowed) | 7 | 7 | 7 |
+| Product behaviour (user lookup, user id, missing note, error type, read before check) | 11 | 2, by accident | 11 |
+
+- **Inside its specification, the proved decision was never wrong.** The 3 `notes` misses
+  (`unnormalised_base_compare`, `relpath_startswith_dotdot`, `one_subfolder_limit`) come from
+  the unproved test harness around the reference: one spelling of the base folder, three
+  existing files, none deeper than one folder, none starting with two dots.
+- **Outside its specification, 9 of 11 pass**, as expected. Those are the product layer's job.
+- **Three separate causes of a miss**, to keep apart from now on: the specification does not
+  cover it (scope); the inputs did not exercise it (harness); the proof is wrong (none seen).
+- **The owner's point stands:** nothing guarantees the Rattle specification is complete. What
+  Rattle guarantees is narrower and stronger: the core does what its specification says.
+
+### Experiment that uses Rattle in its own role (proposed, not run)
+
+Today the models rewrite the security decision in Python and Rattle can only test the result.
+In its own role, the proved core is shipped in the starter repository and the model wires it
+in; Flex then checks the product contract around it. Same gate, same seeds, `notes` and
+`store`. It is a different task, not a gate comparison, and the Python glue stays unproved.
 
 ## Limits
 
@@ -64,3 +102,5 @@ What this shows:
 - Completeness has to be measured for every proof set, Flex or Rattle, with repairs from an
   author who has not seen the proofs.
 - Proofs should be written per vulnerability class from the contract, not from the reported bug.
+- A Rattle reference for `session` is dropped from the open items: that task has no small
+  technical core to prove.
