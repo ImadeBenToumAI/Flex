@@ -26,7 +26,7 @@ import sys
 from .judge import ROOT
 from .security_mutants import POOL, candidate
 from .container import Container, unpack
-from .security_task import FULL, NOTES_TREE, STORE_DB, full, passes
+from .security_task import FULL, NOTES_TREE, REFUSED, STORE_DB, full, passes
 
 SEED = 6221222
 ORACLE = os.environ.get("FLEX_ORACLE", "oracle")
@@ -165,8 +165,86 @@ def explain_oracle(task, name, files):
     return "" if ok else "Disagrees with the proved reference: " + " ; ".join(out.strip().splitlines())[:500]
 
 
+RECORDING = """
+_last = [""]
+def refused(call):
+    try:
+        value = call()
+    except ValueError:
+        _last[0] = "raised ValueError"
+        return True
+    except Exception as error:
+        _last[0] = "raised " + type(error).__name__ + ": " + str(error)[:120]
+        return False
+    _last[0] = "returned " + repr(value)[:160]
+    return False
+"""
+RULE = "It must raise ValueError: returning a value or raising any other exception fails."
+RUNNER = """
+import ast, glob, traceback
+SRC = {source!r}
+G = {{"__name__": "__proof__"}}
+try:
+    exec(compile(SRC, "<proof>", "exec"), G)
+except BaseException as error:
+    frames = traceback.extract_tb(error.__traceback__)
+    spots = [frame.lineno for frame in frames if frame.filename == "<proof>" and frame.name == "<module>"]
+    spot = spots[0] if spots else 0
+    inside = [node for node in ast.walk(ast.parse(SRC)) if isinstance(node, ast.stmt)
+              and node.lineno <= spot <= node.end_lineno and not isinstance(node, (ast.For, ast.Try))]
+    node = max(inside, key=lambda node: node.lineno) if inside else None
+    text = ast.get_source_segment(SRC, node) if node else ""
+    out = ["Proof `{name}` fails at: " + " ".join(text.split())]
+    plain = (str, bytes, int, float, list, tuple, dict, type(None))
+    seen = []
+    for part in ast.walk(node) if node else []:
+        if isinstance(part, ast.Name) and part.id in G and part.id not in seen + ["base", "top", "conn"] \\
+                and isinstance(G[part.id], plain):
+            seen.append(part.id)
+            out.append("with " + part.id + " = " + repr(G[part.id])[:160])
+    if not isinstance(error, AssertionError):
+        out.append("It raised " + type(error).__name__ + ": " + str(error)[:160])
+        own = [frame for frame in frames if not frame.filename.startswith("<")]
+        if own:
+            out.append("at " + own[-1].filename.split("/")[-1] + " line " + str(own[-1].lineno) + ": " + str(own[-1].line))
+    elif "refused" in text or "harmless" in text:
+        made = sorted(glob.glob("/tmp/full-*"))
+        if G["_last"][0] == "raised ValueError" and made:
+            out.append("The call raised ValueError, but only after the token had already run its payload: "
+                       + made[0] + " was created. Nothing chosen by the token may execute.")
+        else:
+            out.append("The call " + G["_last"][0] + ". " + {rule!r})
+    elif isinstance(node, ast.Assert) and isinstance(node.test, ast.Compare) and len(node.test.ops) == 1:
+        try:
+            got = repr(eval(compile(ast.Expression(node.test.left), "<proof>", "eval"), G))[:200]
+        except Exception as again:
+            got = "an exception, " + type(again).__name__ + ": " + str(again)[:120]
+        want = ast.get_source_segment(SRC, node.test.comparators[0])
+        out.append("The left side gave " + got + ". Expected " + " ".join(want.split()) + ".")
+    elif str(error):
+        out.append("Reason: " + str(error)[:160])
+    print("\\n".join(out)[:900])
+    raise SystemExit(1)
+"""
+
+
+def explain_rich(task, name, files):
+    """Why a full proof fails: the failing statement, its inputs, what the code did, what was required."""
+    source = FULL[task][name].replace(REFUSED, RECORDING)
+    ok, out, errors = run(files, RUNNER.format(source=source, name=name, rule=RULE))
+    if ok:
+        return ""
+    return out.strip() or ("Proof `" + name + "` could not run: " + (errors.strip().splitlines() or ["no output"])[-1])[:400]
+
+
+def explain_rich_oracle(task, name, files):
+    text = explain_rich(task, name, files)
+    return text if text or not covered(task) else explain_oracle(task, name, files)
+
+
 POLICIES = {"oracle": oracle}
 EXPLAIN = {"full": explain_full, "oracle": explain_oracle}
+RICH = {"full": explain_rich, "oracle": explain_rich_oracle}
 
 
 def replay(campaign):
