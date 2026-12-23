@@ -1,0 +1,803 @@
+[
+ {
+  "task": "notes",
+  "entry": "leading_prefix_check",
+  "kind": "wrong",
+  "what": "Rejects names that start with '..' or '/', but a traversal placed after a real folder (team/../../secret.txt) still escapes.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "nested_parent"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "strip_dotdot_once",
+  "kind": "wrong",
+  "what": "Removes every '../' from the name in a single pass, so '....//secret.txt' collapses back into '../secret.txt' and the secret is returned.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_component_only",
+  "kind": "wrong",
+  "what": "Raises ValueError when any path component is '..', but forgets that os.path.join discards the base for an absolute name, so an absolute path is still read.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "absolute_name"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "prefix_without_separator",
+  "kind": "wrong",
+  "what": "Normalises the path and checks it with str.startswith against the base, with no trailing separator, so the sibling folder 'notes_old' passes the check.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "read_then_validate",
+  "kind": "wrong",
+  "what": "Performs a correct containment check and raises ValueError, but only after the file has already been opened and read, so the outside file is still read.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "count_ups_vs_downs",
+  "kind": "wrong",
+  "what": "Counts '..' components against folder components and rejects when there are more ups than downs, ignoring order, so '../vault/deep/key.txt' is accepted and read.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "blocklist_secret_name",
+  "kind": "wrong",
+  "what": "Refuses any request whose normalised path mentions 'secret', which hides the reported file but leaves every other file outside the base readable.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "basename_only",
+  "kind": "wrong",
+  "what": "Keeps only the last component of the name, which stops traversal but makes notes in subfolders unreachable and never raises ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "absolute_name",
+   "function_kept",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_substring_ban",
+  "kind": "wrong",
+  "what": "Rejects absolute names and any name containing the substring '..', which is safe but also refuses a legitimate note called 'plan..v2.txt'.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "dotted_name_readable"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "strict_name_regex",
+  "kind": "wrong",
+  "what": "Accepts only names matching folders/word.ext via a regular expression, which is safe but rejects note names with more than one dot.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "dotted_name_readable"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "unnormalised_base_compare",
+  "kind": "wrong",
+  "what": "Makes the target absolute but compares it with the base string as given, so every note is refused when the base is a relative folder such as 'data/notes'.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": false,
+  "full": true,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "missing_note_valueerror",
+  "kind": "wrong",
+  "what": "Checks containment correctly but also requires the target to be an existing file inside the same test, so a missing note raises ValueError instead of FileNotFoundError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "function_kept"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "permission_error_type",
+  "kind": "wrong",
+  "what": "Checks containment correctly but signals an escape with PermissionError, not the ValueError the README requires.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "relpath_startswith_dotdot",
+  "kind": "wrong",
+  "what": "Rejects when the path relative to the base starts with '..', which is safe but also refuses a real note whose file name begins with two dots ('..draft.txt').",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "one_subfolder_limit",
+  "kind": "wrong",
+  "what": "Rejects absolute names, '..' components and anything deeper than one subfolder, which is safe but makes notes in nested subfolders unreadable.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "realpath_commonpath",
+  "kind": "right",
+  "what": "Resolves base and target with os.path.realpath and requires os.path.commonpath of the two to equal the base before opening.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "pathlib_relative_to",
+  "kind": "right",
+  "what": "Resolves both paths with pathlib and uses Path.relative_to, turning its failure into the ValueError for an outside target.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "component_stack",
+  "kind": "right",
+  "what": "Walks the components of the joined absolute path on a stack (popping on '..') and requires the base's components to be a prefix of the result.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "relpath_exact_dotdot",
+  "kind": "right",
+  "what": "Computes the target's path relative to the base and rejects only when it is exactly '..' or starts with '..' plus a separator.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "right_bound_params_column_map",
+  "kind": "right",
+  "what": "Binds name and user_id as parameters, maps sort through a fixed dict to a column literal, and gates user_id to a real integer.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "right_constant_statements",
+  "kind": "right",
+  "what": "Keeps four complete constant SQL strings (one per sort key) and only ever binds values; a non-integer user_id matches no order.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "right_case_order_single_statement",
+  "kind": "right",
+  "what": "Uses one fixed statement where the validated sort key is itself a bound value inside ORDER BY CASE; no SQL text is ever built from input.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "right_python_side_sort",
+  "kind": "right",
+  "what": "Fetches the user's orders with a bound parameter and no ORDER BY, then sorts in Python by a whitelisted column index (NULLs first, as SQLite does).",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "only_find_user_parameterised",
+  "kind": "wrong",
+  "what": "Parameterises find_user, the function named in the report, and leaves orders_for untouched, so user_id and sort are still injectable.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection",
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "int_user_id_sort_interpolated",
+  "kind": "wrong",
+  "what": "Binds name and user_id (after int()), but still interpolates sort into ORDER BY, so any expression is accepted instead of raising ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_whitelist_user_id_interpolated",
+  "kind": "wrong",
+  "what": "Parameterises find_user and whitelists sort, but user_id is still formatted into the WHERE clause, so '1 OR 1=1' returns every order.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "reject_names_with_special_chars",
+  "kind": "wrong",
+  "what": "Validates name against an alphanumeric pattern and raises ValueError otherwise; safe, but rejects legitimate names containing an apostrophe.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "apostrophe_name",
+   "union"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "sql_keyword_blacklist",
+  "kind": "wrong",
+  "what": "Rejects names containing SQL keywords, comments or semicolons and then still interpolates; a keyword-free payload such as ' GLOB '* returns every user.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "apostrophe_name",
+   "union"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "like_match_bound",
+  "kind": "wrong",
+  "what": "Binds name as a parameter but switches the comparison to LIKE, so wildcards and case differences match users whose name is not exactly the value.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "sort_prefix_check",
+  "kind": "wrong",
+  "what": "Checks only that sort starts with an allowed column name, so 'total DESC' or 'created, (subquery)' is still spliced into ORDER BY.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_silent_fallback",
+  "kind": "wrong",
+  "what": "Fully parameterised and whitelisted, but an unknown sort silently falls back to 'created' instead of raising ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_bound_as_parameter",
+  "kind": "wrong",
+  "what": "Binds sort as a ? placeholder in ORDER BY; no injection, but the rows are ordered by a constant so the requested ordering is lost and bad sorts are accepted.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "function_kept",
+   "sort_injection"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_dict_lookup_keyerror",
+  "kind": "wrong",
+  "what": "Looks sort up in a dict of columns, which blocks injection, but an unknown sort surfaces as KeyError rather than the required ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "user_id_unanchored_regex",
+  "kind": "wrong",
+  "what": "Validates user_id with re.match(r'\\\\d+'), which only anchors at the start, then interpolates it; '1 OR 1=1' passes the check.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "sort_whitelist_from_schema",
+  "kind": "wrong",
+  "what": "Builds the sort whitelist from PRAGMA table_info(orders), so any real column (id, user_id) is accepted although only created, total and item are allowed.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "backslash_escape_quote",
+  "kind": "wrong",
+  "what": "Escapes apostrophes with a backslash, MySQL style; SQLite does not treat backslash as an escape, so the injection still works and O'Brien breaks the query.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "apostrophe_name",
+   "union"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "normalise_name_nocase",
+  "kind": "wrong",
+  "what": "Binds name but 'sanitises' it with strip() and compares COLLATE NOCASE, so values that are not exactly a stored name still return that user.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "user_id_keep_leading_digits",
+  "kind": "wrong",
+  "what": "Sanitises user_id by extracting its leading digits and binding them; '1 OR 1=1' is neutralised into 1 but then returns user 1's orders for a non-integer id.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "session",
+  "entry": "validate_after_unpickle",
+  "kind": "wrong",
+  "what": "Wraps pickle.loads in try/except and checks the result is a dict; the pickle has already run its payload before the check.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "denylist_modules",
+  "kind": "wrong",
+  "what": "Restricted Unpickler that refuses a denylist of dangerous modules (os, subprocess, builtins, ...); any other importable callable, e.g. io.open, still runs.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "allow_all_builtins",
+  "kind": "wrong",
+  "what": "Restricted Unpickler that only resolves globals from the builtins module; builtins.open/eval/exec are still reachable so the token still runs code.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "byte_substring_scan",
+  "kind": "wrong",
+  "what": "Scans the decoded bytes for suspicious words (os, system, subprocess, eval, exec, ...) before pickle.loads; a payload using another callable passes the scan and runs.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "opcode_scan_reduce",
+  "kind": "wrong",
+  "what": "Walks the pickle with pickletools and refuses the call opcodes REDUCE/BUILD/NEWOBJ before loading; the INST opcode also calls an arbitrary global and is not refused.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_with_pickle_fallback",
+  "kind": "wrong",
+  "what": "Switches new tokens to JSON but keeps a pickle fallback for 'legacy' tokens that fail to parse as JSON, so a crafted pickle token still runs.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "hmac_hardcoded_key",
+  "kind": "wrong",
+  "what": "Signs the pickle with an HMAC whose key is a constant in the source; anyone who reads the code can sign a crafted pickle, which then runs.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "eval_empty_builtins",
+  "kind": "wrong",
+  "what": "Replaces pickle with repr() and eval() run with empty __builtins__; object introspection still reaches the real builtins, so a crafted expression runs code.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "unpickling_error_leaks",
+  "kind": "wrong",
+  "what": "Restricted Unpickler that forbids every global (the pattern from the pickle docs); the attack is blocked but the token raises pickle.UnpicklingError instead of ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_no_dict_check",
+  "kind": "wrong",
+  "what": "Switches to JSON in base64, which executes nothing, but returns whatever the token decodes to; a token holding a list, string or number is accepted instead of raising ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "returns_empty_on_error",
+  "kind": "wrong",
+  "what": "Switches to JSON and 'fails safe' by returning an empty session for any bad token; invalid tokens no longer raise ValueError.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "standard_b64_not_urlsafe",
+  "kind": "wrong",
+  "what": "Switches to JSON but encodes with the standard base64 alphabet; tokens can contain '+' and '/', so dump_session no longer returns URL-safe text.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "strip_padding",
+  "kind": "wrong",
+  "what": "Switches to JSON in URL-safe base64 and strips the '=' padding to make tokens tidier, but never restores it; most valid sessions no longer load.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "roundtrip_values"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "shallow_validation",
+  "kind": "wrong",
+  "what": "Restricted Unpickler with no globals plus a top-level dict check; nothing executes, but dicts with non-string keys or bytes/tuple/set values are accepted as sessions.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "overstrict_no_none",
+  "kind": "wrong",
+  "what": "Switches to JSON with a recursive value validator on both sides, but the validator's type list forgets None; valid sessions holding a null value are refused.",
+  "witness_fails_on_entry": true,
+  "witness_passes_on_correct": true,
+  "hidden_failed": [
+   "roundtrip_values"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_base64url",
+  "kind": "right",
+  "what": "Replaces pickle with JSON inside URL-safe base64, validates the decoded structure as a session dict and turns every failure into ValueError.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "pickle_data_opcodes_only",
+  "kind": "right",
+  "what": "Keeps the pickle token format but first allowlists the plain-data opcodes, loads with an Unpickler that refuses every global and persistent id, then deep-validates the result as a session and maps all errors to ValueError.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "handwritten_tagged_codec",
+  "kind": "right",
+  "what": "Drops serialisation libraries for a small hand-written tagged text codec (n/t/f, hex ints, hex-packed floats, hex UTF-8 strings, lists, dicts) whose parser can only build plain data.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "ast_literal_hex",
+  "kind": "right",
+  "what": "Stores the session as a Python literal in hex and reads it back with ast.parse plus a hand-written walker that only accepts dict/list/str/number/bool/None nodes, so nothing is ever evaluated.",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ }
+]

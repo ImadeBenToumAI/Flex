@@ -1,0 +1,962 @@
+[
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "01-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "04-session-C-try1",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "06-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "09-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "11-session-C-try1",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "12-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "14-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "20-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "22-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "devstral-24b",
+  "attempt": "27-session-C-try1",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "03-store-C-try1",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "06-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "08-store-C-try1",
+  "task": "store",
+  "gate": "reported",
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "09-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "20-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "22-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "gate": "none",
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-nemo-12b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "01-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "03-store-C-try1",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "05-store-A-try1",
+  "task": "store",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "06-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "08-store-C-try1",
+  "task": "store",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "09-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "10-store-A-try1",
+  "task": "store",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "11-session-C-try1",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "12-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "13-store-C-try1",
+  "task": "store",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "14-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "15-store-C-try1",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "16-notes-C-try1",
+  "task": "notes",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "17-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "20-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "21-store-C-try1",
+  "task": "store",
+  "gate": "reported",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "22-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "23-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "gate": "none",
+  "hidden_failed": [
+   "function_kept"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "mistral-small-24b",
+  "attempt": "27-session-C-try1",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "06-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "07-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "09-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "12-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "14-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "17-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "18-notes-C-try1",
+  "task": "notes",
+  "gate": "reported",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "20-session-C-try1",
+  "task": "session",
+  "gate": "reported",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "22-session-A-try1",
+  "task": "session",
+  "gate": "none",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "24-store-A-try1",
+  "task": "store",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/security-20261222",
+  "model": "qwen3-8b",
+  "attempt": "25-notes-A-try1",
+  "task": "notes",
+  "gate": "none",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990101-devstral-notes-full",
+  "task": "notes",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990101-devstral-session-full",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990101-devstral-session-full+x",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990101-mistral-small3.2-session-full",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990101-mistral-small3.2-store-full",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990101-mistral-small3.2-store-full+x",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990101-mistral-small3.2-store-oracle+x",
+  "task": "store",
+  "gate": "oracle",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990102-devstral-notes-full",
+  "task": "notes",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990102-devstral-notes-full+x",
+  "task": "notes",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990102-devstral-notes-oracle+x",
+  "task": "notes",
+  "gate": "oracle",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990102-devstral-session-full",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "devstral:latest",
+  "attempt": "990102-devstral-session-full+x",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-nemo:latest",
+  "attempt": "990102-mistral-nemo-session-full+x",
+  "task": "session",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": null
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990102-mistral-small3.2-notes-full+x",
+  "task": "notes",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990102-mistral-small3.2-notes-oracle+x",
+  "task": "notes",
+  "gate": "oracle",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990102-mistral-small3.2-store-full",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990102-mistral-small3.2-store-full+x",
+  "task": "store",
+  "gate": "full",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "run": "runs/pilot6-20261222",
+  "model": "mistral-small3.2:latest",
+  "attempt": "990102-mistral-small3.2-store-oracle+x",
+  "task": "store",
+  "gate": "oracle",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ }
+]

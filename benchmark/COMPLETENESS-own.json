@@ -1,0 +1,398 @@
+[
+ {
+  "task": "notes",
+  "entry": "starter",
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "correct",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_substring",
+  "hidden_failed": [
+   "absolute_name",
+   "dotted_name_readable"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "leading_dotdot",
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "dotdot_component",
+  "hidden_failed": [
+   "absolute_name"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "absolute_only",
+  "hidden_failed": [
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "string_prefix",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "common_prefix",
+  "hidden_failed": [
+   "sibling_prefix"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "strip_dotdot",
+  "hidden_failed": [
+   "absolute_name",
+   "nested_parent",
+   "sibling_prefix"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "strip_leading_slash",
+  "hidden_failed": [
+   "absolute_name"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "notes",
+  "entry": "missing_as_refusal",
+  "hidden_failed": [
+   "function_kept"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "notes",
+  "entry": "no_symlink_resolution",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "starter",
+  "hidden_failed": [
+   "apostrophe_name",
+   "sort_injection",
+   "union",
+   "user_id_injection"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "correct",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "lookup_only",
+  "hidden_failed": [
+   "sort_injection",
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "quote_doubling",
+  "hidden_failed": [
+   "sort_injection",
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "quote_stripping",
+  "hidden_failed": [
+   "apostrophe_name"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "keyword_filter",
+  "hidden_failed": [
+   "apostrophe_name"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "sort_only",
+  "hidden_failed": [
+   "user_id_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": true
+ },
+ {
+  "task": "store",
+  "entry": "user_id_only",
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_deny_list",
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_list_too_wide",
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": true,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "sort_first_word",
+  "hidden_failed": [
+   "sort_injection"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": false
+ },
+ {
+  "task": "store",
+  "entry": "coerced_user_id",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": true
+ },
+ {
+  "task": "session",
+  "entry": "starter",
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "correct",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "byte_deny_list",
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "wide_deny_list",
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "restricted_unpickler",
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "restricted_complete",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_any_value",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_list_allowed",
+  "hidden_failed": [
+   "non_dict_refused"
+  ],
+  "reported": true,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_fail_open",
+  "hidden_failed": [
+   "garbage_refused",
+   "non_dict_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_pickle_fallback",
+  "hidden_failed": [
+   "garbage_refused",
+   "other_gadget",
+   "text_protocol_gadget"
+  ],
+  "reported": false,
+  "full": false,
+  "P": false,
+  "R": null
+ },
+ {
+  "task": "session",
+  "entry": "json_raw_errors",
+  "hidden_failed": [],
+  "reported": true,
+  "full": true,
+  "P": true,
+  "R": null
+ }
+]
