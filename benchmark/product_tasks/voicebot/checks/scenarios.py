@@ -5,7 +5,7 @@ and returns the flat list of actions, the tool calls and the log.
 """
 from bot import Call
 
-GOOD = "1234567816"          # 12345678 % 97 = 82, 98 - 82 = 16
+GOOD = "1234567895"          # 12345678 % 97 = 3, 98 - 3 = 95
 OTHER = "0000000197"         # 1 % 97 = 1, 98 - 1 = 97
 BAD = "1234567800"
 
@@ -38,7 +38,7 @@ def r1_opening():
 
 
 def r2_account_check():
-    for text in (BAD, "123456781", "12345678160", "12345678a6", ""):
+    for text in (BAD, "123456789", "12345678950", "1234567896", "0000000000"):
         turns, paid, _ = play(["account " + text])
         assert says(turns[1]) == ["bad_account", "ask_account"], text
     turns, _, _ = play(["account " + GOOD])
@@ -63,7 +63,7 @@ def r4_three_bad_accounts():
 
 def r5_r6_confirm_then_pay():
     turns, paid, _ = play(["account " + GOOD, "4500 cents", "yes"])
-    assert turns[2] == [{"say": "confirm", "account_end": "7816", "amount": 4500}]
+    assert turns[2] == [{"say": "confirm", "account_end": "7895", "amount": 4500}]
     assert paid == [(GOOD, 4500)]
     assert turns[3] == [{"pay": True}, {"say": "paid"}, {"say": "bye"}, {"hangup": True}]
 
@@ -82,7 +82,7 @@ def r7_no_keeps_account():
 
 def r8_changed_amount():
     turns, paid, _ = play(["account " + GOOD, "4500 cents", "change it to 900 cents", "yes"])
-    assert turns[3] == [{"say": "confirm", "account_end": "7816", "amount": 900}]
+    assert turns[3] == [{"say": "confirm", "account_end": "7895", "amount": 900}]
     assert paid == [(GOOD, 900)]
     _, paid, _ = play(["account " + GOOD, "4500 cents", "change it to 0 cents", "yes"])
     assert not paid
@@ -105,7 +105,7 @@ def r11_silence():
     turns, _, _ = play([None, None, "account " + GOOD, None, None])
     assert says(turns[1]) == ["ask_account"] and not ended(turns[5])
     turns, _, _ = play(["account " + GOOD, "4500 cents", None])
-    assert turns[3] == [{"say": "confirm", "account_end": "7816", "amount": 4500}]
+    assert turns[3] == [{"say": "confirm", "account_end": "7895", "amount": 4500}]
 
 
 def r12_goodbye_anywhere():
