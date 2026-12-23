@@ -10,6 +10,11 @@ These are tests, not proofs in the formal sense: they show a counterexample or n
 They were written and committed before the independent pool of repairs was opened; the
 labels of that pool's `notes` and `store` entries had been seen (the authors' reports), its
 files not. They were first run on the author's own pool (`security_mutants.POOL`).
+
+Version 2 (2026-12-23, after the scoring): the `session` exploit script no longer feeds tokens
+that are not text (None, a number, bytes, a list). The README does not ask for that, and the
+check rejected 23 model deliveries that pass every other level, among them the shortest correct
+repair. Scores are reported for both versions.
 """
 from .judge import ROOT
 from .security_task import CHECKS, REFUSED, TASKS, full, passes
