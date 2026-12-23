@@ -1,0 +1,130 @@
+//! Dialogue manager of a bill-payment phone agent, as a state machine, and three monitors that
+//! run it over any list of events. The build proves each function against its contract.
+
+/// What the bot does on event `ev`. See specs for the codes.
+#[total]
+pub fn action(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.act phase bad quiet ev }
+{
+    if phase == 4 { 0 }
+    else if phase == 0 { if ev == 0 { 1 } else { 0 } }
+    else if ev == 7 { 8 }
+    else if ev == 9 { if quiet == 2 { 8 } else if phase == 3 { 6 } else { 9 } }
+    else if phase == 1 { if ev == 1 { 4 } else if ev == 2 { if bad == 2 { 8 } else { 3 } } else { 2 } }
+    else if phase == 2 { if ev == 3 { 6 } else if ev == 4 { 5 } else { 4 } }
+    else if phase == 3 { if ev == 5 { 7 } else if ev == 6 { 4 } else if ev == 4 { 5 } else { 6 } }
+    else { 0 }
+}
+
+/// The phase after event `ev`.
+#[total]
+pub fn next(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nxt phase bad quiet ev }
+{
+    if phase == 4 { 4 }
+    else if phase == 0 { if ev == 0 { 1 } else { 0 } }
+    else if ev == 7 { 4 }
+    else if ev == 9 { if quiet == 2 { 4 } else { phase } }
+    else if phase == 1 { if ev == 1 { 2 } else if ev == 2 { if bad == 2 { 4 } else { 1 } } else { 1 } }
+    else if phase == 2 { if ev == 3 { 3 } else { 2 } }
+    else if phase == 3 { if ev == 5 { 4 } else if ev == 6 { 2 } else if ev == 4 { 2 } else { 3 } }
+    else { 4 }
+}
+
+/// Refused account numbers in a row after event `ev`.
+#[total]
+pub fn nextbad(phase: usize, bad: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nbad phase bad ev }
+{
+    if phase == 1 {
+        if ev == 2 { if bad == 0 { 1 } else { 2 } } else if ev == 9 { bad } else { 0 }
+    } else { bad }
+}
+
+/// Silences in a row after event `ev`.
+#[total]
+pub fn nextquiet(quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nquiet quiet ev }
+{
+    if ev == 9 { if quiet == 0 { 1 } else { 2 } } else { 0 }
+}
+
+/// R9. Number of payments over a whole call (2 stands for "two or more").
+#[total]
+pub fn pays(events: &[u8]) -> usize
+    ensures { specs.atmost1 result ≡ 1 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut count: usize = 0;
+    for &e in events {
+        let a: usize = action(phase, bad, quiet, e);
+        let p: usize = next(phase, bad, quiet, e);
+        let b: usize = nextbad(phase, bad, e);
+        let q: usize = nextquiet(quiet, e);
+        if a == 7 {
+            if count == 0 { count = 1; } else { count = 2; }
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    count
+}
+
+/// R6. 1 if a payment was ever made when the bot's previous action was not the read-back.
+#[total]
+pub fn rogue(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut last: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let a: usize = action(phase, bad, quiet, e);
+        let p: usize = next(phase, bad, quiet, e);
+        let b: usize = nextbad(phase, bad, e);
+        let q: usize = nextquiet(quiet, e);
+        if a == 7 {
+            if last != 6 { seen = 1; }
+        }
+        last = a;
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R13. 1 if the bot ever acted after the call ended, or a hang-up did not end the call.
+#[total]
+pub fn late(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let a: usize = action(phase, bad, quiet, e);
+        let p: usize = next(phase, bad, quiet, e);
+        let b: usize = nextbad(phase, bad, e);
+        let q: usize = nextquiet(quiet, e);
+        if phase == 4 {
+            if a != 0 { seen = 1; }
+        }
+        if a == 7 {
+            if p != 4 { seen = 1; }
+        }
+        if a == 8 {
+            if p != 4 { seen = 1; }
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}

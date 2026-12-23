@@ -1,0 +1,54 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+from std.Bool use cond
+
+-- Dialogue manager of a bill-payment phone agent, as a state machine.
+--
+-- phase : 0 not started, 1 wants the account, 2 wants the amount, 3 waits for the answer to
+--         the read-back, 4 ended
+-- bad   : refused account numbers in a row (0, 1, 2)
+-- quiet : silences in a row (0, 1, 2)
+-- ev    : 0 start, 1 valid account, 2 refused account, 3 valid amount, 4 refused amount,
+--         5 yes, 6 no, 7 goodbye, 8 anything else, 9 silence
+-- act   : 0 nothing, 1 greet and ask the account, 2 ask the account, 3 refuse the account,
+--         4 ask the amount, 5 refuse the amount, 6 read back and ask to confirm, 7 pay then
+--         goodbye and hang up, 8 goodbye and hang up, 9 repeat the last question
+
+abbrev pub act : ℕ → ℕ → ℕ → ℕ → ℕ
+act phase bad quiet ev =
+  cond (eqb phase 4) 0
+    (cond (eqb phase 0) (cond (eqb ev 0) 1 0)
+      (cond (eqb ev 7) 8
+        (cond (eqb ev 9) (cond (eqb quiet 2) 8 (cond (eqb phase 3) 6 9))
+          (cond (eqb phase 1) (cond (eqb ev 1) 4 (cond (eqb ev 2) (cond (eqb bad 2) 8 3) 2))
+            (cond (eqb phase 2) (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 4))
+              (cond (eqb phase 3) (cond (eqb ev 5) 7 (cond (eqb ev 6) 4 (cond (eqb ev 4) 5 6))) 0))))))
+
+abbrev pub nxt : ℕ → ℕ → ℕ → ℕ → ℕ
+nxt phase bad quiet ev =
+  cond (eqb phase 4) 4
+    (cond (eqb phase 0) (cond (eqb ev 0) 1 0)
+      (cond (eqb ev 7) 4
+        (cond (eqb ev 9) (cond (eqb quiet 2) 4 phase)
+          (cond (eqb phase 1) (cond (eqb ev 1) 2 (cond (eqb ev 2) (cond (eqb bad 2) 4 1) 1))
+            (cond (eqb phase 2) (cond (eqb ev 3) 3 2)
+              (cond (eqb phase 3) (cond (eqb ev 5) 4 (cond (eqb ev 6) 2 (cond (eqb ev 4) 2 3))) 4))))))
+
+abbrev pub nbad : ℕ → ℕ → ℕ → ℕ
+nbad phase bad ev =
+  cond (eqb phase 1) (cond (eqb ev 2) (cond (eqb bad 0) 1 2) (cond (eqb ev 9) bad 0)) bad
+
+abbrev pub nquiet : ℕ → ℕ → ℕ
+nquiet quiet ev = cond (eqb ev 9) (cond (eqb quiet 0) 1 2) 0
+
+-- R9: the payment happens at most once. `once pays phase` is 1 when no payment was made, or
+-- exactly one was made and the call has ended.
+abbrev pub atmost1 : ℕ → ℕ
+atmost1 pays = cond (eqb pays 0) 1 (cond (eqb pays 1) 1 0)
+
+abbrev pub once : ℕ → ℕ → ℕ
+once pays phase = cond (eqb pays 0) 1 (cond (eqb pays 1) (cond (eqb phase 4) 1 0) 0)
+
+-- R6: while the bot waits for the answer to a read-back, its last action was that read-back.
+abbrev pub asked : ℕ → ℕ → ℕ
+asked phase last = cond (eqb phase 3) (cond (eqb last 6) 1 0) 1

@@ -1,0 +1,22 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.voicecore.crate.given use pays-given, rogue-given, late-given
+from Rattle.voicecore.specs use once, asked
+from Prim.Native.Nat use ℕ
+from std.Path use ◌≡◌
+
+abbrev pub pays {𝓁} : pays-given {𝓁, _}
+pays = record {
+  loop-e = λ now. once now.count now.phase ≡ 1;
+}
+
+abbrev pub rogue {𝓁} : rogue-given {𝓁, _}
+rogue = record {
+  loop-e = λ now. (now.seen ≡ 0) × (asked now.phase now.last ≡ 1);
+}
+
+abbrev pub late {𝓁} : late-given {𝓁, _}
+late = record {
+  loop-e = λ now. now.seen ≡ 0;
+}
