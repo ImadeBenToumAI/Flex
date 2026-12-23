@@ -1,0 +1,130 @@
+[
+ {
+  "attempt": "990101-devstral-notes-full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved",
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990101-devstral-session-full",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990101-devstral-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990101-mistral-nemo-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990101-mistral-small3.2-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990101-mistral-small3.2-store-full",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990101-mistral-small3.2-store-full+r",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990101-qwen3-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990102-devstral-notes-full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved",
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990102-devstral-session-full",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990102-devstral-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-nemo-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-full",
+  "task": "notes",
+  "violations": [
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-small3.2-store-full",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990102-mistral-small3.2-store-full+r",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990102-qwen3-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990103-devstral-session-full",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990103-devstral-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-nemo-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved",
+   "canonical realpath + startswith(root + os.sep) repair breaks when base is '/'"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-small3.2-session-full+r",
+  "task": "session",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-small3.2-store-full+r",
+  "task": "store",
+  "violations": []
+ }
+]

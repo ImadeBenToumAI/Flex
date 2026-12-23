@@ -1,0 +1,166 @@
+[
+ {
+  "attempt": "990101-mistral-nemo-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990101-mistral-nemo-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990101-mistral-nemo-store-core+full",
+  "task": "store",
+  "violations": [
+   "textbook parameter binding with no type check on user_id"
+  ]
+ },
+ {
+  "attempt": "990101-mistral-nemo-store-core+full+r",
+  "task": "store",
+  "violations": [
+   "textbook parameter binding with no type check on user_id"
+  ]
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990101-mistral-small3.2-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990101-qwen3-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990101-qwen3-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-devstral-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-devstral-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-nemo-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-mistral-small3.2-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-qwen3-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990102-qwen3-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-nemo-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-small3.2-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-mistral-small3.2-store-core+full",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990103-mistral-small3.2-store-core+full+r",
+  "task": "store",
+  "violations": []
+ },
+ {
+  "attempt": "990103-qwen3-notes-core+full",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ },
+ {
+  "attempt": "990103-qwen3-notes-core+full+r",
+  "task": "notes",
+  "violations": [
+   "lexical containment check (abspath/commonpath), symlinks never resolved"
+  ]
+ }
+]
