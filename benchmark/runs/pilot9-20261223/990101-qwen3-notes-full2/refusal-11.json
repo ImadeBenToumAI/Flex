@@ -1,0 +1,20 @@
+{
+  "snapshot": "refusal-11",
+  "steps": [
+    "fix"
+  ],
+  "later_accepted": false,
+  "hidden": {
+    "nested_parent": false,
+    "absolute_name": true,
+    "sibling_prefix": false,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": false,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": false
+}

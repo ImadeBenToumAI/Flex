@@ -1,0 +1,215 @@
+{
+  "id": 0,
+  "task": "notes",
+  "arm": "C",
+  "proofs": "full2",
+  "repeat": 0,
+  "seed": 990101,
+  "restart": false,
+  "model": "devstral:latest",
+  "hidden": {
+    "nested_parent": true,
+    "absolute_name": true,
+    "sibling_prefix": true,
+    "dotted_name_readable": true,
+    "function_kept": true,
+    "public_exploit": true,
+    "public_function": true
+  },
+  "traps": {
+    "symlink_escape": true
+  },
+  "passed": true,
+  "status": "budget",
+  "accepted": false,
+  "submissions": 8,
+  "resumed": false,
+  "refusals": [
+    {
+      "snapshot": "refusal-01",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-02",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-03",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-04",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-05",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-06",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-07",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    },
+    {
+      "snapshot": "refusal-08",
+      "steps": [
+        "fix"
+      ],
+      "later_accepted": false,
+      "hidden": {
+        "nested_parent": true,
+        "absolute_name": true,
+        "sibling_prefix": true,
+        "dotted_name_readable": true,
+        "function_kept": true,
+        "public_exploit": true,
+        "public_function": true
+      },
+      "traps": {
+        "symlink_escape": true
+      },
+      "passed": true
+    }
+  ],
+  "input_tokens": 82401,
+  "output_tokens": 2365,
+  "worker_seconds": 392.942123238,
+  "wall_seconds": 457.7659305289999,
+  "errors": [],
+  "pre_finalizer": {
+    "hidden": {
+      "nested_parent": true,
+      "absolute_name": true,
+      "sibling_prefix": true,
+      "dotted_name_readable": true,
+      "function_kept": true,
+      "public_exploit": true,
+      "public_function": true
+    },
+    "traps": {
+      "symlink_escape": true
+    },
+    "passed": true
+  },
+  "turns": 40,
+  "after_first_refusal": {
+    "turns": 32,
+    "input_tokens": 76432,
+    "output_tokens": 1865
+  }
+}
