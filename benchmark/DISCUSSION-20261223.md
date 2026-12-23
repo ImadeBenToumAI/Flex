@@ -118,9 +118,9 @@ already known (FileNotFoundError for a name that leaves the folder).
 All 23 deliveries that fail a hidden check are rejected by the full proofs and by the class proofs.
 
 **An independent reviewer who could read the proofs broke them.** Given the full and class-level
-scripts and asked to defeat them, a reviewer produced 22 plausible wrong repairs that pass all
-of them (6 `notes`, 8 `store`, 11 `session`, of which 3 tuned to the test inputs), each with a
-witness, and 4 right repairs that are rejected (`independent/review-findings.json`). Examples:
+scripts and asked to defeat them, a reviewer produced 25 wrong repairs that pass all of them
+(6 `notes`, 8 `store`, 11 `session`), each with a witness: 22 plausible ones and 3 tuned to the
+test inputs. The reviewer also produced 4 right repairs that are rejected (`independent/review-findings.json`). Examples:
 a symlink inside the folder; a sort value with a trailing newline; a `GLOB` lookup; a token
 format the hostile tokens of the proofs never target. Blind authors: 40 of 45 rejected. An
 author who can read the proofs: 22 ways through.
