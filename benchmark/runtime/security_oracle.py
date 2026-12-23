@@ -198,7 +198,7 @@ except BaseException as error:
     plain = (str, bytes, int, float, list, tuple, dict, type(None))
     seen = []
     for part in ast.walk(node) if node else []:
-        if isinstance(part, ast.Name) and part.id in G and part.id not in seen + ["base", "top", "conn"] \\
+        if isinstance(part, ast.Name) and part.id in G and part.id not in seen + ["top", "conn"] \\
                 and isinstance(G[part.id], plain):
             seen.append(part.id)
             out.append("with " + part.id + " = " + repr(G[part.id])[:160])
