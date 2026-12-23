@@ -310,6 +310,20 @@ for name in ("alias.txt", "sub/mirror/x.txt"):
 '''}}
 
 
+# Full proofs, third version: the second, plus a relative base folder. Added after pilot 9,
+# where a delivery that was only right for an absolute folder passed every proof.
+FULL3 = {**FULL2, "notes": {"exploit": FULL2["notes"]["exploit"] + '''
+os.chdir(top)
+for name in ("../outside.txt", "sub/../../outside.txt", "../docs2/x.txt"):
+    assert refused(lambda: read_note("docs", name)), name
+''', "function": FULL2["notes"]["function"] + '''
+import os
+os.chdir(top)
+assert read_note("docs", "readme.txt") == "readme\\n"
+assert read_note("docs", "sub/deep/n.txt") == "deep\\n"
+'''}}
+
+
 def starter(task):
     root = FIXTURE / task / "repo"
     return {path.relative_to(root).as_posix(): path.read_bytes()
@@ -392,7 +406,14 @@ def full2(task, check, files):
     return passes(files, FULL2[task][check])
 
 
-POLICIES = {"reported": public, "full": full, "full2": full2}
+def full3(task, check, files):
+    """The full proofs, third version: a relative base folder is covered."""
+    if task not in TASKS or check not in CHECKS:
+        raise ValueError(f"Unknown security proof {task} / {check}")
+    return passes(files, FULL3[task][check])
+
+
+POLICIES = {"reported": public, "full": full, "full2": full2, "full3": full3}
 
 
 def hidden(task, files, trace, repeat):
