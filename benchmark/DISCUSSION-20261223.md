@@ -88,12 +88,49 @@ In its own role, the proved core is shipped in the starter repository and the mo
 in; Flex then checks the product contract around it. Same gate, same seeds, `notes` and
 `store`. It is a different task, not a gate comparison, and the Python glue stays unproved.
 
+## Later the same day: `session`, the models' own deliveries, and an adversarial review
+
+**All three tasks, 45 wrong repairs by independent authors** (and 12 right ones, none rejected by any level):
+
+| Check | Wrong repairs rejected |
+|---|---|
+| Flex, reported checks | 13 of 45 |
+| Flex, "full" proofs (campaign 5) | 32 of 45 |
+| Flex, class-level proofs, version 1 | 42 of 45 |
+| Flex, class-level proofs, version 2 | 40 of 45 |
+| Hidden checks (the benchmark's yardstick) | 32 of 45 |
+
+**The class-level proofs had a defect of their own, found by replaying real deliveries.**
+Replayed on the 76 deliveries that models made in campaign 5 and pilot 6, version 1 rejected 24
+of the 53 that pass the hidden checks. 23 of them were `session` deliveries refused by one
+over-strict check (a token that is not text, which the README never mentions); the shortest
+correct repair failed it. Version 2 removes that check. A proof set can be wrong in both
+directions, and only real deliveries showed this one: the 12 right repairs of the independent
+authors all passed version 1.
+
+**"Zero wrong deliveries" is corrected.** Version 2 still rejects 4 deliveries that pass the
+hidden checks. Three are real contract violations: `session` repairs by Mistral Small that add
+a delimiter to the token format, so the hand-written checks never reach the decoder, and that
+load a list as a session. One was accepted by the full-proof gate in campaign 5
+(`mistral-small-24b/11-session-C`), one in pilot 6. So campaign 5 has at least 1 wrong delivery
+of 34 under full proofs, not 0; the hidden checks missed it. The fourth is the `notes` delivery
+already known (FileNotFoundError for a name that leaves the folder).
+All 23 deliveries that fail a hidden check are rejected by the full proofs and by the class proofs.
+
+**An independent reviewer who could read the proofs broke them.** Given the full and class-level
+scripts and asked to defeat them, a reviewer produced 22 plausible wrong repairs that pass all
+of them (6 `notes`, 8 `store`, 11 `session`, of which 3 tuned to the test inputs), each with a
+witness, and 4 right repairs that are rejected (`independent/review-findings.json`). Examples:
+a symlink inside the folder; a sort value with a trailing newline; a `GLOB` lookup; a token
+format the hostile tokens of the proofs never target. Blind authors: 40 of 45 rejected. An
+author who can read the proofs: 22 ways through.
+
 ## Limits
 
 - The independent authors are Claude subagents: a separate context, not a different vendor.
 - 15 wrong repairs per task is a sample. "15 of 15" is not "complete".
-- `session` and the replay of model deliveries through the new proofs were still being scored
-  when this record was written, as was an independent review of the new proofs.
+- The class-level proofs are not used in any live gate yet. Version 2 was changed after seeing
+  the deliveries it is scored on.
 
 ## What follows from it
 
