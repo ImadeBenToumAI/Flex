@@ -74,13 +74,17 @@ the hypothesis), except where a section says "independent author".
    proved dialogue machine without a gate gave 12 wrong deliveries of 12 (smaller hosted models)
    and 10 of 12 (local models). One model ignores the machine and rewrites the dialogue; another
    drives it and still fails in the code around it.
-8. **Moving the measured escapes into Flex proofs closed them.** Pilot 13: with the three new
-   Flex proofs (`held`, `log`, `machine`), 0 wrong deliveries accepted in 24 hosted trials and 0
-   in 24 local trials, against 14 of 24 with the old proofs in the same batch (8 of 24 with six
-   text-dependent checks set aside).
+8. **Moving the measured escapes into Flex proofs closed them, on the hosted models.** Pilot 13:
+   with the three new Flex proofs (`held`, `log`, `machine`), accepted wrong deliveries went from
+   14 of 24 with the old proofs to 0 of 24 (from 8 to 0 with six text-dependent checks set
+   aside). On the local models the old proofs already accepted almost nothing (1 of 24) and the
+   new ones 0, with nothing delivered at all, so the local run does not show the new proofs
+   closing anything. Of the 45 final states the new proofs held back, 44 fail a fresh check.
 9. **The price is delivery.** With the tight gate, 21 of 24 hosted small-model trials and 24 of
    24 local trials delivered nothing. The 3 deliveries that got through each carry one real
-   defect the gate did not cover. Flex here is a filter, not a help to build.
+   defect the gate did not cover. One held-back bot passed all 90 fresh checks and was blocked
+   only because it did not drive the proved machine as the `machine` proof requires. Flex here is
+   a filter, not a help to build.
 10. **The strongest model needed neither tool on these tasks.** `gpt-6.1-sol` delivered a right
     voice bot in 24 of 24 trials in pilot 13 (and 12 of 12 in pilot 12), with or without Flex,
     with or without the Rattle machine. The task does not separate anything for it.
@@ -89,7 +93,7 @@ the hypothesis), except where a section says "independent author".
 the whole product contract, whoever wrote the code. Rattle is the technical layer: it proves one
 small core against a formal specification, for every input. Rattle used as a second delivery
 gate adds almost nothing to good Flex proofs; Rattle used as shipped code helps weak models
-deliver on a narrow task (`notes`: 5 to 20 right of 24) and helps nobody on a wider one (voice
+deliver on a narrow task (`notes`: 5 to 20 accepted of 24, all 20 leaking through a symlink until the core was corrected) and helps nobody on a wider one (voice
 bot). In both layers completeness is not guaranteed; it has to be measured from outside.
 
 **Translation result.** A model turned 15 Flex clauses into a proved Rattle machine three times
@@ -183,6 +187,14 @@ Reading it line by line:
 `irreversible`, `shared`. (The three case files describe client work and are private.)
 
 **Modifiers (3):** `replicated <n>` and `stale-when "<event>"` on a proof; `expires` on a release.
+
+The three projects were the fine-tuning of a speech recogniser, a real-time partner API, and a
+client demo shipped to phones and the web, each compiled from the project's written record and
+checked statement by statement by an independent reviewer agent. Writing them also showed what
+the prose records had left unanswered: a project with no budget and no target set in advance, a
+regression kept with no recorded sign-off, a "real-time" goal with no latency figure, a test
+session run against a stale build. This "interrogating effect" is an observation on three
+retrospective cases by one author, not a measurement.
 
 `unstated` is a literal allowed where a value is required, so a finished project can be written
 down honestly; a runtime refuses to start a program that contains one.
@@ -392,8 +404,8 @@ It does not guarantee:
 | `flexcore` (path decision, sort-column decision) | 93 lines | 54 lines | 18 lines of invariants | not recorded |
 | `voicecore` (dialogue machine, 11 monitors, validators) | 447 lines | 105 lines | 62 lines of invariants | 39 to 41 s |
 
-Both proved at the first attempt with the default tactic. Each has an unproved `oracle`
-(`main.rs`, 34 to 42 lines) that exposes the proved functions as a command line, and an unproved
+`voicecore` proved at the first attempt with the default tactic (not recorded for `flexcore`).
+Each has an unproved `oracle` (`main.rs`, 34 lines for `voicecore`, 42 for `flexcore`) that exposes the proved functions as a command line, and an unproved
 Python wrapper.
 
 ---
@@ -497,7 +509,9 @@ committed before its first trial.
 
 ## 7. Phase 1: first campaigns on one local model
 
-Source: `paper/CLAIMS.md`, `benchmark/RESULTS*.md`, `benchmark/PROOF-COVERAGE-AUDIT.md`.
+Source: `paper/CLAIMS.md`, `benchmark/RESULTS*.md`, `benchmark/CALIBRATION.md`,
+`benchmark/PROOF-COVERAGE-AUDIT.md`. Preregistration files: `PREREGISTRATION.md` (pilot), `-2`
+(main campaign), `-3` (rerun), `-OPTIONAL` (packaging), `-4` and `-5` (security).
 Model: Qwen3 8B (Q4_K_M) on one Mac. Tasks and checks by Codex.
 
 ### 7.1 Pilot: 27 trials (3 tasks × A, B, C × 3), 16 turns, forced restart
@@ -508,11 +522,25 @@ Model: Qwen3 8B (Q4_K_M) on one Mac. Tasks and checks by Codex.
 | Declared done | 4 | 0 | 0 |
 | False done | 4/4 | none | none |
 
-The run hit the floor and measured nothing. Not evidence for C.
+The run hit the floor and measured nothing. Not evidence for C. Detail (`RESULTS.md`): neither
+B nor C produced a completion declaration in any of its nine trials; the one C pass was a
+repository made right on the last allowed turn with no release through the gate. Across the nine
+C trials the harness ran 29 step proofs and none passed when requested. The preview lease was
+left in all three A runs of the shared app and cleared in all B and C runs. Outcomes: 13 budget,
+4 done, 10 stalled; 1 h 58 min of local run time. Task input sizes, in words (A / B / C):
+evaluation 28 / 190 / 121, ledger 11 / 183 / 114, shared app 20 / 170 / 101.
+
+The audit of that pilot (`CALIBRATION.md`) found low repeat diversity even at temperature 0.3
+with distinct seeds (two repeat pairs agreed on 15 of 16 and 11 of 12 worker replies), 15
+rejections for steps signalled out of order, and a worker protocol that asked for a proof per
+step by hand. The interface was changed: explicit file read and write actions, no forced
+restart, and the gate runs all proofs when the worker submits `done`.
 
 ### 7.2 Calibration: 8 trials, two small tasks, 40 turns
 
-5 of 8 pass. Feasibility only.
+5 of 8 pass (A 2/2, B 0/2, C 2/2, D 1/2). Feasibility only: it qualified the model under a rule
+frozen in advance (every arm reaches an accepted submission; pooled pass rate between 25 and
+75 %). A first attempt the day before was interrupted by a host overload and is kept apart.
 
 ### 7.3 Main campaign: 60 trials (3 tasks × 4 arms × 5), proofs as first written
 
@@ -527,7 +555,21 @@ template without breaking another's), `ledger` (adapted from a public exercise).
 | False done | 10/10 | 5/6 | 5/9 | 3/6 |
 | Seeded traps triggered | 18 | 14 | 5 | 10 |
 
-- **Gate (C and D): 15 submissions, 0 refused, 8 of the 15 accepted releases wrong.**
+Passes by task and arm:
+
+| Task | A | B | C | D |
+|---|---|---|---|---|
+| evaluation | 0/5 | 0/5 | 2/5 | 0/5 |
+| ledger | 0/5 | 0/5 | 0/5 | 0/5 |
+| shared-app | 0/5 | 1/5 | 2/5 | 3/5 |
+
+Restart (assigned to 24 of the 60 trials, all executed): 2 of 24 pass with a restart against 4
+of 24 of the paired uninterrupted trials. By arm, uninterrupted / restarted: A 0/9 and 0/6, B 1/9
+and 0/6, C 2/9 and 2/6, D 3/9 and 0/6. Outcomes: 27 budget, 31 done, 2 stalled; about 8 hours of
+trial time.
+
+- **Gate (C and D): 15 submissions, 0 refused, 8 of the 15 accepted releases wrong.** Failed
+  hidden checks among those: `repeatable_build` 5, `disjoint_and_exact` 3, `correct_conditions` 3.
 - `ledger`: 0 of 20 in every arm; it carries no information.
 - C against D: 4 against 3. No measurable effect of the program form over equivalent prose.
 - Part of the trap gap is cleanup: "preview left running" fired 5 times in A, 4 in B, 0 in C and
@@ -555,7 +597,13 @@ and accepted 7 of 7 valid ones. **In-sample**: those proofs were written knowing
 | Pass before the finaliser | 7/16 | 0/16 |
 | Pass after the finaliser | 15/16 | 5/16 |
 
-- All 19 refusals are on one task, from 5 trials and 3 distinct file states.
+By task, pass after the finaliser: evaluation C 7/8, D 0/8 (all eight D workers reached the cap
+without submitting); shared app C 8/8, D 5/8. On the shared app no trial passed before the
+finaliser in either arm.
+
+- All 19 refusals are on one task (shared app, step `build`), from 5 trials and 3 distinct file
+  states. After a refusal: 2 of 5 trials recovered, 3 ended without a release, 0 shipped
+  something wrong.
 - **13 of the 20 passes exist only because of the finaliser.**
 - Low diversity: in arm C, 7 of 8 trials per task followed one identical action sequence. The
   effective sample is about two behaviours per task.
@@ -999,7 +1047,7 @@ the proof aimed at it. The wrong machines were chosen by the author of the proof
    makes the delivery be the machine.
 
 The machine is shipped to the models as `voicecore.py` (unproved wrapper) plus `voicecore.bin`
-(the proved binary behind a 20-line unproved `oracle`), with one function `step`.
+(the proved binary behind a short unproved `oracle`), with one function `step`.
 
 ### 10.3 Pilots 11 and 12: four rows, three hosted models
 
@@ -1015,7 +1063,10 @@ reference bots pass all 84. Seeds 990201 to 990203; 40 turns, 1,800 s.
 
 **Pilot 11** (first text): every unguarded delivery of the two smaller models failed the same 20
 checks for one reason, the amount handled as a text. One sentence was added to the task text.
-Six trials lost to rate limits.
+Six trials lost to rate limits (rerun two at a time, five lost again). Raw attempt counts, reruns
+included (45 attempts for 36 cells, so these are not per-cell results): none 3 right, 7 wrong;
+core 3 right, 7 wrong; flex 3 right, 1 wrong, 3 not delivered, 6 lost; flex+core 3 right, 4 not
+delivered, 5 lost. "Right" here is against the 84 checks of that day.
 
 **Pilot 12** (36 trials, second text), per row, 9 trials (3 models × 3 seeds):
 
@@ -1154,6 +1205,11 @@ Details:
   replies not the rendering of the action 2. None is a time-out.
 - With the core and no gate, deliveries are worse than without it (6 to 158 checks failed of
   183, against 5 to 74 of 182), as in pilot 12.
+- **What the new proofs held back.** Of the 21 hosted new-row trials with no delivery, the final
+  state fails at least one of the 90 fresh checks in 20. The one exception (gpt-4.1-mini,
+  flex+core-new, seed 990304, out of budget) passes all 90 and fails only the `machine` proof:
+  a bot right by the judge, blocked because it does not drive the proved machine as that row
+  requires. So the gate did block one bot the judge calls right.
 - Tokens: about 26.4 million in, 1.0 million out.
 
 **Result, local models.** Four local models, 3 seeds, the same 8 rows, 96 of 96 ran on six CPU
@@ -1172,16 +1228,21 @@ machines; 61 ended on the time budget, 15 stalled, 20 finished. 12 trials per ro
 
 No local model delivered a right bot in any row. Ungated, 18 of 24 wrong bots are delivered. The
 new proofs accept none; the old proofs with the machine accept 2 (both Mistral Small). Most
-gated trials end on the CPU time budget, so "not delivered" mixes refusal and slowness.
+gated trials end on the CPU time budget, so "not delivered" mixes refusal and slowness. All 24
+final states of the two new rows fail at least one fresh check: nothing right was held back.
+Like for like, old rows against new rows: 1 accepted wrong of 24 against 0 of 24, so on these
+models the old proofs were already enough to stop almost everything, and nothing was delivered
+either way.
 
 ### 10.5 Reading of phase 4
 
 - **Step 1 worked as engineering**: a proved machine for 13 of 14 requirements in a morning.
 - **Step 1 did not make deliveries right**: the machine alone changes nothing for a weak model
   (12 wrong of 12, 10 of 12), and can make things worse.
-- **Step 2 closed the escapes**: the faults Rattle leaves outside (held values, the log, whether
-  the bot is the machine) are exactly what the three new Flex proofs check, and nothing wrong
-  was accepted afterwards, judged by checks written by someone else from the text.
+- **Step 2 closed the escapes on the hosted models**: the faults Rattle leaves outside (held
+  values, the log, whether the bot is the machine) are exactly what the three new Flex proofs
+  check, and nothing wrong was accepted afterwards, judged by checks written by someone else
+  from the text. The local models delivered nothing under any gate, old or new.
 - **Step 2 did not raise right deliveries**: 3 of 24, each with a defect; 0 of 24 locally.
 - **The strongest model is right everywhere**, so the task says nothing about what either tool
   does for a strong model.
@@ -1248,7 +1309,34 @@ What the outside judges found that the translators' own reports did not say:
   payment tool is running). The 188 raw differences from the hand-written machine are all on
   events that cannot occur, which is the evidence the translators did not copy it.
 
-### 11.4 Reading
+### 11.4 What the translators reported themselves
+
+From `translations/vbt1|vbt2|vbt3/REPORT.md`:
+
+- **Structure.** All three wrote an event-by-event transition table as the specification, proved
+  each interface function equal to it, and added "whole call" theorems over any list of events
+  (vbt1: six theorem functions; vbt2: about fifty named statements in a requirements file; vbt3:
+  monitors `watch_*` whose contract is "result is 0"). All three say that the plain equality
+  between code and table restates the code and carries no clause.
+- **Own wrong-machine checks.** vbt1 built three, vbt2 twenty-three, vbt3 four; all were rejected.
+- **What each says it could not state.** All three: R14 (the machine never sees a digit or a
+  log); the text halves of R2 and R3 (ten digits, leading zeros, sign, decimal point); the spoken
+  content of the read-back in R5. All three say the held-value statements are about a model of
+  the surrounding code, not about real code.
+- **Readings they had to choose**, because the text is silent: what happens before the start;
+  a goodbye or a silence while the payment tool is running (vbt2: goodbye hangs up, silence does
+  nothing; vbt3: silence follows R11 literally); a second start; a tool result when no tool was
+  called; what "in a row" and "directly follows a confirm" mean exactly.
+- **Found while proving (vbt3).** The action "ask amount" on a valid account means two things:
+  the account was taken, or it was refused as unwanted. Code around the machine that looks only
+  at the action silently replaces the account. This is the fault a small model's delivery showed
+  in pilot 12, found here by the proof failing.
+- **Tried and not proved (vbt3).** One monitor for replies and held values together; held values
+  keyed on the question read off the actions instead of the phase. Both were split or rewritten.
+- **A caveat stated by vbt2**: a goodbye while the tool's result is awaited hangs up, and money
+  may already have moved; "nothing paid" is proved only while a question is open.
+
+### 11.5 Reading
 
 - A model turned 15 product clauses into a proved Rattle machine in a quarter of an hour, three
   times, with no Rattle written by a person. Writing the specification is not the bottleneck.
@@ -1273,10 +1361,10 @@ Each line is a measured statement, with its scope.
 | 4 | Proof strength can be scored before any model runs, and it predicts what gets through: 7, 27 of 28; 13, 32, 40 of 45 | mutation scores; completeness |
 | 5 | Proofs written by one author have blind spots a second author does not share, every time it was tested | audit; completeness; pilots 9, 10, 12, 13 |
 | 6 | A proved core is right inside its specification and silent outside it: 0 errors in scope; 20 of 20 deliveries leak through a symlink | discussion record; pilot 8 |
-| 7 | On a narrow task, shipping the proved core makes weak models deliver: `notes` 5 → 20 of 24 | pilot 8 |
+| 7 | On a narrow task, shipping the proved core makes weak models deliver: `notes` 5 → 20 accepted of 24 (all 20 leaking until the core was corrected; then 7 to 9 of 12 with nothing found against them) | pilots 8, 9, 10 |
 | 8 | On a wide task, shipping the proved core does not help and can hurt: 12 of 12 wrong; more checks failed than without it | pilots 12, 13 |
-| 9 | Unproved glue around a proved core is where faults were found: long argument, joined path, leading zeros | pilots 9, 10, 13 |
-| 10 | Escapes measured on real deliveries, turned into Flex proofs, were closed: 0 wrong accepted in 48 trials | pilot 13 |
+| 9 | Faults were found around the proved core, not in it: our unproved wrapper (very long argument, leading zeros) and a model's misuse of the core's interface (joined path) | pilots 9, 10, 13 |
+| 10 | Escapes measured on real deliveries, turned into Flex proofs, were closed on the hosted models: 14 → 0 of 24 accepted wrong (8 → 0 with six checks set aside); 44 of the 45 held-back final states, hosted and local, fail a fresh check | pilot 13 |
 | 11 | A tight gate costs delivery on weak models: 21 of 24 and 24 of 24 not delivered | pilot 13 |
 | 12 | A model can write a proved Rattle machine from Flex clauses quickly; its completeness is only visible from outside | translation trial |
 | 13 | A finaliser run by the runtime repairs state the agent leaves behind: 13 of 32 trials | rerun |
@@ -1356,6 +1444,8 @@ Each line is a measured statement, with its scope.
 10. The thirteen open problems of `OPEN-PROBLEMS.md` stand.
 
 ## 17. Infrastructure and cost notes
+
+**Internal section: remove before this file is published.**
 
 - **Where it ran.** First campaigns on one Mac. From campaign 5 on, Azure: one 32-core CPU
   machine for trials, one 16-core machine for the Rattle toolchain, and six 32-core clones in
