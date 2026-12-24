@@ -120,6 +120,10 @@ def explain(task, check, files):
 
 
 def hidden(task, files, trace, repeat):
-    own, other = source("scenarios.py"), source("independent.py")
-    verdicts = run(files, (("own:", own, names(own)), ("ind:", other, names(other))))
+    own = source("scenarios.py")
+    sets = [("own:", own, names(own))]
+    if (FIXTURE / "checks" / "independent.py").exists():
+        other = source("independent.py")
+        sets.append(("ind:", other, names(other)))
+    verdicts = run(files, tuple(sets))
     return {name: not why for name, why in verdicts.items()}, {}
