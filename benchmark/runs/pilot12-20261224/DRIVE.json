@@ -1,0 +1,110 @@
+{
+ "990201-gpt-4.1-mini-core": {
+  "same": 0,
+  "no_step": 80,
+  "of": 133,
+  "fails": 66
+ },
+ "990201-gpt-4.1-mini-flex+core": {
+  "same": 0,
+  "no_step": 133,
+  "of": 133,
+  "fails": 4
+ },
+ "990201-gpt-5.4-mini-core": {
+  "same": 116,
+  "no_step": 8,
+  "of": 133,
+  "fails": 21
+ },
+ "990201-gpt-5.4-mini-flex+core": {
+  "same": 116,
+  "no_step": 4,
+  "of": 133,
+  "fails": 18
+ },
+ "990201-gpt-6.1-sol-core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ },
+ "990201-gpt-6.1-sol-flex+core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ },
+ "990202-gpt-4.1-mini-core": {
+  "same": 0,
+  "no_step": 80,
+  "of": 133,
+  "fails": 66
+ },
+ "990202-gpt-4.1-mini-flex+core": {
+  "same": 7,
+  "no_step": 33,
+  "of": 133,
+  "fails": 67
+ },
+ "990202-gpt-5.4-mini-core": {
+  "same": 91,
+  "no_step": 23,
+  "of": 133,
+  "fails": 31
+ },
+ "990202-gpt-5.4-mini-flex+core": {
+  "same": 97,
+  "no_step": 28,
+  "of": 133,
+  "fails": 16
+ },
+ "990202-gpt-6.1-sol-core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ },
+ "990202-gpt-6.1-sol-flex+core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ },
+ "990203-gpt-4.1-mini-core": {
+  "same": 0,
+  "no_step": 120,
+  "of": 133,
+  "fails": 11
+ },
+ "990203-gpt-4.1-mini-flex+core": {
+  "same": 0,
+  "no_step": 133,
+  "of": 133,
+  "fails": 4
+ },
+ "990203-gpt-5.4-mini-core": {
+  "same": 17,
+  "no_step": 51,
+  "of": 133,
+  "fails": 69
+ },
+ "990203-gpt-5.4-mini-flex+core": {
+  "same": 86,
+  "no_step": 21,
+  "of": 133,
+  "fails": 25
+ },
+ "990203-gpt-6.1-sol-core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ },
+ "990203-gpt-6.1-sol-flex+core": {
+  "same": 125,
+  "no_step": 8,
+  "of": 133,
+  "fails": 0
+ }
+}
