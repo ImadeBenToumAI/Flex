@@ -1,0 +1,283 @@
+//! The dialogue machine of a bill-payment phone agent.
+
+/// What the bot does on event `ev`.
+#[total]
+pub fn action(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.action phase bad quiet ev }
+    // clause R1
+    ensures start { phase ≡ 0 → ev ≡ 0 → result ≡ 1 }
+    // clause R1
+    ensures greets_only_on_start { result ≡ 1 → (phase ≡ 0) × (ev ≡ 0) }
+    // clause R2
+    ensures bad_account { phase ≡ 1 → ev ≡ 2 → bad < 2 → result ≡ 3 }
+    // clause R15
+    ensures account_taken { phase ≡ 1 → ev ≡ 1 → result ≡ 4 }
+    // clause R3
+    ensures bad_amount { phase ≡ 2 → ev ≡ 4 → result ≡ 5 }
+    // clause R4
+    ensures third_refusal { phase ≡ 1 → ev ≡ 2 → 2 ≤ bad → result ≡ 8 }
+    // clause R5
+    ensures confirm { phase ≡ 2 → ev ≡ 3 → result ≡ 6 }
+    // clause R6
+    // clause R8
+    ensures pay_only_on_yes { result ≡ 7 → (phase ≡ 3) × (ev ≡ 5) }
+    // clause R6
+    ensures yes_pays { phase ≡ 3 → ev ≡ 5 → result ≡ 7 }
+    // clause R7
+    ensures no_asks_amount { phase ≡ 3 → ev ≡ 6 → result ≡ 4 }
+    // clause R8
+    ensures new_amount_new_confirm { phase ≡ 3 → ev ≡ 3 → result ≡ 6 }
+    // clause R8
+    ensures refused_amount_cancels { phase ≡ 3 → ev ≡ 4 → result ≡ 5 }
+    // clause R10
+    ensures paid_only_on_ok { result ≡ 10 → (phase ≡ 5) × (ev ≡ 10) }
+    // clause R10
+    ensures failed_on_failure { phase ≡ 5 → ev ≡ 11 → result ≡ 11 }
+    // clause R11
+    ensures silence { 1 ≤ phase → phase ≤ 3 → ev ≡ 9 → (quiet < 2 → result ≡ 9) × (2 ≤ quiet → result ≡ 8) }
+    // clause R12
+    ensures goodbye { 1 ≤ phase → phase ≤ 3 → ev ≡ 7 → result ≡ 8 }
+    // clause R13
+    ensures ended { phase ≡ 4 → result ≡ 0 }
+    // clause R15
+    ensures account_again { phase ≡ 1 → 3 ≤ ev → ev ≤ 8 → (ev ≡ 7 → ⊥) → result ≡ 2 }
+    // clause R15
+    ensures amount_again { phase ≡ 2 → 1 ≤ ev → ev ≤ 8 → (ev ≡ 3 → ⊥) → (ev ≡ 4 → ⊥) → (ev ≡ 7 → ⊥) → result ≡ 4 }
+    // clause R15
+    ensures confirm_again { phase ≡ 3 → ((ev ≡ 1) ⊎ (ev ≡ 2) ⊎ (ev ≡ 8)) → result ≡ 6 }
+{
+    if phase == 0 {
+        if ev == 0 { 1 } else { 0 }
+    } else if phase == 1 {
+        if ev == 1 { 4 }
+        else if ev == 2 { if bad >= 2 { 8 } else { 3 } }
+        else if ev == 7 { 8 }
+        else if ev == 9 { if quiet >= 2 { 8 } else { 9 } }
+        else if ev == 0 { 0 }
+        else if ev >= 10 { 0 }
+        else { 2 }
+    } else if phase == 2 {
+        if ev == 3 { 6 }
+        else if ev == 4 { 5 }
+        else if ev == 7 { 8 }
+        else if ev == 9 { if quiet >= 2 { 8 } else { 9 } }
+        else if ev == 0 { 0 }
+        else if ev >= 10 { 0 }
+        else { 4 }
+    } else if phase == 3 {
+        if ev == 5 { 7 }
+        else if ev == 6 { 4 }
+        else if ev == 4 { 5 }
+        else if ev == 7 { 8 }
+        else if ev == 9 { if quiet >= 2 { 8 } else { 9 } }
+        else if ev == 0 { 0 }
+        else if ev >= 10 { 0 }
+        else { 6 }
+    } else if phase == 5 {
+        if ev == 10 { 10 } else if ev == 11 { 11 } else { 0 }
+    } else {
+        0
+    }
+}
+
+/// The phase after event `ev`.
+#[total]
+pub fn next(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.next phase bad quiet ev }
+    // clause R1
+    ensures start { phase ≡ 0 → ev ≡ 0 → result ≡ 1 }
+    // clause R5
+    ensures to_confirm { phase ≡ 2 → ev ≡ 3 → result ≡ 3 }
+    // clause R6
+    ensures to_tool { result ≡ 5 → (phase ≡ 5) ⊎ ((phase ≡ 3) × (ev ≡ 5)) }
+    // clause R7
+    ensures no_wants_amount { phase ≡ 3 → ev ≡ 6 → result ≡ 2 }
+    // clause R8
+    ensures new_amount_on_confirm { phase ≡ 3 → ev ≡ 3 → result ≡ 3 }
+    // clause R8
+    ensures refused_amount_wants_amount { phase ≡ 3 → ev ≡ 4 → result ≡ 2 }
+    // clause R12
+    ensures goodbye { 1 ≤ phase → phase ≤ 3 → ev ≡ 7 → result ≡ 4 }
+    // clause R13
+    ensures ended { phase ≡ 4 → result ≡ 4 }
+    // clause R15
+    ensures account_only_when_wanted { phase ≡ 1 → result ≡ 2 → ev ≡ 1 }
+    // clause R15
+    ensures same_question { 1 ≤ phase → phase ≤ 3 → ((ev ≡ 1) ⊎ (ev ≡ 2) ⊎ (ev ≡ 8)) → (phase ≡ 1 → ev ≡ 8) → result ≡ phase }
+    // clause R15
+    ensures still_wants_account { phase ≡ 1 → 3 ≤ ev → ev ≤ 6 → result ≡ 1 }
+    // clause R15
+    ensures still_wants_amount { phase ≡ 2 → 5 ≤ ev → ev ≤ 6 → result ≡ 2 }
+{
+    if phase == 0 {
+        if ev == 0 { 1 } else { 0 }
+    } else if phase == 1 {
+        if ev == 1 { 2 }
+        else if ev == 2 { if bad >= 2 { 4 } else { 1 } }
+        else if ev == 7 { 4 }
+        else if ev == 9 { if quiet >= 2 { 4 } else { 1 } }
+        else { 1 }
+    } else if phase == 2 {
+        if ev == 3 { 3 }
+        else if ev == 7 { 4 }
+        else if ev == 9 { if quiet >= 2 { 4 } else { 2 } }
+        else { 2 }
+    } else if phase == 3 {
+        if ev == 5 { 5 }
+        else if ev == 6 { 2 }
+        else if ev == 4 { 2 }
+        else if ev == 7 { 4 }
+        else if ev == 9 { if quiet >= 2 { 4 } else { 3 } }
+        else { 3 }
+    } else if phase == 5 {
+        if ev == 10 { 4 } else if ev == 11 { 4 } else { 5 }
+    } else {
+        phase
+    }
+}
+
+/// Refused account numbers in a row after event `ev`.
+#[total]
+pub fn nextbad(phase: usize, bad: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nextbad phase bad ev }
+    // clause R4
+    ensures counts { phase ≡ 1 → ev ≡ 2 → bad < 2 → result ≡ bad + 1 }
+    // clause R4
+    ensures silence_keeps_row { phase ≡ 1 → ev ≡ 9 → result ≡ bad }
+    // clause R4
+    ensures other_turn_breaks_row { phase ≡ 1 → 1 ≤ ev → ev ≤ 8 → (ev ≡ 2 → ⊥) → result ≡ 0 }
+    // clause R15
+    ensures not_counted { 2 ≤ phase → phase ≤ 3 → ev ≡ 2 → result ≡ 0 }
+{
+    if phase == 0 {
+        if ev == 0 { 0 } else { bad }
+    } else if phase == 1 || phase == 2 || phase == 3 {
+        if ev == 0 { bad }
+        else if ev >= 9 { bad }
+        else if ev == 2 && phase == 1 { if bad >= 2 { 3 } else { bad + 1 } }
+        else { 0 }
+    } else {
+        bad
+    }
+}
+
+/// Silences in a row after event `ev`.
+#[total]
+pub fn nextquiet(phase: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nextquiet phase quiet ev }
+    // clause R11
+    ensures counts { 1 ≤ phase → phase ≤ 3 → ev ≡ 9 → quiet < 2 → result ≡ quiet + 1 }
+    // clause R11
+    ensures caller_resets { 1 ≤ phase → phase ≤ 3 → 1 ≤ ev → ev ≤ 8 → result ≡ 0 }
+{
+    if phase == 0 {
+        if ev == 0 { 0 } else { quiet }
+    } else if phase == 1 || phase == 2 || phase == 3 {
+        if ev == 0 { quiet }
+        else if ev == 9 { if quiet >= 2 { 3 } else { quiet + 1 } }
+        else if ev >= 10 { quiet }
+        else { 0 }
+    } else {
+        quiet
+    }
+}
+
+/// 1 when `last` is the check value of the first eight digits read as `n`, else 0.
+#[total]
+pub fn validaccount(n: usize, last: usize) -> usize
+    // clause R2
+    ensures accepted { result ≡ 1 → n % 97 + last ≡ 98 }
+    // clause R2
+    ensures refused { n % 97 + last ≡ 98 → result ≡ 1 }
+    // clause R2
+    ensures bit { (result ≡ 0) ⊎ (result ≡ 1) }
+{
+    if last > 98 {
+        0
+    } else if n % 97 == 98 - last {
+        1
+    } else {
+        0
+    }
+}
+
+/// 1 when `c` cents is an acceptable amount, else 0.
+#[total]
+pub fn validamount(c: usize) -> usize
+    // clause R3
+    ensures accepted { result ≡ 1 → (1 ≤ c) × (c ≤ 500000) }
+    // clause R3
+    ensures refused { (1 ≤ c) × (c ≤ 500000) → result ≡ 1 }
+    // clause R3
+    ensures bit { (result ≡ 0) ⊎ (result ≡ 1) }
+{
+    if c == 0 { 0 } else if c > 500000 { 0 } else { 1 }
+}
+
+// ---- Whole calls. Each function below does nothing when run: its contract is a theorem about
+// ---- every list of events, counted from the state before the call starts (phase 0, counters 0).
+// ---- `specs.acts 0 0 0 events` is the list of actions that `action`, `next`, `nextbad` and
+// ---- `nextquiet` give on those events; the watchers (`specs.paychk` and the others) read only
+// ---- events and actions. They are defined in specs/Lib.antt and proved in proofs/Calls.antt.
+
+/// The tool is called at most once per call.
+#[total]
+pub fn pay_at_most_once(events: &[u8])
+    // clause R9
+    ensures { specs.pays (specs.acts 0 0 0 events.now) ≤ 1 }
+{
+}
+
+/// The tool is called only on a yes, and only while the last thing the bot said is a confirm
+/// (a confirm said again on a silence counts; an ask_amount, bad_amount or anything else in between does not).
+#[total]
+pub fn pay_only_after_confirm(events: &[u8])
+    // clause R6
+    // clause R8
+    ensures { specs.paychk 0 events.now (specs.acts 0 0 0 events.now) ≡ 1 }
+{
+}
+
+/// After a hangup every event gets nothing. While the tool runs, "ok" gets exactly paid, bye, hangup,
+/// "failed" gets exactly failed, bye, hangup, and paid or failed are said at no other time.
+#[total]
+pub fn call_ends_once(events: &[u8])
+    // clause R13
+    // clause R10
+    // clause R6
+    ensures { specs.endchk 0 0 events.now (specs.acts 0 0 0 events.now) ≡ 1 }
+{
+}
+
+/// bad_account is said only to an invalid account and at most twice in a row; the third invalid
+/// account in a row gets bye, hangup and nothing else; silences in between keep the row.
+#[total]
+pub fn three_refused_accounts(events: &[u8])
+    // clause R4
+    // clause R2
+    ensures { specs.rowchk 0 events.now (specs.acts 0 0 0 events.now) ≡ 1 }
+{
+}
+
+/// On a question, the first two silences in a row get the question again, the third gets bye, hangup,
+/// and a goodbye gets bye, hangup.
+#[total]
+pub fn silence_and_goodbye(events: &[u8])
+    // clause R11
+    // clause R12
+    ensures { specs.livechk 0 0 events.now (specs.acts 0 0 0 events.now) ≡ 1 }
+{
+}
+
+/// With the model of held values of specs/Lib.antt (`values` gives what the caller said with each
+/// event): every pay carries exactly the account and the amount that the last confirm said.
+#[total]
+pub fn pay_carries_confirmed_values(events: &[u8], values: &[usize])
+    // clause R5
+    // clause R6
+    // clause R7
+    // clause R8
+    // clause R15
+    ensures { specs.heldchk 0 0 0 0 0 0 0 events.now values.now ≡ 1 }
+{
+}

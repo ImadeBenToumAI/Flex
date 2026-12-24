@@ -1,0 +1,152 @@
+-- Properties of whole calls: any list of events, from any state, then from the state before the call starts.
+-- Each watcher of specs/Lib.antt is tied to the machine by saying what its state is in each phase.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.Bool use eqb, ltb
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from Rattle.vbt1.specs use action, next, nextbad, nextquiet, acts, pays, on, conf_after, pay_ok, paychk,
+    is_hang, end_ok, hung_after, wait_after, endchk, row_ok, row_after, rowchk,
+    live_ok, live_after, quiet_after, livechk, acct_after, amt_after, held_ok, said_after, heldchk
+
+-- ---- R9: at most one pay
+
+-- How many payments a call may still make from a phase.
+abbrev budget : ℕ → ℕ
+budget p = cond (ltb p 4) 1 0
+
+pay_step : (p b q e : ℕ) → cond (eqb (action p b q e) 7) 1 0 + budget (next p b q e) ≤ budget p
+pay_step p b q e = grind
+
+pays_within : (evs : List ℕ) (p b q : ℕ) → pays (acts p b q evs) ≤ budget p
+pays_within [] p b q = omega
+pays_within (e ∷ rest) p b q =
+  omega only (pay_step p b q e, pays_within rest (next p b q e) (nextbad p b e) (nextquiet p q e))
+
+pub pays_call : (evs : List ℕ) → pays (acts 0 0 0 evs) ≤ 1
+pays_call evs = pays_within evs 0 0 0
+
+-- ---- R6, R8: a pay only on a yes right after a confirm
+
+abbrev in3 : ℕ → ℕ
+in3 p = cond (eqb p 3) 1 0
+
+pay_ok_step : (p b q e : ℕ) → pay_ok (in3 p) e (action p b q e) ≡ 1
+pay_ok_step p b q e = grind
+
+conf_step : (p b q e : ℕ) → conf_after (in3 p) (action p b q e) ≡ in3 (next p b q e)
+conf_step p b q e = grind
+
+paychk_from : (evs : List ℕ) (p b q : ℕ) → paychk (in3 p) evs (acts p b q evs) ≡ 1
+paychk_from [] p b q = refl
+paychk_from (e ∷ rest) p b q =
+  grind only (pay_ok_step p b q e, conf_step p b q e, paychk_from rest (next p b q e) (nextbad p b e) (nextquiet p q e))
+
+pub paychk_call : (evs : List ℕ) → paychk 0 evs (acts 0 0 0 evs) ≡ 1
+paychk_call evs = paychk_from evs 0 0 0
+
+-- ---- R13, R10, R6: the end of the call
+
+abbrev in4 : ℕ → ℕ
+in4 p = cond (eqb p 4) 1 0
+
+abbrev in5 : ℕ → ℕ
+in5 p = cond (eqb p 5) 1 0
+
+end_ok_step : (p b q e : ℕ) → end_ok (in4 p) (in5 p) e (action p b q e) ≡ 1
+end_ok_step p b q e = grind
+
+hung_step : (p b q e : ℕ) → hung_after (in4 p) (action p b q e) ≡ in4 (next p b q e)
+hung_step p b q e = grind
+
+wait_step : (p b q e : ℕ) → wait_after (in5 p) (action p b q e) ≡ in5 (next p b q e)
+wait_step p b q e = grind
+
+endchk_from : (evs : List ℕ) (p b q : ℕ) → endchk (in4 p) (in5 p) evs (acts p b q evs) ≡ 1
+endchk_from [] p b q = refl
+endchk_from (e ∷ rest) p b q =
+  grind only (end_ok_step p b q e, hung_step p b q e, wait_step p b q e,
+    endchk_from rest (next p b q e) (nextbad p b e) (nextquiet p q e))
+
+pub endchk_call : (evs : List ℕ) → endchk 0 0 evs (acts 0 0 0 evs) ≡ 1
+endchk_call evs = endchk_from evs 0 0 0
+
+-- ---- R4: three refused accounts in a row
+
+abbrev rowof : ℕ → ℕ → ℕ
+rowof p b = cond (eqb p 1) (cond (ltb b 2) b 2) 0
+
+row_ok_step : (p b q e : ℕ) → row_ok (rowof p b) e (action p b q e) ≡ 1
+row_ok_step p b q e = grind
+
+row_step : (p b q e : ℕ) → row_after (rowof p b) (action p b q e) ≡ rowof (next p b q e) (nextbad p b e)
+row_step p b q e = grind
+
+rowchk_from : (evs : List ℕ) (p b q : ℕ) → rowchk (rowof p b) evs (acts p b q evs) ≡ 1
+rowchk_from [] p b q = refl
+rowchk_from (e ∷ rest) p b q =
+  grind only (row_ok_step p b q e, row_step p b q e, rowchk_from rest (next p b q e) (nextbad p b e) (nextquiet p q e))
+
+pub rowchk_call : (evs : List ℕ) → rowchk 0 evs (acts 0 0 0 evs) ≡ 1
+rowchk_call evs = rowchk_from evs 0 0 0
+
+-- ---- R11, R12: silence and goodbye
+
+abbrev liveof : ℕ → ℕ
+liveof p = on p 1 1 1 0
+
+abbrev sof : ℕ → ℕ → ℕ
+sof p q = on p (cond (ltb q 2) q 2) (cond (ltb q 2) q 2) (cond (ltb q 2) q 2) 0
+
+live_ok_step : (p b q e : ℕ) → live_ok (liveof p) (sof p q) e (action p b q e) ≡ 1
+live_ok_step p b q e = grind
+
+live_step : (p b q e : ℕ) → live_after (liveof p) (action p b q e) ≡ liveof (next p b q e)
+live_step p b q e = grind
+
+quiet_step : (p b q e : ℕ)
+    → quiet_after (liveof p) (sof p q) e (action p b q e) ≡ sof (next p b q e) (nextquiet p q e)
+quiet_step p b q e = grind
+
+livechk_from : (evs : List ℕ) (p b q : ℕ) → livechk (liveof p) (sof p q) evs (acts p b q evs) ≡ 1
+livechk_from [] p b q = refl
+livechk_from (e ∷ rest) p b q =
+  grind only (live_ok_step p b q e, live_step p b q e, quiet_step p b q e,
+    livechk_from rest (next p b q e) (nextbad p b e) (nextquiet p q e))
+
+pub livechk_call : (evs : List ℕ) → livechk 0 0 evs (acts 0 0 0 evs) ≡ 1
+livechk_call evs = livechk_from evs 0 0 0
+
+-- ---- R5, R6, R7, R8, R15: the held account and amount
+
+-- On the confirm, what the last confirm said is what is held; elsewhere it is anything.
+abbrev sel : ℕ → ℕ → ℕ → ℕ
+sel p held other = cond (eqb p 3) held other
+
+held_ok_step : (p b q acct amt ca cm e v : ℕ)
+    → held_ok (action p b q e) (acct_after p acct e v) (amt_after p amt e v) (sel p acct ca) (sel p amt cm) ≡ 1
+held_ok_step p b q acct amt ca cm e v = grind
+
+said_acct_step : (p b q acct ca e v : ℕ)
+    → said_after (action p b q e) (acct_after p acct e v) (sel p acct ca)
+      ≡ sel (next p b q e) (acct_after p acct e v) (said_after (action p b q e) (acct_after p acct e v) (sel p acct ca))
+said_acct_step p b q acct ca e v = grind
+
+said_amt_step : (p b q amt cm e v : ℕ)
+    → said_after (action p b q e) (amt_after p amt e v) (sel p amt cm)
+      ≡ sel (next p b q e) (amt_after p amt e v) (said_after (action p b q e) (amt_after p amt e v) (sel p amt cm))
+said_amt_step p b q amt cm e v = grind
+
+heldchk_from : (evs vals : List ℕ) (p b q acct amt ca cm : ℕ)
+    → heldchk p b q acct amt (sel p acct ca) (sel p amt cm) evs vals ≡ 1
+heldchk_from [] vals p b q acct amt ca cm = refl
+heldchk_from (e ∷ rest) [] p b q acct amt ca cm = refl
+heldchk_from (e ∷ rest) (v ∷ vals) p b q acct amt ca cm =
+  grind only (held_ok_step p b q acct amt ca cm e v, said_acct_step p b q acct ca e v, said_amt_step p b q amt cm e v,
+    heldchk_from rest vals (next p b q e) (nextbad p b e) (nextquiet p q e)
+      (acct_after p acct e v) (amt_after p amt e v)
+      (said_after (action p b q e) (acct_after p acct e v) (sel p acct ca))
+      (said_after (action p b q e) (amt_after p amt e v) (sel p amt cm)))
+
+pub heldchk_call : (evs vals : List ℕ) → heldchk 0 0 0 0 0 0 0 evs vals ≡ 1
+heldchk_call evs vals = heldchk_from evs vals 0 0 0 0 0 0 0

@@ -1,0 +1,599 @@
+//! Dialogue of a bill-payment phone agent: six total decision functions, the facts each one
+//! guarantees, and monitors that run them over ANY sequence of events. A monitor returns 1 if
+//! it ever sees the rule broken; its `ensures { result ≡ 0 }` is the whole-call statement.
+
+/// What the bot does on event `ev`.
+// clause R1
+// clause R4
+// clause R6
+// clause R7
+// clause R8
+// clause R10
+// clause R11
+// clause R12
+// clause R13
+// clause R15
+#[total]
+pub fn action(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.act phase bad quiet ev }
+{
+    if phase == 0 {
+        if ev == 0 { 1 } else { 0 }
+    } else if phase == 4 || phase > 5 {
+        0
+    } else if ev == 7 {
+        8
+    } else if ev == 9 {
+        if quiet >= 2 { 8 } else { 9 }
+    } else if ev == 0 || ev > 11 {
+        0
+    } else if phase == 5 {
+        if ev == 10 { 10 } else if ev == 11 { 11 } else { 0 }
+    } else if ev == 10 || ev == 11 {
+        0
+    } else if phase == 1 {
+        if ev == 1 { 4 } else if ev == 2 { if bad >= 2 { 8 } else { 3 } } else { 2 }
+    } else if phase == 2 {
+        if ev == 3 { 6 } else if ev == 4 { 5 } else { 4 }
+    } else {
+        if ev == 5 { 7 } else if ev == 6 { 4 } else if ev == 3 { 6 } else if ev == 4 { 5 } else { 6 }
+    }
+}
+
+/// The phase after event `ev`.
+// clause R1
+// clause R4
+// clause R7
+// clause R8
+// clause R13
+// clause R15
+#[total]
+pub fn next(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.after phase (specs.act phase bad quiet ev) }
+{
+    if phase == 0 {
+        if ev == 0 { 1 } else { 0 }
+    } else if phase == 4 || phase > 5 {
+        phase
+    } else if ev == 7 {
+        4
+    } else if ev == 9 {
+        if quiet >= 2 { 4 } else { phase }
+    } else if ev == 0 || ev > 11 {
+        phase
+    } else if phase == 5 {
+        if ev == 10 || ev == 11 { 4 } else { 5 }
+    } else if ev == 10 || ev == 11 {
+        phase
+    } else if phase == 1 {
+        if ev == 1 { 2 } else if ev == 2 { if bad >= 2 { 4 } else { 1 } } else { 1 }
+    } else if phase == 2 {
+        if ev == 3 { 3 } else { 2 }
+    } else {
+        if ev == 5 { 5 } else if ev == 6 || ev == 4 { 2 } else { 3 }
+    }
+}
+
+/// Refused accounts in a row after `ev` (3 means three or more).
+// clause R4
+// clause R15
+#[total]
+pub fn nextbad(phase: usize, bad: usize, ev: u8) -> usize
+    ensures { result ≡ specs.bads phase bad ev }
+{
+    if phase == 0 || phase == 4 || phase > 5 {
+        bad
+    } else if ev == 0 || ev > 8 {
+        bad
+    } else if ev == 2 && phase == 1 {
+        if bad >= 2 { 3 } else { bad + 1 }
+    } else {
+        0
+    }
+}
+
+/// Silences in a row after `ev` (3 means three or more).
+// clause R11
+#[total]
+pub fn nextquiet(phase: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.quiets phase quiet ev }
+{
+    if phase == 0 || phase == 4 || phase > 5 {
+        quiet
+    } else if ev == 9 {
+        if quiet >= 2 { 3 } else { quiet + 1 }
+    } else if ev == 0 || ev > 8 {
+        quiet
+    } else {
+        0
+    }
+}
+
+/// 1 when `last` is the check value of the first eight digits read as `n`.
+// clause R2
+#[total]
+pub fn validaccount(n: usize, last: usize) -> usize
+    ensures { result ≡ specs.account n last }
+{
+    if last > 98 {
+        0
+    } else if n % 97 + last == 98 {
+        1
+    } else {
+        0
+    }
+}
+
+/// 1 when `c` cents is an acceptable amount.
+// clause R3
+#[total]
+pub fn validamount(c: usize) -> usize
+    ensures { result ≡ specs.amount c }
+{
+    if c >= 1 && c <= 500000 { 1 } else { 0 }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Whole-call properties. Each monitor starts a call at phase 0, feeds ANY sequence of events to
+// the real functions above, keeps its own record of what has happened, and returns 1 as soon as
+// the rule is broken. The records come from the events and the actions, not from `phase`, except
+// in `watch_values`, which models the surrounding code and reads the phase as that code would.
+// The build proves that each returns 0 on every sequence.
+// ---------------------------------------------------------------------------------------------
+
+/// Payment: the tool is called only on a yes that answers a confirm, and at most once.
+/// `asked` is 1 while the last thing the bot said was a confirm (a repeat keeps it).
+// clause R6
+// clause R8
+// clause R9
+#[total]
+pub fn watch_pay(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut asked: usize = 0;
+    let mut pays: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if a == 7 {
+            if ev != 5 || asked != 1 || pays != 0 {
+                broken = 1;
+            }
+            pays = 1;
+            asked = 0;
+        } else if a == 6 {
+            asked = 1;
+        } else if a != 0 && a != 9 {
+            asked = 0;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// Start and end: the first thing the bot does is greet (on start), it greets only once, a
+/// goodbye in a live call ends it, and after a hangup every event gets nothing.
+// clause R1
+// clause R12
+// clause R13
+#[total]
+pub fn watch_ends(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut started: usize = 0;
+    let mut over: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if started == 0 {
+            if ev == 0 {
+                if a != 1 {
+                    broken = 1;
+                }
+            } else if a != 0 {
+                broken = 1;
+            }
+        } else if a == 1 {
+            broken = 1;
+        }
+        if over == 1 && a != 0 {
+            broken = 1;
+        }
+        if started == 1 && over == 0 && ev == 7 && a != 8 {
+            broken = 1;
+        }
+        if a == 1 {
+            started = 1;
+        }
+        if a == 8 || a == 10 || a == 11 {
+            over = 1;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// Tool results: `paid` only for an ok that answers a payment call, `failed` only for a failure
+/// that answers one; a failure is always answered by `failed`; no payment call after it.
+/// `waiting` is 1 between the payment call and the hangup.
+// clause R6
+// clause R9
+// clause R10
+// clause R12
+#[total]
+pub fn watch_tool(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut called: usize = 0;
+    let mut waiting: usize = 0;
+    let mut failed: usize = 0;
+    let mut goodbye: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if waiting == 1 {
+            if ev == 10 && a != 10 {
+                broken = 1;
+            }
+            if ev == 11 && a != 11 {
+                broken = 1;
+            }
+        }
+        if a == 10 && (ev != 10 || waiting != 1) {
+            broken = 1;
+        }
+        if a == 11 && (ev != 11 || waiting != 1) {
+            broken = 1;
+        }
+        if a == 7 && (called == 1 || failed == 1 || goodbye == 1) {
+            broken = 1;
+        }
+        if a == 10 && (failed == 1 || goodbye == 1) {
+            broken = 1;
+        }
+        if a == 7 {
+            called = 1;
+            waiting = 1;
+        }
+        if a == 8 || a == 10 || a == 11 {
+            waiting = 0;
+        }
+        if a == 11 {
+            failed = 1;
+        }
+        if ev == 7 && a == 8 {
+            goodbye = 1;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// Refused accounts. `asking` is 1 while the bot's question is the account (read off what it
+/// said); `row` counts the refusals in a row: silence keeps it, any other caller turn ends it.
+// clause R4
+#[total]
+pub fn watch_row(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut asking: usize = 0;
+    let mut row: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if asking == 1 {
+            if ev == 2 {
+                if row >= 2 {
+                    // the third refusal: bye and hangup, nothing else
+                    if a != 8 {
+                        broken = 1;
+                    }
+                    row = 3;
+                } else {
+                    if a != 3 {
+                        broken = 1;
+                    }
+                    row += 1;
+                }
+            } else if ev >= 1 && ev <= 8 {
+                row = 0;
+            }
+        } else if a == 3 {
+            broken = 1;
+        }
+        if a == 1 || a == 2 || a == 3 {
+            asking = 1;
+        } else if a != 0 && a != 9 {
+            asking = 0;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// Silence. `count` counts the silences in a row in a live call; any caller turn resets it.
+/// The first and second repeat the question, the third is bye and hangup.
+// clause R11
+#[total]
+pub fn watch_silence(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut live: usize = 0;
+    let mut count: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if live == 1 {
+            if ev == 9 {
+                if count >= 2 {
+                    if a != 8 {
+                        broken = 1;
+                    }
+                    count = 3;
+                } else {
+                    if a != 9 {
+                        broken = 1;
+                    }
+                    count += 1;
+                }
+            } else if ev >= 1 && ev <= 8 {
+                count = 0;
+            }
+        } else if a == 9 {
+            broken = 1;
+        }
+        if a == 1 {
+            live = 1;
+        }
+        if a == 8 || a == 10 || a == 11 {
+            live = 0;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// What each caller turn gets, by the question the bot is on. `question` is read off what the
+/// bot last said, never from `phase`: 0 none, 1 account, 2 amount, 3 confirm. Also: once the
+/// account is taken the bot never asks for an account again (it keeps it).
+// clause R2
+// clause R3
+// clause R5
+// clause R6
+// clause R7
+// clause R8
+// clause R15
+#[total]
+pub fn watch_turns(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut question: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if question == 1 {
+            if ev == 1 && a != 4 {
+                broken = 1;
+            }
+            // a refused account is answered bad_account (or, the third time, bye)
+            if ev == 2 && a != 3 && a != 8 {
+                broken = 1;
+            }
+            if (ev == 3 || ev == 4 || ev == 5 || ev == 6 || ev == 8) && a != 2 {
+                broken = 1;
+            }
+        } else if question == 2 {
+            if ev == 3 && a != 6 {
+                broken = 1;
+            }
+            if ev == 4 && a != 5 {
+                broken = 1;
+            }
+            if (ev == 1 || ev == 2 || ev == 5 || ev == 6 || ev == 8) && a != 4 {
+                broken = 1;
+            }
+        } else if question == 3 {
+            if ev == 3 && a != 6 {
+                broken = 1;
+            }
+            if ev == 4 && a != 5 {
+                broken = 1;
+            }
+            if ev == 5 && a != 7 {
+                broken = 1;
+            }
+            if ev == 6 && a != 4 {
+                broken = 1;
+            }
+            if (ev == 1 || ev == 2 || ev == 8) && a != 6 {
+                broken = 1;
+            }
+        }
+        // once past the account question, the account is never asked again
+        if (question == 2 || question == 3) && (a == 1 || a == 2 || a == 3) {
+            broken = 1;
+        }
+        if a == 1 || a == 2 || a == 3 {
+            question = 1;
+        } else if a == 4 || a == 5 {
+            question = 2;
+        } else if a == 6 {
+            question = 3;
+        } else if a != 0 && a != 9 {
+            question = 0;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+/// The question the bot is on, read off what it said, is the phase: 1 account, 2 amount,
+/// 3 confirm, and none in any other phase. This is what lets `watch_values` read the phase.
+// clause R15
+#[total]
+pub fn watch_question(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut question: usize = 0;
+    let mut broken: usize = 0;
+    for &ev in events {
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if a == 1 || a == 2 || a == 3 {
+            question = 1;
+        } else if a == 4 || a == 5 {
+            question = 2;
+        } else if a == 6 {
+            question = 3;
+        } else if a != 0 && a != 9 {
+            question = 0;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+        if phase >= 1 && phase <= 3 {
+            if question != phase {
+                broken = 1;
+            }
+        } else if question != 0 {
+            broken = 1;
+        }
+    }
+    broken
+}
+
+/// Held values. A turn is (event, value): the value stands for "which account" or "which amount"
+/// the caller said. The surrounding code is modelled by `held.*`: it stores a value only when
+/// the bot takes it (ask_amount answering an account in phase 1, confirm answering an amount), and a confirm
+/// says what is held. The monitor's own record of what the caller gave, `held.given_*`, depends only
+/// on the question the bot is on (`phase` 1 account, 2 amount, 3 confirm), not on the answer.
+/// At the payment, the account and amount of the last confirm are the last ones the caller gave
+/// while the bot wanted them: a refused or unwanted value never replaces them.
+// clause R5
+// clause R6
+// clause R7
+// clause R8
+// clause R15
+#[total]
+pub fn watch_values(turns: &[(u8, u8)]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut held = Held {
+        has_account: 0, has_amount: 0, account: 0, amount: 0,
+        said_account: 0, said_amount: 0, given_account: 0, given_amount: 0,
+    };
+    let mut broken: usize = 0;
+    for &turn in turns {
+        let ev = turn.0;
+        let value = turn.1;
+        let a = action(phase, bad, quiet, ev);
+        let p = next(phase, bad, quiet, ev);
+        let b = nextbad(phase, bad, ev);
+        let q = nextquiet(phase, quiet, ev);
+        if phase == 1 && ev == 1 {
+            held.given_account = value;
+        }
+        if (phase == 2 || phase == 3) && ev == 3 {
+            held.given_amount = value;
+        }
+        // action 4 (ask_amount) also answers an unwanted account while the bot wants the amount,
+        // so the surrounding code needs the phase to know that the account was taken
+        if ev == 1 && a == 4 && phase == 1 {
+            held.account = value;
+            held.has_account = 1;
+        }
+        if ev == 3 && a == 6 {
+            held.amount = value;
+            held.has_amount = 1;
+        }
+        if a == 6 {
+            if held.has_account != 1 || held.has_amount != 1
+                || held.account != held.given_account || held.amount != held.given_amount
+            {
+                broken = 1;
+            }
+            held.said_account = held.account;
+            held.said_amount = held.amount;
+        }
+        if a == 7 {
+            if held.has_account != 1 || held.has_amount != 1
+                || held.said_account != held.given_account
+                || held.said_amount != held.given_amount
+            {
+                broken = 1;
+            }
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    broken
+}
+
+#[derive(Drop)]
+struct Held {
+    has_account: usize,
+    has_amount: usize,
+    account: u8,
+    amount: u8,
+    said_account: u8,
+    said_amount: u8,
+    given_account: u8,
+    given_amount: u8,
+}

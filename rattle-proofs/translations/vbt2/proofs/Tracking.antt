@@ -1,0 +1,71 @@
+-- The machine's phase and counters always agree with what the log shows.
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌≤◌
+from Rattle.vbt2.specs.Calls use
+    after, asks, awaiting, ended, log, question, refusals, silences, started, times
+from Rattle.vbt2.specs.Machine use action, next
+from native.Bool use eqb, leb
+from std.Bool use Bool, cond, false, true, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+pub record Tracks (earlier : List ℕ) : Type 0 where
+  pub range : (after earlier).phase ≤ 5
+  pub asked : question (log earlier) ≡ cond (leb (after earlier).phase 3) (after earlier).phase 0
+  pub begun : started (log earlier) ≡ leb 1 (after earlier).phase
+  pub over : ended (log earlier) ≡ eqb (after earlier).phase 4
+  pub waits : awaiting (log earlier) ≡ eqb (after earlier).phase 5
+  pub fresh_quiet : (after earlier).phase ≡ 0 → (after earlier).quiet ≡ 0
+  pub fresh_bad : (after earlier).phase ≡ 0 → (after earlier).bad ≡ 0
+  pub silent : (after earlier).phase ≤ 3 → (after earlier).quiet ≡ silences (log earlier)
+  pub refused : (after earlier).phase ≤ 3 → (after earlier).bad ≡ refusals (log earlier)
+  pub unpaid : (after earlier).phase ≤ 3 → times 7 (log earlier) ≡ 0
+  pub once : (after earlier).phase ≡ 5 → times 7 (log earlier) ≡ 1
+  pub most : times 7 (log earlier) ≤ 1
+  pub unresolved : eqb (after earlier).phase 4 ≡ false
+      → times 10 (log earlier) + times 11 (log earlier) ≡ 0
+  pub resolved : times 10 (log earlier) + times 11 (log earlier) ≤ 1
+  pub ungreeted : (after earlier).phase ≡ 0 → times 1 (log earlier) ≡ 0
+  pub greeted : times 1 (log earlier) ≤ 1
+
+-- The question open after one more turn is again the phase.
+asked_step : (phase bad quiet ev before : ℕ) → phase ≤ 5 → before ≡ cond (leb phase 3) phase 0
+    → (let act = action phase bad quiet ev in cond (eqb act 0 || eqb act 9) before (asks act))
+      ≡ (let phase' = next phase bad quiet ev in cond (leb phase' 3) phase' 0)
+asked_step zero _ _ _ _ _ is = grind only is
+asked_step (suc zero) _ _ _ _ _ is = grind only is
+asked_step (suc (suc zero)) _ _ _ _ _ is = grind only is
+asked_step (suc (suc (suc zero))) _ _ _ _ _ is = grind only is
+asked_step (suc (suc (suc (suc zero)))) _ _ _ _ _ is = grind only is
+asked_step (suc (suc (suc (suc (suc zero))))) _ _ _ _ _ is = grind only is
+asked_step (suc (suc (suc (suc (suc (suc _)))))) _ _ _ _ small _ = absurd (omega only small)
+
+pub tracks : (earlier : List ℕ) → Tracks earlier
+tracks [] = record {
+  range = omega; asked = refl; begun = refl; over = refl; waits = refl;
+  fresh_quiet = λ _. refl; fresh_bad = λ _. refl; silent = λ _. refl; refused = λ _. refl; unpaid = λ _. refl; once = λ it. absurd (omega only it);
+  most = omega; unresolved = λ _. refl; resolved = omega; ungreeted = λ _. refl; greeted = omega;
+}
+tracks (ev ∷ earlier) = let it = tracks earlier in record {
+  range = grind only (it.range);
+  asked = let s = after earlier in
+    asked_step s.phase s.bad s.quiet ev (question (log earlier)) it.range it.asked;
+  begun = grind only (it.range, it.begun);
+  over = grind only (it.range, it.over);
+  waits = grind only (it.range, it.waits);
+  fresh_quiet = grind only (it.range, it.fresh_quiet);
+  fresh_bad = grind only (it.range, it.fresh_bad);
+  silent = grind only (it.range, it.asked, it.silent, it.fresh_quiet);
+  refused = grind only (it.range, it.asked, it.refused, it.fresh_bad);
+  unpaid = grind only (it.range, it.unpaid);
+  once = grind only (it.range, it.unpaid, it.once);
+  most = grind only (it.range, it.unpaid, it.once, it.most);
+  unresolved = grind only (it.range, it.unresolved);
+  resolved = grind only (it.range, it.unresolved, it.resolved);
+  ungreeted = grind only (it.range, it.ungreeted);
+  greeted = grind only (it.range, it.ungreeted, it.greeted);
+}
+
+-- The phase, read off the question that is open.
+pub phase_of : (earlier : List ℕ) (open_now : ℕ) → question (log earlier) ≡ open_now → 1 ≤ open_now
+    → (after earlier).phase ≡ open_now
+phase_of earlier _ is some_question = let it = tracks earlier in grind only (it.range, it.asked, is, some_question)

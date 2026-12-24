@@ -1,0 +1,120 @@
+-- The clauses that speak of which account and which amount, about the model in `specs/Values.antt`.
+-- `turns` is any list of turns at all, the newest first.
+from Prim.Native.Nat use ℕ, ◌≤◌
+from Rattle.vbt2.crate.proofs.Requirements use
+    amount_is_confirmed, no_asks_amount, off_topic_asks_again, pays_only_after_confirm, yes_pays
+from Rattle.vbt2.crate.proofs.Tracking use tracks
+from Rattle.vbt2.specs.Calls use off_topic
+from Rattle.vbt2.specs.Values use Turns, account, amount, answer, asked, confirmed, events
+from native.Bool use eqb
+from std.Bool use Bool, false, true
+from std.List use [], ◌∷◌
+from std.Option use Option, none, some
+from std.Path use refl, ◌≡◌
+
+-- There is an account and there is an amount.
+abbrev pub Both : (held_account held_amount : Option ℕ) → Type 0
+Both held_account held_amount =
+  ((number : ℕ) × held_account ≡ some number) × ((cents : ℕ) × held_amount ≡ some cents)
+
+abbrev is_there : Option ℕ → Bool
+is_there none = false
+is_there (some _) = true
+
+found : (held : Option ℕ) → is_there held ≡ true → (it : ℕ) × held ≡ some it
+found none there = absurd (grind only there)
+found (some it) _ = (it, refl)
+
+both : (first second : Option ℕ) → is_there first ≡ true → is_there second ≡ true → Both first second
+both first second one two = (found first one, found second two)
+
+record Holds (turns : Turns) : Type 0 where
+  has_account : 2 ≤ asked turns → is_there (account turns) ≡ true
+  has_amount : asked turns ≡ 3 → is_there (amount turns) ≡ true
+  same : asked turns ≡ 3 → confirmed turns ≡ (account turns, amount turns)
+
+holds : (turns : Turns) → Holds turns
+holds [] = record {
+  has_account = λ it. absurd (omega only it);
+  has_amount = λ it. absurd (omega only it);
+  same = λ it. absurd (omega only it);
+}
+holds ((ev, value) ∷ turns) = let it = holds turns in let now = tracks (events turns) in record {
+  has_account = grind only (now.range, now.asked, it.has_account);
+  has_amount = grind only (now.range, now.asked, it.has_amount);
+  same = grind only (now.range, now.asked, it.same);
+}
+
+-- Every confirm is said with an account and an amount: those held.
+{-
+// clause R5
+-}
+pub confirm_has_both : (turns : Turns) (ev value : ℕ) → answer turns ev ≡ 6
+    → Both (account ((ev, value) ∷ turns)) (amount ((ev, value) ∷ turns))
+      × (confirmed ((ev, value) ∷ turns)
+        ≡ (account ((ev, value) ∷ turns), amount ((ev, value) ∷ turns)))
+confirm_has_both turns ev value says =
+  let it = holds ((ev, value) ∷ turns) in
+  let is : asked ((ev, value) ∷ turns) ≡ 3 = grind only says in
+  (both _ _ (it.has_account (omega only is)) (it.has_amount is), it.same is)
+
+-- When the tool is called, exactly the account and the amount held are those of the last confirm.
+{-
+// clause R6
+-}
+pub pays_what_was_confirmed : (turns : Turns) (ev : ℕ) → answer turns ev ≡ 7
+    → Both (account turns) (amount turns) × (confirmed turns ≡ (account turns, amount turns))
+pays_what_was_confirmed turns ev pays =
+  let it = holds turns in
+  let is = (pays_only_after_confirm (events turns) ev pays).1 in
+  (both _ _ (it.has_account (omega only is)) (it.has_amount is), it.same is)
+
+-- A new amount replaces the old one in a new confirm, and a yes to it pays that amount.
+{-
+// clause R8
+-}
+pub new_amount_replaces : (turns : Turns) (value : ℕ) → 2 ≤ asked turns
+    → (confirmed ((3, value) ∷ turns) ≡ (account turns, some value))
+      × (amount ((3, value) ∷ turns) ≡ some value) × (answer ((3, value) ∷ turns) 5 ≡ 7)
+new_amount_replaces turns value wanted =
+  let says = amount_is_confirmed (events turns) wanted in
+  (grind only says, grind only says, yes_pays (events ((3, value) ∷ turns)) (grind only says))
+
+-- A no keeps the account and drops the amount. The next confirm has that account.
+{-
+// clause R7
+-}
+pub no_keeps_account : (turns : Turns) (value other : ℕ) → asked turns ≡ 3
+    → (account ((6, value) ∷ turns) ≡ account turns) × (amount ((6, value) ∷ turns) ≡ none)
+      × (confirmed ((3, other) ∷ (6, value) ∷ turns) ≡ (account turns, some other))
+no_keeps_account turns value other is =
+  let says = no_asks_amount (events turns) is in
+  (refl, grind only (says.0), grind only (says.0, says.2))
+
+-- Once an account is taken, no turn changes it.
+{-
+// clause R15
+-}
+pub account_is_kept : (turns : Turns) (ev value : ℕ) → 2 ≤ asked turns → account ((ev, value) ∷ turns) ≡ account turns
+account_is_kept turns ev value wanted = grind only (wanted)
+
+-- What such a turn brings is not remembered, and the confirm said again is the same confirm.
+{-
+// clause R15
+-}
+pub off_topic_is_forgotten : (turns : Turns) (ev value : ℕ) → off_topic (asked turns) ev ≡ true
+    → (account ((ev, value) ∷ turns) ≡ account turns)
+      × (asked turns ≡ 3 → (amount ((ev, value) ∷ turns) ≡ amount turns)
+        × (confirmed ((ev, value) ∷ turns) ≡ confirmed turns))
+off_topic_is_forgotten turns ev value off =
+  let says = off_topic_asks_again (events turns) ev off in
+  let it = holds turns in
+  (grind only (off), λ is. (grind only (says.0, off, is), grind only (says.0, off, is, it.same is)))
+
+-- A silence at the confirm says the same confirm again.
+{-
+// clause R11
+-}
+pub silence_repeats_the_same : (turns : Turns) (value : ℕ) → asked turns ≡ 3 → answer turns 9 ≡ 9
+    → confirmed ((9, value) ∷ turns) ≡ confirmed turns
+silence_repeats_the_same turns value is says = let it = holds turns in grind only (says, is, it.same is)

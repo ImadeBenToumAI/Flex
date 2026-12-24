@@ -1,0 +1,139 @@
+-- What can be observed of a call, and the words that the clauses use about it.
+--
+-- A log is the list of the turns so far, the newest first. A turn is an event and the action that
+-- answered it. Everything above "The calls of the machine" reads only a log. It knows no phase and
+-- no counter, so it means the same for any machine with this interface.
+from Prim.Native.Nat use ℕ, ◌+◌
+from Rattle.vbt2.specs.Machine use action, next, nextbad, nextquiet, speaks
+from native.Bool use eqb, leb
+from std.Bool use Bool, cond, false, not, true, ◌&&◌, ◌||◌
+from std.List use List, [], ◌++◌, ◌∷◌
+
+abbrev pub Log : Type 0
+Log = List (ℕ × ℕ)
+
+-- The question that an action asks: 1 the account, 2 the amount, 3 the confirm, 0 none.
+abbrev pub asks : ℕ → ℕ
+asks act = cond (leb 1 act && leb act 3) 1 (cond (eqb act 4 || eqb act 5) 2 (cond (eqb act 6) 3 0))
+
+-- The question that the last thing said left open. Doing nothing and saying it again leave it open.
+abbrev pub question : Log → ℕ
+question [] = 0
+question ((_, act) ∷ log) = cond (eqb act 0 || eqb act 9) (question log) (asks act)
+
+-- The bot has greeted.
+abbrev pub started : Log → Bool
+started [] = false
+started ((_, act) ∷ log) = eqb act 1 || started log
+
+-- The last thing done is the call of the payment tool, so its result is awaited.
+abbrev pub awaiting : Log → Bool
+awaiting [] = false
+awaiting ((_, act) ∷ log) = cond (eqb act 0) (awaiting log) (eqb act 7)
+
+-- The bot has hung up. Actions 8, 10 and 11 are those that contain a hangup.
+abbrev pub ended : Log → Bool
+ended [] = false
+ended ((_, act) ∷ log) = eqb act 8 || (eqb act 10 || (eqb act 11 || ended log))
+
+-- How often the bot has done `act`.
+abbrev pub times : (act : ℕ) → Log → ℕ
+times _ [] = 0
+times it ((_, act) ∷ log) = cond (eqb act it) (times it log + 1) (times it log)
+
+-- Silences in a row, up to now, each while a question was open. Any caller turn breaks the row.
+abbrev pub silences : Log → ℕ
+silences [] = 0
+silences ((ev, _) ∷ log) =
+  cond (speaks ev) 0 (cond (eqb ev 9 && not (eqb (question log) 0)) (silences log + 1) (silences log))
+
+-- Refused accounts in a row, up to now, each while the account was wanted.
+-- Any other caller turn breaks the row, and a silence doesn't.
+abbrev pub refusals : Log → ℕ
+refusals [] = 0
+refusals ((ev, _) ∷ log) =
+  cond (eqb ev 2 && eqb (question log) 1) (refusals log + 1) (cond (speaks ev) 0 (refusals log))
+
+-- The caller turns that answer nothing, for each open question.
+--   1 the account: an amount, valid or not, a yes, a no, any other text
+--   2 the amount: an account, valid or not, a yes, a no, any other text
+--   3 the confirm: an account, valid or not, any other text
+abbrev pub off_topic : (open_now ev : ℕ) → Bool
+off_topic open_now ev =
+  cond (eqb open_now 1) (eqb ev 3 || (eqb ev 4 || (eqb ev 5 || (eqb ev 6 || eqb ev 8))))
+  (cond (eqb open_now 2) (eqb ev 1 || (eqb ev 2 || (eqb ev 5 || (eqb ev 6 || eqb ev 8))))
+  (cond (eqb open_now 3) (eqb ev 1 || (eqb ev 2 || eqb ev 8)) false))
+
+-- The action that asks a question again, and says nothing else.
+abbrev pub asking_again : ℕ → ℕ
+asking_again open_now = cond (eqb open_now 1) 2 (cond (eqb open_now 2) 4 6)
+
+-- ---- What is said and done, one thing at a time
+
+pub data Word : Type 0 where
+  greet ask_account bad_account ask_amount bad_amount confirm pay again paid failed bye hangup : Word
+
+-- What each action number stands for in the interface, the last word first.
+abbrev pub words : ℕ → List Word
+words act =
+  cond (eqb act 1) [ Word.ask_account, Word.greet ]
+  (cond (eqb act 2) [ Word.ask_account ]
+  (cond (eqb act 3) [ Word.ask_account, Word.bad_account ]
+  (cond (eqb act 4) [ Word.ask_amount ]
+  (cond (eqb act 5) [ Word.ask_amount, Word.bad_amount ]
+  (cond (eqb act 6) [ Word.confirm ]
+  (cond (eqb act 7) [ Word.pay ]
+  (cond (eqb act 8) [ Word.hangup, Word.bye ]
+  (cond (eqb act 9) [ Word.again ]
+  (cond (eqb act 10) [ Word.hangup, Word.bye, Word.paid ]
+  (cond (eqb act 11) [ Word.hangup, Word.bye, Word.failed ] []))))))))))
+
+-- All the words of a call, the last one first.
+abbrev pub transcript : Log → List Word
+transcript [] = []
+transcript ((_, act) ∷ log) = words act ++ transcript log
+
+abbrev pub is_hangup : Word → Bool
+is_hangup Word.hangup = true
+is_hangup _ = false
+
+abbrev pub is_bye : Word → Bool
+is_bye Word.bye = true
+is_bye _ = false
+
+abbrev pub no_hangup : List Word → Bool
+no_hangup [] = true
+no_hangup (word ∷ before) = not (is_hangup word) && no_hangup before
+
+abbrev pub last_is_bye : List Word → Bool
+last_is_bye [] = false
+last_is_bye (word ∷ _) = is_bye word
+
+-- A hangup is nowhere but at the very end, and there it directly follows a bye.
+abbrev pub ends_well : List Word → Bool
+ends_well [] = true
+ends_well (word ∷ before) = no_hangup before && (not (is_hangup word) || last_is_bye before)
+
+-- ---- The calls of the machine
+
+pub record State : Type 0 where
+  pub phase : ℕ
+  pub bad : ℕ
+  pub quiet : ℕ
+
+-- The state after any events at all, the newest first. A call starts at 0, 0, 0.
+abbrev pub after : List ℕ → State
+after [] = record { phase = 0; bad = 0; quiet = 0 }
+after (ev ∷ earlier) = let s = after earlier in record {
+  phase = next s.phase s.bad s.quiet ev;
+  bad = nextbad s.phase s.bad ev;
+  quiet = nextquiet s.phase s.quiet ev;
+}
+
+-- What the machine does on `ev` after `earlier`.
+abbrev pub does : (earlier : List ℕ) (ev : ℕ) → ℕ
+does earlier ev = let s = after earlier in action s.phase s.bad s.quiet ev
+
+abbrev pub log : List ℕ → Log
+log [] = []
+log (ev ∷ earlier) = (ev, does earlier ev) ∷ log earlier

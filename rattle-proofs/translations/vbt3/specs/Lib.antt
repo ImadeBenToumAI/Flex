@@ -1,0 +1,75 @@
+-- The dialogue rules of R1..R15, formalised event by event (the code is organised phase by phase).
+--
+-- phase: 0 not started, 1 wants account, 2 wants amount, 3 on confirm, 4 ended, 5 awaiting the tool.
+-- event: 0 start, 1 valid account, 2 invalid account, 3 valid amount, 4 invalid amount, 5 yes, 6 no,
+--        7 goodbye, 8 other caller text, 9 silence, 10 tool ok, 11 tool failed.
+-- action: 0 nothing, 1 greet+ask_account, 2 ask_account, 3 bad_account+ask_account, 4 ask_amount,
+--         5 bad_amount+ask_amount, 6 confirm, 7 pay, 8 bye+hangup, 9 repeat question,
+--         10 paid+bye+hangup, 11 failed+bye+hangup.
+
+from Prim.Native.Nat use ℕ, ◌+◌, ◌%◌
+from native.Bool use eqb, ltb
+from std.Bool use cond
+
+-- A call that is going on: the bot wants something, or waits for the tool.
+abbrev pub live : ℕ → ℕ
+live phase =
+  cond (eqb phase 1) 1 (cond (eqb phase 2) 1 (cond (eqb phase 3) 1 (cond (eqb phase 5) 1 0)))
+
+-- What a caller turn (1..6, 8) gets, by the question the bot is on.
+-- Argument order: phase, bad, event.
+abbrev pub turn : ℕ → ℕ → ℕ → ℕ
+turn phase bad ev =
+  cond (eqb phase 1)
+    (cond (eqb ev 1) 4 (cond (eqb ev 2) (cond (ltb bad 2) 3 8) 2))
+    (cond (eqb phase 2)
+      (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 4))
+      (cond (eqb phase 3)
+        (cond (eqb ev 5) 7 (cond (eqb ev 6) 4 (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 6))))
+        0))
+
+-- A caller turn that is neither goodbye nor silence.
+abbrev pub spoken : ℕ → ℕ
+spoken ev = cond (ltb 0 ev) (cond (ltb ev 7) 1 (cond (eqb ev 8) 1 0)) 0
+
+abbrev pub act : ℕ → ℕ → ℕ → ℕ → ℕ
+act phase bad quiet ev =
+  cond (eqb phase 0) (cond (eqb ev 0) 1 0)
+    (cond (eqb (live phase) 0) 0
+      (cond (eqb ev 7) 8
+        (cond (eqb ev 9) (cond (ltb quiet 2) 9 8)
+          (cond (eqb ev 10) (cond (eqb phase 5) 10 0)
+            (cond (eqb ev 11) (cond (eqb phase 5) 11 0)
+              (cond (eqb (spoken ev) 1) (turn phase bad ev) 0))))))
+
+-- The phase that an action leaves the call in; `0` and `9` change nothing.
+abbrev pub after : ℕ → ℕ → ℕ
+after phase a =
+  cond (eqb a 0) phase
+    (cond (eqb a 9) phase
+      (cond (ltb a 4) 1
+        (cond (ltb a 6) 2
+          (cond (eqb a 6) 3
+            (cond (eqb a 7) 5 4)))))
+
+-- Refused accounts in a row. Silence and non-caller events keep the row.
+abbrev pub bads : ℕ → ℕ → ℕ → ℕ
+bads phase bad ev =
+  cond (eqb (live phase) 0) bad
+    (cond (eqb (cond (eqb ev 7) 1 (spoken ev)) 0) bad
+      (cond (eqb ev 2) (cond (eqb phase 1) (cond (ltb bad 2) (bad + 1) 3) 0) 0))
+
+-- Silences in a row. Any caller event resets.
+abbrev pub quiets : ℕ → ℕ → ℕ → ℕ
+quiets phase quiet ev =
+  cond (eqb (live phase) 0) quiet
+    (cond (eqb ev 9) (cond (ltb quiet 2) (quiet + 1) 3)
+      (cond (eqb (cond (eqb ev 7) 1 (spoken ev)) 1) 0 quiet))
+
+-- R2: the last two digits equal 98 minus (the first eight digits modulo 97).
+abbrev pub account : ℕ → ℕ → ℕ
+account n last = cond (eqb (last + n % 97) 98) 1 0
+
+-- R3: a whole number of cents from 1 to 500000.
+abbrev pub amount : ℕ → ℕ
+amount c = cond (ltb 0 c) (cond (ltb c 500001) 1 0) 0

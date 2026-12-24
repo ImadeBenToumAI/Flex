@@ -1,0 +1,379 @@
+-- The clauses, as properties of whole calls.
+--
+-- `earlier` is any list of events at all, the newest first, so each statement holds at every point of
+-- every call. `log earlier` is what was observed so far, and `does earlier ev` is the answer to `ev`.
+-- `question`, `silences`, `refusals`, `started`, `awaiting`, `ended`, `times` and `transcript` read only
+-- that log. See `specs/Calls.antt`.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, ◌≤◌
+from Rattle.vbt2.crate.proofs.Ending use sealed, stays_over, stays_same
+from Rattle.vbt2.crate.proofs.Tracking use phase_of, tracks
+from Rattle.vbt2.specs.Calls use
+    asking_again, awaiting, does, ended, ends_well, log, off_topic, question, refusals, silences,
+    started, times, transcript
+from Rattle.vbt2.specs.Machine use speaks
+from native.Bool use eqb
+from std.Bool use false, true, ◌||◌
+from std.List use List, ◌++◌, ◌∷◌
+from std.Logic use ◌⊎◌
+from std.Path use ◌∙◌, ◌≡◌
+
+-- ---- The start and the end
+
+-- The first start greets and asks for the account.
+{-
+// clause R1
+-}
+pub greets_at_start : (earlier : List ℕ) → started (log earlier) ≡ false → does earlier 0 ≡ 1
+greets_at_start earlier fresh = let it = tracks earlier in grind only (it.range, it.begun, fresh)
+
+{-
+// clause R1
+-}
+pub greets_only_at_start : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 1
+    → (ev ≡ 0) × (started (log earlier) ≡ false)
+greets_only_at_start earlier ev greets = let it = tracks earlier in (grind only (greets), grind only (it.range, it.begun, greets))
+
+{-
+// clause R1
+-}
+pub greets_once : (earlier : List ℕ) → times 1 (log earlier) ≤ 1
+greets_once earlier = (tracks earlier).greeted
+
+-- Nothing is said or done before the start.
+{-
+// clause R1
+-}
+pub greets_before_all : (earlier : List ℕ) (ev : ℕ) → started (log earlier) ≡ false → eqb ev 0 ≡ false
+    → does earlier ev ≡ 0
+greets_before_all earlier ev fresh other = let it = tracks earlier in grind only (it.range, it.begun, fresh, other)
+
+-- In the words of any call, a hangup is only at the very end, directly after a bye.
+{-
+// clause R13
+-}
+pub hangup_is_last : (earlier : List ℕ) → ends_well (transcript (log earlier)) ≡ true
+hangup_is_last earlier = (sealed earlier).0
+
+-- Once the bot has hung up, whatever comes later, every event is answered by nothing.
+{-
+// clause R13
+-}
+pub nothing_after_hangup : (earlier : List ℕ) → ended (log earlier) ≡ true → (later : List ℕ) (ev : ℕ)
+    → does (later ++ earlier) ev ≡ 0
+nothing_after_hangup earlier over later ev =
+  let it = stays_over earlier over later in grind only it
+
+-- ---- The account
+
+-- A valid account is accepted while the account is wanted, and the amount is asked.
+{-
+// clause R2
+// clause R15
+-}
+pub takes_account : (earlier : List ℕ) → question (log earlier) ≡ 1 → does earlier 1 ≡ 4
+takes_account earlier is = grind only (phase_of earlier 1 is omega)
+
+-- The first two refusals in a row say bad_account and ask again.
+{-
+// clause R2
+// clause R4
+-}
+pub refuses_account : (earlier : List ℕ) → question (log earlier) ≡ 1 → refusals (log earlier) < 2 → does earlier 2 ≡ 3
+refuses_account earlier is few = let it = tracks earlier in grind only (phase_of earlier 1 is omega, it.refused, few)
+
+-- The third says bye, hangup and nothing else.
+{-
+// clause R4
+-}
+pub third_refusal_ends : (earlier : List ℕ) → question (log earlier) ≡ 1 → 2 ≤ refusals (log earlier) → does earlier 2 ≡ 8
+third_refusal_ends earlier is many = let it = tracks earlier in grind only (phase_of earlier 1 is omega, it.refused, many)
+
+-- Three refused accounts in a row end the call, whatever came before.
+{-
+// clause R4
+-}
+pub three_refusals_end : (earlier : List ℕ) → question (log earlier) ≡ 1 → ended (log (2 ∷ 2 ∷ 2 ∷ earlier)) ≡ true
+three_refusals_end earlier is = let it = tracks earlier in grind only (phase_of earlier 1 is omega)
+
+-- So they do with a silence between them.
+{-
+// clause R4
+-}
+pub silence_keeps_the_row : (earlier : List ℕ) → question (log earlier) ≡ 1 → ended (log (2 ∷ 9 ∷ 2 ∷ 9 ∷ 2 ∷ earlier)) ≡ true
+silence_keeps_the_row earlier is = let it = tracks earlier in grind only (phase_of earlier 1 is omega)
+
+-- After any other caller turn, two more refusals don't end the call.
+{-
+// clause R4
+-}
+pub another_turn_breaks_the_row : (earlier : List ℕ) (ev : ℕ) → question (log earlier) ≡ 1 → off_topic 1 ev ≡ true
+    → (does (ev ∷ earlier) 2 ≡ 3) × (does (2 ∷ ev ∷ earlier) 2 ≡ 3)
+another_turn_breaks_the_row earlier ev is off =
+  let at = phase_of earlier 1 is omega in (grind only (at, off), grind only (at, off))
+
+-- ---- The amount and the confirm
+
+-- A valid amount is answered by a confirm, while the amount is wanted and at the confirm.
+{-
+// clause R3
+// clause R5
+// clause R8
+-}
+pub amount_is_confirmed : (earlier : List ℕ) → 2 ≤ question (log earlier) → does earlier 3 ≡ 6
+amount_is_confirmed earlier wanted = let it = tracks earlier in grind only (it.range, it.asked, wanted)
+
+-- A refused one is answered by bad_amount and ask_amount.
+{-
+// clause R3
+// clause R8
+-}
+pub amount_is_refused : (earlier : List ℕ) → 2 ≤ question (log earlier) → does earlier 4 ≡ 5
+amount_is_refused earlier wanted = let it = tracks earlier in grind only (it.range, it.asked, wanted)
+
+-- There is no confirm while the account is wanted, before the start or after the end.
+-- `Values` has what the confirm says.
+{-
+// clause R5
+-}
+pub confirms_only_after_both : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 6 → 2 ≤ question (log earlier)
+confirms_only_after_both earlier ev confirms = let it = tracks earlier in grind only (it.range, it.asked, confirms)
+
+-- A refused amount at the confirm cancels it: a yes then pays nothing, and an amount is wanted.
+{-
+// clause R8
+-}
+pub refused_amount_cancels : (earlier : List ℕ) → question (log earlier) ≡ 3
+    → (question (log (4 ∷ earlier)) ≡ 2) × (does (4 ∷ earlier) 5 ≡ 4) × (does (4 ∷ earlier) 3 ≡ 6)
+refused_amount_cancels earlier is =
+  let at = phase_of earlier 3 is omega in (grind only (at, is), grind only (at, is), grind only (at, is))
+
+-- A no asks for the amount. A yes then pays nothing, and an amount is enough for a new confirm.
+{-
+// clause R7
+-}
+pub no_asks_amount : (earlier : List ℕ) → question (log earlier) ≡ 3
+    → (does earlier 6 ≡ 4) × (does (6 ∷ earlier) 5 ≡ 4) × (does (6 ∷ earlier) 3 ≡ 6)
+no_asks_amount earlier is =
+  let at = phase_of earlier 3 is omega in (grind only (at), grind only (at), grind only (at))
+
+-- ---- The payment
+
+-- The tool is called only on a yes, and only if the last thing said is a confirm.
+{-
+// clause R6
+// clause R8
+-}
+pub pays_only_after_confirm : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 7 → (ev ≡ 5) × (question (log earlier) ≡ 3)
+pays_only_after_confirm earlier ev pays = let it = tracks earlier in (grind only (pays), grind only (it.range, it.asked, pays))
+
+{-
+// clause R6
+-}
+pub yes_pays : (earlier : List ℕ) → question (log earlier) ≡ 3 → does earlier 5 ≡ 7
+yes_pays earlier is = grind only (phase_of earlier 3 is omega)
+
+{-
+// clause R9
+-}
+pub pays_at_most_once : (earlier : List ℕ) → times 7 (log earlier) ≤ 1
+pays_at_most_once earlier = (tracks earlier).most
+
+-- Paid, bye, hangup, after a call of the tool that went well.
+{-
+// clause R6
+-}
+pub success_is_said : (earlier : List ℕ) → awaiting (log earlier) ≡ true → does earlier 10 ≡ 10
+success_is_said earlier waits = let it = tracks earlier in grind only (it.waits, waits)
+
+{-
+// clause R6
+// clause R10
+-}
+pub paid_only_on_success : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 10 → (ev ≡ 10) × (awaiting (log earlier) ≡ true)
+paid_only_on_success earlier ev paid = let it = tracks earlier in (grind only (paid), grind only (it.waits, paid))
+
+-- Failed, bye, hangup.
+{-
+// clause R10
+-}
+pub failure_is_said : (earlier : List ℕ) → awaiting (log earlier) ≡ true → does earlier 11 ≡ 11
+failure_is_said earlier waits = let it = tracks earlier in grind only (it.waits, waits)
+
+{-
+// clause R10
+-}
+pub failed_only_on_failure : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 11 → (ev ≡ 11) × (awaiting (log earlier) ≡ true)
+failed_only_on_failure earlier ev failed = let it = tracks earlier in (grind only (failed), grind only (it.waits, failed))
+
+-- No call says both paid and failed, or either of them twice.
+{-
+// clause R10
+-}
+pub one_outcome : (earlier : List ℕ) → times 10 (log earlier) + times 11 (log earlier) ≤ 1
+one_outcome earlier = (tracks earlier).resolved
+
+-- After a failure the tool is never called again and paid is never said, whatever comes later.
+{-
+// clause R10
+// clause R9
+-}
+pub no_second_try : (earlier : List ℕ) → awaiting (log earlier) ≡ true → (later : List ℕ)
+    → (times 7 (log (later ++ 11 ∷ earlier)) ≡ times 7 (log earlier))
+      × (times 10 (log (later ++ 11 ∷ earlier)) ≡ times 10 (log earlier))
+no_second_try earlier waits later =
+  let it = tracks earlier in
+  let over : ended (log (11 ∷ earlier)) ≡ true = grind only (it.waits, waits) in
+  (stays_same 6 (11 ∷ earlier) over later ∙ grind only (it.waits, waits),
+   stays_same 9 (11 ∷ earlier) over later ∙ grind only (it.waits, waits))
+
+-- ---- Silence
+
+-- The first and the second silence in a row say the last question again, and leave it open.
+{-
+// clause R11
+-}
+pub silence_repeats : (earlier : List ℕ) → 1 ≤ question (log earlier) → silences (log earlier) < 2
+    → (does earlier 9 ≡ 9) × (question (log (9 ∷ earlier)) ≡ question (log earlier))
+silence_repeats earlier wanted few = let it = tracks earlier in (grind only (it.range, it.asked, it.silent, wanted, few), grind only (it.range, it.asked, it.silent, wanted, few))
+
+{-
+// clause R11
+-}
+pub third_silence_ends : (earlier : List ℕ) → 1 ≤ question (log earlier) → 2 ≤ silences (log earlier) → does earlier 9 ≡ 8
+third_silence_ends earlier wanted many = let it = tracks earlier in grind only (it.range, it.asked, it.silent, wanted, many)
+
+-- Three silences in a row end the call, whatever came before.
+{-
+// clause R11
+-}
+pub three_silences_end : (earlier : List ℕ) → 1 ≤ question (log earlier) → ended (log (9 ∷ 9 ∷ 9 ∷ earlier)) ≡ true
+three_silences_end earlier wanted = let it = tracks earlier in grind only (it.range, it.asked, wanted)
+
+-- After any caller turn, two silences are allowed again.
+{-
+// clause R11
+-}
+pub caller_resets_silence : (earlier : List ℕ) (ev : ℕ) → speaks ev ≡ true → 1 ≤ question (log (ev ∷ earlier))
+    → (does (ev ∷ earlier) 9 ≡ 9) × (does (9 ∷ ev ∷ earlier) 9 ≡ 9)
+caller_resets_silence earlier ev said wanted =
+  let now = tracks (ev ∷ earlier) in
+  let first = silence_repeats (ev ∷ earlier) wanted (grind only said) in
+  let second = silence_repeats (9 ∷ ev ∷ earlier) (grind only (first.1, wanted)) (grind only (said, wanted)) in
+  (first.0, second.0)
+
+{-
+// clause R11
+-}
+pub repeats_only_on_silence : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 9 → (ev ≡ 9) × (1 ≤ question (log earlier))
+repeats_only_on_silence earlier ev repeats = let it = tracks earlier in (grind only (repeats), grind only (it.range, it.asked, repeats))
+
+-- ---- A goodbye
+
+-- At any point of a call that has started and not ended.
+{-
+// clause R12
+-}
+pub goodbye_ends : (earlier : List ℕ) → started (log earlier) ≡ true → ended (log earlier) ≡ false → does earlier 7 ≡ 8
+goodbye_ends earlier begun going = let it = tracks earlier in grind only (it.range, it.begun, it.over, begun, going)
+
+-- If a question is open, the tool was never called and never will be, whatever comes later.
+{-
+// clause R12
+-}
+pub goodbye_pays_nothing : (earlier : List ℕ) → 1 ≤ question (log earlier) → (later : List ℕ)
+    → (times 7 (log (later ++ 7 ∷ earlier)) ≡ 0) × (times 10 (log (later ++ 7 ∷ earlier)) ≡ 0)
+goodbye_pays_nothing earlier wanted later =
+  let it = tracks earlier in
+  let over : ended (log (7 ∷ earlier)) ≡ true = grind only (it.range, it.asked, wanted) in
+  (stays_same 6 (7 ∷ earlier) over later ∙ grind only (it.range, it.asked, it.unpaid, wanted),
+   stays_same 9 (7 ∷ earlier) over later ∙ grind only (it.range, it.asked, it.unresolved, wanted))
+
+-- At any point at all, even while the tool's result is awaited: no call of the tool and no paid
+-- after the goodbye.
+{-
+// clause R12
+-}
+pub goodbye_adds_no_payment : (earlier : List ℕ) → started (log earlier) ≡ true → (later : List ℕ)
+    → (times 7 (log (later ++ 7 ∷ earlier)) ≡ times 7 (log earlier))
+      × (times 10 (log (later ++ 7 ∷ earlier)) ≡ times 10 (log earlier))
+goodbye_adds_no_payment earlier begun later =
+  let it = tracks earlier in
+  let over : ended (log (7 ∷ earlier)) ≡ true = grind only (it.range, it.begun, it.over, begun) in
+  (stays_same 6 (7 ∷ earlier) over later ∙ grind only (it.range),
+   stays_same 9 (7 ∷ earlier) over later ∙ grind only (it.range))
+
+-- ---- Turns that answer nothing
+
+-- Such a turn gets the open question again and nothing else, and leaves it open.
+{-
+// clause R15
+-}
+pub off_topic_asks_again : (earlier : List ℕ) (ev : ℕ) → off_topic (question (log earlier)) ev ≡ true
+    → (does earlier ev ≡ asking_again (question (log earlier)))
+      × (question (log (ev ∷ earlier)) ≡ question (log earlier))
+off_topic_asks_again earlier ev off = let it = tracks earlier in (grind only (it.range, it.asked, off), grind only (it.range, it.asked, off))
+
+-- However many accounts are refused elsewhere, they don't end the call.
+{-
+// clause R15
+-}
+pub off_topic_is_no_refusal : (earlier : List ℕ) → 2 ≤ question (log earlier) → does (2 ∷ 2 ∷ earlier) 2 ≡ does earlier 2
+off_topic_is_no_refusal earlier wanted = let it = tracks earlier in grind only (it.range, it.asked, wanted)
+
+-- A yes after a confirm said again, for such a turn or for a silence, answers it.
+{-
+// clause R15
+// clause R6
+-}
+pub yes_after_repeated_confirm : (earlier : List ℕ) (ev : ℕ) → question (log earlier) ≡ 3 → off_topic 3 ev ≡ true → does (ev ∷ earlier) 5 ≡ 7
+yes_after_repeated_confirm earlier ev is off = grind only (phase_of earlier 3 is omega, off)
+
+{-
+// clause R15
+// clause R11
+-}
+pub yes_after_silence : (earlier : List ℕ) → question (log earlier) ≡ 3 → silences (log earlier) < 2 → does (9 ∷ earlier) 5 ≡ 7
+yes_after_silence earlier is few = let it = tracks earlier in grind only (phase_of earlier 3 is omega, it.silent, few)
+
+-- While a question is open, no caller turn is met with nothing.
+{-
+// clause R15
+-}
+pub every_turn_is_answered : (earlier : List ℕ) (ev : ℕ) → 1 ≤ question (log earlier) → speaks ev ≡ true → 1 ≤ does earlier ev
+every_turn_is_answered earlier ev wanted said = let it = tracks earlier in grind only (it.range, it.asked, wanted, said)
+
+-- ---- Endings, and what the clauses leave out
+
+-- A plain bye and hangup has one of three reasons: a goodbye, a third silence in a row,
+-- or a third refused account in a row.
+{-
+// clause R4
+// clause R11
+// clause R12
+-}
+pub ends_only_for_a_reason : (earlier : List ℕ) (ev : ℕ) → does earlier ev ≡ 8
+    → (ev ≡ 7)
+      ⊎ (((ev ≡ 9) × (2 ≤ silences (log earlier)))
+      ⊎ ((ev ≡ 2) × (question (log earlier) ≡ 1) × (2 ≤ refusals (log earlier))))
+ends_only_for_a_reason earlier ev ends = let it = tracks earlier in
+    grind only (it.range, it.asked, it.silent, it.refused, ends)
+
+-- Our reading, which no clause states: while the tool's result is awaited, only that result and
+-- a goodbye are answered.
+pub nothing_while_paying : (earlier : List ℕ) (ev : ℕ) → awaiting (log earlier) ≡ true
+    → (eqb ev 7 || (eqb ev 10 || eqb ev 11)) ≡ false
+    → (does earlier ev ≡ 0) × (awaiting (log (ev ∷ earlier)) ≡ true)
+nothing_while_paying earlier ev waits other = let it = tracks earlier in
+    (grind only (it.waits, waits, other), grind only (it.waits, waits, other))
+
+-- Our reading, which no clause states: while a question is open, a second start, a result of a tool
+-- that was not called, and an unknown event do nothing, and leave the question and both rows alone.
+pub no_turn_does_nothing : (earlier : List ℕ) (ev : ℕ) → 1 ≤ question (log earlier)
+    → speaks ev ≡ false → eqb ev 9 ≡ false
+    → (does earlier ev ≡ 0) × (question (log (ev ∷ earlier)) ≡ question (log earlier))
+      × (silences (log (ev ∷ earlier)) ≡ silences (log earlier))
+      × (refusals (log (ev ∷ earlier)) ≡ refusals (log earlier))
+no_turn_does_nothing earlier ev wanted unsaid heard = let it = tracks earlier in
+    (grind only (it.range, it.asked, wanted, unsaid, heard),
+     grind only (it.range, it.asked, wanted, unsaid, heard),
+     grind only (unsaid, heard), grind only (unsaid, heard))

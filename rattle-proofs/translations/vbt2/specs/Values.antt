@@ -1,0 +1,43 @@
+-- An abstract model of the code around the machine, which holds the account and the amount.
+-- Here a turn is an event and the value that came with it: any number that names an account or an
+-- amount. It is an assumption about that code, and nothing in `src/` is proved to follow it.
+from Prim.Native.Nat use ℕ
+from Rattle.vbt2.specs.Calls use does, log, question
+from native.Bool use eqb
+from std.Bool use cond, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Option use Option, none, some
+
+abbrev pub Turns : Type 0
+Turns = List (ℕ × ℕ)
+
+abbrev pub events : Turns → List ℕ
+events [] = []
+events ((ev, _) ∷ earlier) = ev ∷ events earlier
+
+abbrev pub asked : Turns → ℕ
+asked turns = question (log (events turns))
+
+abbrev pub answer : Turns → ℕ → ℕ
+answer turns ev = does (events turns) ev
+
+-- The account held: a valid one is taken only while the bot wants it.
+abbrev pub account : Turns → Option ℕ
+account [] = none
+account ((ev, value) ∷ earlier) =
+  cond (eqb ev 1 && eqb (asked earlier) 1) (some value) (account earlier)
+
+-- The amount held: a valid one is taken when it is answered by a confirm,
+-- and forgotten when the bot asks for an amount.
+abbrev pub amount : Turns → Option ℕ
+amount [] = none
+amount ((ev, value) ∷ earlier) = let act = answer earlier ev in
+  cond (eqb ev 3 && eqb act 6) (some value) (cond (eqb act 4 || eqb act 5) none (amount earlier))
+
+-- The account and the amount in the last confirm that the bot has said, or said again.
+abbrev pub confirmed : Turns → Option ℕ × Option ℕ
+confirmed [] = (none, none)
+confirmed ((ev, value) ∷ earlier) = let act = answer earlier ev in
+  cond (eqb act 6 || (eqb act 9 && eqb (asked earlier) 3))
+    (account ((ev, value) ∷ earlier), amount ((ev, value) ∷ earlier))
+    (confirmed earlier)

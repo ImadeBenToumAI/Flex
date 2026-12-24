@@ -1,0 +1,29 @@
+-- Lemmas on what follows a hangup, and on where a hangup stands among the words.
+from Prim.Native.Nat use ℕ, ◌+◌
+from Rattle.vbt2.crate.proofs.Tracking use tracks
+from Rattle.vbt2.specs.Calls use after, does, ended, ends_well, log, no_hangup, times, transcript
+from native.Bool use eqb
+from std.Bool use not, true
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use refl, ◌∙◌, ◌≡◌
+
+pub stays_over : (earlier : List ℕ) → ended (log earlier) ≡ true → (later : List ℕ)
+    → (after (later ++ earlier)).phase ≡ 4
+stays_over earlier over [] = let it = tracks earlier in grind only (it.over, over)
+stays_over earlier over (_ ∷ later) = let it = stays_over earlier over later in grind only it
+
+-- After the hangup, no action is done any more, so its count stays.
+pub stays_same : (act : ℕ) (earlier : List ℕ) → ended (log earlier) ≡ true → (later : List ℕ)
+    → times (1 + act) (log (later ++ earlier)) ≡ times (1 + act) (log earlier)
+stays_same _ _ _ [] = refl
+stays_same act earlier over (_ ∷ later) =
+  let it = stays_over earlier over later in
+  let same = stays_same act earlier over later in grind only (it, same)
+
+-- The words hold a hangup just when the call has ended, and it stands well.
+pub sealed : (earlier : List ℕ) →
+    (ends_well (transcript (log earlier)) ≡ true)
+    × (no_hangup (transcript (log earlier)) ≡ not (ended (log earlier)))
+sealed [] = (refl, refl)
+sealed (ev ∷ earlier) = let it = tracks earlier in let before = sealed earlier in
+  (grind only (it.range, it.over, before.0, before.1), grind only (it.range, it.over, before.0, before.1))

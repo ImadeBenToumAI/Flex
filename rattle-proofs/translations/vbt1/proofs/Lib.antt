@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Calls
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+use Rattle.vbt1.crate.needs as needs
+from Rattle.vbt1.crate.proofs.Calls use pays_call, paychk_call, endchk_call, rowchk_call, livechk_call, heldchk_call
+
+-- The whole-call theorems of src/lib.rt, each answered by its lemma of proofs/Calls.antt.
+
+pub pay_at_most_once-returns {𝓁} : needs.pay_at_most_once-returns-goal {𝓁}
+pay_at_most_once-returns it = pays_call it.args.events.now
+
+pub pay_only_after_confirm-returns {𝓁} : needs.pay_only_after_confirm-returns-goal {𝓁}
+pay_only_after_confirm-returns it = paychk_call it.args.events.now
+
+pub call_ends_once-returns {𝓁} : needs.call_ends_once-returns-goal {𝓁}
+call_ends_once-returns it = endchk_call it.args.events.now
+
+pub three_refused_accounts-returns {𝓁} : needs.three_refused_accounts-returns-goal {𝓁}
+three_refused_accounts-returns it = rowchk_call it.args.events.now
+
+pub silence_and_goodbye-returns {𝓁} : needs.silence_and_goodbye-returns-goal {𝓁}
+silence_and_goodbye-returns it = livechk_call it.args.events.now
+
+pub pay_carries_confirmed_values-returns {𝓁} : needs.pay_carries_confirmed_values-returns-goal {𝓁}
+pay_carries_confirmed_values-returns it = heldchk_call it.args.events.now it.args.values.now

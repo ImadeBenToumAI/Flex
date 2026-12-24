@@ -1,0 +1,98 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.vbt3.crate.given use
+    watch_pay-given, watch_ends-given, watch_tool-given, watch_row-given, watch_silence-given,
+    watch_turns-given, watch_values-given,
+    watch_question-given
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Path use ◌≡◌
+
+abbrev pub watch_pay {𝓁} : watch_pay-given {𝓁, _}
+watch_pay = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5) × (now.pays ≤ 1)
+      × (now.phase ≡ 3 → now.asked ≡ 1)
+      × (now.phase ≡ 0 → now.pays ≡ 0) × (now.phase ≡ 1 → now.pays ≡ 0)
+      × (now.phase ≡ 2 → now.pays ≡ 0) × (now.phase ≡ 3 → now.pays ≡ 0);
+}
+
+abbrev pub watch_ends {𝓁} : watch_ends-given {𝓁, _}
+watch_ends = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5)
+      × (now.phase ≡ 0 → now.started ≡ 0 × now.over ≡ 0)
+      × (now.phase ≡ 1 → now.started ≡ 1 × now.over ≡ 0)
+      × (now.phase ≡ 2 → now.started ≡ 1 × now.over ≡ 0)
+      × (now.phase ≡ 3 → now.started ≡ 1 × now.over ≡ 0)
+      × (now.phase ≡ 4 → now.started ≡ 1 × now.over ≡ 1)
+      × (now.phase ≡ 5 → now.started ≡ 1 × now.over ≡ 0);
+}
+
+abbrev pub watch_tool {𝓁} : watch_tool-given {𝓁, _}
+watch_tool = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5)
+      × (now.phase ≡ 5 → now.waiting ≡ 1 × now.called ≡ 1 × now.failed ≡ 0 × now.goodbye ≡ 0)
+      × (now.phase ≡ 0 → now.waiting ≡ 0 × now.called ≡ 0 × now.failed ≡ 0 × now.goodbye ≡ 0)
+      × (now.phase ≡ 1 → now.waiting ≡ 0 × now.called ≡ 0 × now.failed ≡ 0 × now.goodbye ≡ 0)
+      × (now.phase ≡ 2 → now.waiting ≡ 0 × now.called ≡ 0 × now.failed ≡ 0 × now.goodbye ≡ 0)
+      × (now.phase ≡ 3 → now.waiting ≡ 0 × now.called ≡ 0 × now.failed ≡ 0 × now.goodbye ≡ 0)
+      × (now.phase ≡ 4 → now.waiting ≡ 0);
+}
+
+abbrev pub watch_row {𝓁} : watch_row-given {𝓁, _}
+watch_row = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5) × (now.row ≤ 3)
+      × (now.phase ≡ 1 → now.asking ≡ 1 × now.row ≡ now.bad × now.bad ≤ 2)
+      × (now.phase ≡ 0 → now.asking ≡ 0 × now.row ≡ 0 × now.bad ≡ 0)
+      × (now.phase ≡ 2 → now.asking ≡ 0)
+      × (now.phase ≡ 3 → now.asking ≡ 0)
+      × (now.phase ≡ 5 → now.asking ≡ 0)
+      × (now.phase ≡ 4 → now.asking ≡ 0);
+}
+
+abbrev pub watch_silence {𝓁} : watch_silence-given {𝓁, _}
+watch_silence = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5) × (now.count ≤ 3)
+      × (now.phase ≡ 0 → now.live ≡ 0 × now.count ≡ 0 × now.quiet ≡ 0)
+      × (now.phase ≡ 1 → now.live ≡ 1 × now.count ≡ now.quiet × now.quiet ≤ 2)
+      × (now.phase ≡ 2 → now.live ≡ 1 × now.count ≡ now.quiet × now.quiet ≤ 2)
+      × (now.phase ≡ 3 → now.live ≡ 1 × now.count ≡ now.quiet × now.quiet ≤ 2)
+      × (now.phase ≡ 5 → now.live ≡ 1 × now.count ≡ now.quiet × now.quiet ≤ 2)
+      × (now.phase ≡ 4 → now.live ≡ 0);
+}
+
+abbrev pub watch_turns {𝓁} : watch_turns-given {𝓁, _}
+watch_turns = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5)
+      × (now.phase ≡ 0 → now.question ≡ 0)
+      × (now.phase ≡ 1 → now.question ≡ 1)
+      × (now.phase ≡ 2 → now.question ≡ 2)
+      × (now.phase ≡ 3 → now.question ≡ 3)
+      × (now.phase ≡ 4 → now.question ≡ 0)
+      × (now.phase ≡ 5 → now.question ≡ 0);
+}
+
+abbrev pub watch_question {𝓁} : watch_question-given {𝓁, _}
+watch_question = record {
+  loop-ev = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5)
+      × (now.phase ≡ 0 → now.question ≡ 0) × (now.phase ≡ 1 → now.question ≡ 1)
+      × (now.phase ≡ 2 → now.question ≡ 2) × (now.phase ≡ 3 → now.question ≡ 3)
+      × (now.phase ≡ 4 → now.question ≡ 0) × (now.phase ≡ 5 → now.question ≡ 0);
+}
+
+abbrev pub watch_values {𝓁} : watch_values-given {𝓁, _}
+watch_values = record {
+  loop-turn = λ now.
+      (now.broken ≡ 0) × (now.phase ≤ 5)
+      × (now.phase ≡ 2 → now.held.has_account ≡ 1 × now.held.account ≡ now.held.given_account)
+      × (now.phase ≡ 3 → now.held.has_account ≡ 1 × now.held.has_amount ≡ 1
+           × now.held.account ≡ now.held.given_account × now.held.amount ≡ now.held.given_amount
+           × now.held.said_account ≡ now.held.given_account
+           × now.held.said_amount ≡ now.held.given_amount);
+}

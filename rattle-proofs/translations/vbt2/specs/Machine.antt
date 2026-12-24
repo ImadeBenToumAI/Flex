@@ -1,0 +1,60 @@
+-- The machine, as a table: what the six functions of `src/lib.rt` compute.
+-- The clauses are not stated here. They are stated in `proofs/Requirements.antt` about whole calls,
+-- in the vocabulary of `Calls.antt`, which never mentions a phase.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌%◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, cond, ◌&&◌, ◌||◌
+
+-- The caller said something (events 1 to 8). Start, silence and tool results are not caller turns.
+abbrev pub speaks : ℕ → Bool
+speaks ev = leb 1 ev && leb ev 8
+
+-- The bot is waiting for an answer of the caller.
+abbrev pub asking : ℕ → Bool
+asking phase = leb 1 phase && leb phase 3
+
+abbrev pub action : (phase bad quiet ev : ℕ) → ℕ
+action phase bad quiet ev =
+  cond (eqb phase 0) (cond (eqb ev 0) 1 0)
+  (cond (eqb phase 5)
+    (cond (eqb ev 10) 10 (cond (eqb ev 11) 11 (cond (eqb ev 7) 8 0)))
+  (cond (asking phase)
+    (cond (eqb ev 7) 8
+    (cond (eqb ev 9) (cond (ltb quiet 2) 9 8)
+    (cond (speaks ev)
+      (cond (eqb phase 1)
+        (cond (eqb ev 1) 4 (cond (eqb ev 2) (cond (ltb bad 2) 3 8) 2))
+      (cond (eqb phase 2)
+        (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 4))
+        (cond (eqb ev 5) 7 (cond (eqb ev 6) 4 (cond (eqb ev 4) 5 6)))))
+      0)))
+    0))
+
+abbrev pub next : (phase bad quiet ev : ℕ) → ℕ
+next phase bad quiet ev =
+  cond (eqb phase 0) (cond (eqb ev 0) 1 0)
+  (cond (eqb phase 5)
+    (cond (eqb ev 10) 4 (cond (eqb ev 11) 4 (cond (eqb ev 7) 4 5)))
+  (cond (asking phase)
+    (cond (eqb ev 7) 4
+    (cond (eqb ev 9) (cond (ltb quiet 2) phase 4)
+    (cond (speaks ev)
+      (cond (eqb phase 1)
+        (cond (eqb ev 1) 2 (cond (eqb ev 2) (cond (ltb bad 2) 1 4) 1))
+      (cond (eqb phase 2)
+        (cond (eqb ev 3) 3 2)
+        (cond (eqb ev 5) 5 (cond (eqb ev 6) 2 (cond (eqb ev 4) 2 3)))))
+      phase)))
+    phase))
+
+abbrev pub nextbad : (phase bad ev : ℕ) → ℕ
+nextbad phase bad ev =
+  cond (asking phase && speaks ev)
+    (cond (eqb phase 1 && eqb ev 2) (cond (ltb bad 3) (bad + 1) bad) 0)
+    bad
+
+abbrev pub nextquiet : (phase quiet ev : ℕ) → ℕ
+nextquiet phase quiet ev =
+  cond (asking phase)
+    (cond (eqb ev 9) (cond (ltb quiet 3) (quiet + 1) quiet) (cond (speaks ev) 0 quiet))
+    quiet

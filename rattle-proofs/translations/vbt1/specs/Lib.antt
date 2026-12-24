@@ -1,0 +1,197 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from native.Bool use eqb, ltb
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+
+-- The dialogue of the bill-payment phone agent, written event by event.
+--
+-- phase  0 not started, 1 wants the account, 2 wants the amount, 3 has said confirm,
+--        4 ended (hung up), 5 has called the payment tool and awaits its result
+-- ev     0 start, 1 valid account, 2 invalid account, 3 valid amount, 4 invalid amount,
+--        5 yes, 6 no, 7 goodbye, 8 other text, 9 silence, 10 tool ok, 11 tool failed
+-- action 0 nothing, 1 greet+ask_account, 2 ask_account, 3 bad_account+ask_account, 4 ask_amount,
+--        5 bad_amount+ask_amount, 6 confirm, 7 pay, 8 bye+hangup, 9 say the last question again,
+--        10 paid+bye+hangup, 11 failed+bye+hangup
+
+-- `on p a1 a2 a3 other`: a1, a2 or a3 while the bot is on question 1, 2 or 3, else `other`.
+abbrev pub on : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+on p a1 a2 a3 other = cond (eqb p 1) a1 (cond (eqb p 2) a2 (cond (eqb p 3) a3 other))
+
+-- What the bot does on event e, in phase p, after b refused accounts and q silences in a row.
+abbrev pub action : ℕ → ℕ → ℕ → ℕ → ℕ
+action p b q e =
+  cond (eqb e 0) (cond (eqb p 0) 1 0)
+  (cond (eqb e 1) (on p 4 4 6 0)
+  (cond (eqb e 2) (on p (cond (ltb b 2) 3 8) 4 6 0)
+  (cond (eqb e 3) (on p 2 6 6 0)
+  (cond (eqb e 4) (on p 2 5 5 0)
+  (cond (eqb e 5) (on p 2 4 7 0)
+  (cond (eqb e 6) (on p 2 4 4 0)
+  (cond (eqb e 7) (on p 8 8 8 0)
+  (cond (eqb e 8) (on p 2 4 6 0)
+  (cond (eqb e 9) (on p (cond (ltb q 2) 9 8) (cond (ltb q 2) 9 8) (cond (ltb q 2) 9 8) 0)
+  (cond (eqb e 10) (cond (eqb p 5) 10 0)
+  (cond (eqb e 11) (cond (eqb p 5) 11 0)
+  0)))))))))))
+
+-- The phase after event e.
+abbrev pub next : ℕ → ℕ → ℕ → ℕ → ℕ
+next p b q e =
+  cond (eqb e 0) (cond (eqb p 0) 1 p)
+  (cond (eqb e 1) (on p 2 2 3 p)
+  (cond (eqb e 2) (on p (cond (ltb b 2) 1 4) 2 3 p)
+  (cond (eqb e 3) (on p 1 3 3 p)
+  (cond (eqb e 4) (on p 1 2 2 p)
+  (cond (eqb e 5) (on p 1 2 5 p)
+  (cond (eqb e 6) (on p 1 2 2 p)
+  (cond (eqb e 7) (on p 4 4 4 p)
+  (cond (eqb e 8) p
+  (cond (eqb e 9) (on p (cond (ltb q 2) 1 4) (cond (ltb q 2) 2 4) (cond (ltb q 2) 3 4) p)
+  (cond (eqb e 10) (cond (eqb p 5) 4 p)
+  (cond (eqb e 11) (cond (eqb p 5) 4 p)
+  p)))))))))))
+
+-- Refused account numbers in a row after event e.
+abbrev pub nextbad : ℕ → ℕ → ℕ → ℕ
+nextbad p b e =
+  cond (eqb e 0) (cond (eqb p 0) 0 b)
+  (cond (eqb e 2) (on p (cond (ltb b 2) (b + 1) 3) 0 0 b)
+  (cond (eqb e 9) b
+  (cond (ltb e 9) (on p 0 0 0 b)
+  b)))
+
+-- Silences in a row after event e.
+abbrev pub nextquiet : ℕ → ℕ → ℕ → ℕ
+nextquiet p q e =
+  cond (eqb e 0) (cond (eqb p 0) 0 q)
+  (cond (eqb e 9) (on p (cond (ltb q 2) (q + 1) 3) (cond (ltb q 2) (q + 1) 3) (cond (ltb q 2) (q + 1) 3) q)
+  (cond (ltb e 9) (on p 0 0 0 q)
+  q))
+
+-- A whole call: the actions the bot takes on a list of events, from a given state.
+abbrev pub acts : ℕ → ℕ → ℕ → List ℕ → List ℕ
+acts p b q [] = []
+acts p b q (e ∷ rest) = action p b q e ∷ acts (next p b q e) (nextbad p b e) (nextquiet p q e) rest
+
+-- How many times the payment tool is called in a list of actions.
+abbrev pub pays : List ℕ → ℕ
+pays [] = 0
+pays (a ∷ rest) = cond (eqb a 7) 1 0 + pays rest
+
+-- ---- Watchers. Each one reads only the events and the actions of a call, never the phase,
+-- ---- and answers 1 when the call respects a rule, else 0.
+
+-- Is the last thing the bot said a confirm? Saying a question again (9) or saying nothing (0) keeps it.
+abbrev pub conf_after : ℕ → ℕ → ℕ
+conf_after conf a = cond (eqb a 6) 1 (cond (eqb a 9) conf (cond (eqb a 0) conf 0))
+
+-- A pay (7) is allowed only on a yes (5) while the last thing said is a confirm.
+abbrev pub pay_ok : ℕ → ℕ → ℕ → ℕ
+pay_ok conf e a = cond (eqb a 7) (cond (eqb conf 1) (cond (eqb e 5) 1 0) 0) 1
+
+abbrev pub paychk : ℕ → List ℕ → List ℕ → ℕ
+paychk conf [] ac = 1
+paychk conf (e ∷ es) [] = 1
+paychk conf (e ∷ es) (a ∷ ac) = cond (eqb (pay_ok conf e a) 1) (paychk (conf_after conf a) es ac) 0
+
+-- 1 for the three actions that end with "bye, hangup" (8, 10, 11).
+abbrev pub is_hang : ℕ → ℕ
+is_hang a = cond (eqb a 8) 1 (cond (eqb a 10) 1 (cond (eqb a 11) 1 0))
+
+-- Ending. h: the bot has hung up. w: the bot has called the tool and has no result yet.
+--   after a hangup, nothing at all;
+--   while waiting: tool ok gives exactly 10 (paid, bye, hangup), tool failed gives exactly 11
+--   (failed, bye, hangup), anything else gives nothing;
+--   otherwise 10 and 11 never happen.
+abbrev pub end_ok : ℕ → ℕ → ℕ → ℕ → ℕ
+end_ok h w e a =
+  cond (eqb h 1) (cond (eqb a 0) 1 0)
+  (cond (eqb w 1)
+    (cond (eqb e 10) (cond (eqb a 10) 1 0) (cond (eqb e 11) (cond (eqb a 11) 1 0) (cond (eqb a 0) 1 0)))
+    (cond (eqb a 10) 0 (cond (eqb a 11) 0 1)))
+
+abbrev pub hung_after : ℕ → ℕ → ℕ
+hung_after h a = cond (eqb h 1) 1 (is_hang a)
+
+abbrev pub wait_after : ℕ → ℕ → ℕ
+wait_after w a = cond (eqb a 7) 1 (cond (eqb (is_hang a) 1) 0 w)
+
+abbrev pub endchk : ℕ → ℕ → List ℕ → List ℕ → ℕ
+endchk h w [] ac = 1
+endchk h w (e ∷ es) [] = 1
+endchk h w (e ∷ es) (a ∷ ac) = cond (eqb (end_ok h w e a) 1) (endchk (hung_after h a) (wait_after w a) es ac) 0
+
+-- Refused accounts. r: how many bad_account (3) the bot has said in a row. Saying a question
+-- again (9, which only answers a silence) or saying nothing keeps the row; anything else breaks it.
+--   bad_account is said only to an invalid account (2), and never a third time in a row;
+--   an invalid account after two bad_account in a row gets exactly 8 (bye, hangup);
+--   an invalid account gets no hangup before that.
+abbrev pub row_ok : ℕ → ℕ → ℕ → ℕ
+row_ok r e a =
+  cond (eqb a 3) (cond (eqb e 2) (cond (ltb r 2) 1 0) 0)
+  (cond (eqb e 2) (cond (eqb r 2) (cond (eqb a 8) 1 0) (cond (eqb a 8) 0 1)) 1)
+
+abbrev pub row_after : ℕ → ℕ → ℕ
+row_after r a = cond (eqb a 3) (r + 1) (cond (eqb a 9) r (cond (eqb a 0) r 0))
+
+abbrev pub rowchk : ℕ → List ℕ → List ℕ → ℕ
+rowchk r [] ac = 1
+rowchk r (e ∷ es) [] = 1
+rowchk r (e ∷ es) (a ∷ ac) = cond (eqb (row_ok r e a) 1) (rowchk (row_after r a) es ac) 0
+
+-- Silence and goodbye. l: the bot is on a question (from the greeting until a pay or a hangup).
+-- s: silences in a row while on a question; an event the bot does not answer keeps the count,
+-- any answered event that is not a silence resets it.
+--   on a question: the first and second silence in a row get exactly 9 (the last question again),
+--   the third gets exactly 8 (bye, hangup); a goodbye gets exactly 8;
+--   9 is never said for anything but a silence on a question.
+abbrev pub live_ok : ℕ → ℕ → ℕ → ℕ → ℕ
+live_ok l s e a =
+  cond (eqb l 1)
+    (cond (eqb e 9) (cond (ltb s 2) (cond (eqb a 9) 1 0) (cond (eqb a 8) 1 0))
+    (cond (eqb e 7) (cond (eqb a 8) 1 0)
+    (cond (eqb a 9) 0 1)))
+    (cond (eqb a 9) 0 1)
+
+abbrev pub live_after : ℕ → ℕ → ℕ
+live_after l a = cond (eqb a 1) 1 (cond (eqb a 7) 0 (cond (eqb (is_hang a) 1) 0 l))
+
+abbrev pub quiet_after : ℕ → ℕ → ℕ → ℕ → ℕ
+quiet_after l s e a = cond (eqb (live_after l a) 1) (cond (eqb e 9) (s + 1) (cond (eqb a 0) s 0)) 0
+
+abbrev pub livechk : ℕ → ℕ → List ℕ → List ℕ → ℕ
+livechk l s [] ac = 1
+livechk l s (e ∷ es) [] = 1
+livechk l s (e ∷ es) (a ∷ ac) =
+  cond (eqb (live_ok l s e a) 1) (livechk (live_after l a) (quiet_after l s e a) es ac) 0
+
+-- ---- Held values. The machine holds no account and no amount: the code around it does.
+-- ---- This is a model of that code. Each event comes with a value v: for event 1 the account the
+-- ---- caller gave, for event 3 the amount, anything for the others. 0 stands for "none yet".
+
+-- A valid account is taken only while the bot wants the account.
+abbrev pub acct_after : ℕ → ℕ → ℕ → ℕ → ℕ
+acct_after p acct e v = cond (eqb p 1) (cond (eqb e 1) v acct) acct
+
+-- A valid amount is taken while the bot wants the amount or is on the confirm.
+abbrev pub amt_after : ℕ → ℕ → ℕ → ℕ → ℕ
+amt_after p amt e v = cond (eqb e 3) (on p amt v v amt) amt
+
+-- A pay must carry the account and amount (ca, cm) that the last confirm said.
+abbrev pub held_ok : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+held_ok a acct amt ca cm = cond (eqb a 7) (cond (eqb acct ca) (cond (eqb amt cm) 1 0) 0) 1
+
+-- What the last confirm said, after action a.
+abbrev pub said_after : ℕ → ℕ → ℕ → ℕ
+said_after a held said = cond (eqb a 6) held said
+
+-- Runs a call with values: 1 when every pay carries exactly what the last confirm said.
+abbrev pub heldchk : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → List ℕ → ℕ
+heldchk p b q acct amt ca cm [] vs = 1
+heldchk p b q acct amt ca cm (e ∷ es) [] = 1
+heldchk p b q acct amt ca cm (e ∷ es) (v ∷ vs) =
+  cond (eqb (held_ok (action p b q e) (acct_after p acct e v) (amt_after p amt e v) ca cm) 1)
+    (heldchk (next p b q e) (nextbad p b e) (nextquiet p q e) (acct_after p acct e v) (amt_after p amt e v)
+      (said_after (action p b q e) (acct_after p acct e v) ca)
+      (said_after (action p b q e) (amt_after p amt e v) cm) es vs)
+    0
