@@ -1315,7 +1315,7 @@ From `translations/vbt1|vbt2|vbt3/REPORT.md`:
 
 - **Structure.** All three wrote an event-by-event transition table as the specification, proved
   each interface function equal to it, and added "whole call" theorems over any list of events
-  (vbt1: six theorem functions; vbt2: about fifty named statements in a requirements file; vbt3:
+  (vbt1: six theorem functions; vbt2: several dozen named statements in a requirements file; vbt3:
   monitors `watch_*` whose contract is "result is 0"). All three say that the plain equality
   between code and table restates the code and carries no clause.
 - **Own wrong-machine checks.** vbt1 built three, vbt2 twenty-three, vbt3 four; all were rejected.
