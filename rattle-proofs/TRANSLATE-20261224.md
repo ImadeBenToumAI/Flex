@@ -86,3 +86,14 @@ state layout. The wrong machines were applied by agents, each with its own choic
 are not strictly comparable across the three columns. The judge of vbt3 did not try extra wrong
 machines; the judge of vbt1 did. Behaviour through the 90 fresh checks: not run yet for the
 translations (the exhaustive comparison makes a difference unlikely).
+
+## Added after review
+
+- Behaviour judge, now run: the reference bot on each translated oracle fails 0 of 182 checks
+  (this replaces any "not run yet" above).
+- The 188 raw differences between translations and the hidden machine are all on events that cannot
+  occur; this is the evidence the translators did not copy it.
+- Limits: the hand-written machine never faced the stricter judge, so the columns compare judge
+  effort as much as translator quality; two translators reported reading outside their allowed list;
+  for wrong machines 10 and 11 on `vbt1` the judge edited the definition behind the theorem, the
+  build failure was a proof-script failure, and the theorem's falsity came from the judge's simulation.
