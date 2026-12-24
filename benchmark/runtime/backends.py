@@ -11,6 +11,7 @@ header and is never written to a transcript, a log or an error.
 from dataclasses import dataclass
 import json
 import os
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -78,6 +79,9 @@ def reachable(model):
         request("/api/version", timeout=5)
 
 
+RETRIES = int(os.environ.get("FLEX_RETRIES", "0"))
+
+
 def responder(model):
     """A function with the signature the trial loop expects, for this model."""
     if model.backend == "ollama" and model.reply == "schema":
@@ -108,12 +112,19 @@ def responder(model):
             headers["Authorization"] = "Bearer " + os.environ[model.key_env]
         call = Request(model.base_url.rstrip("/") + "/chat/completions",
                        data=json.dumps(body).encode(), headers=headers)
-        try:
-            with urlopen(call, timeout=timeout) as reply:
-                data = json.load(reply)
-        except HTTPError as error:
-            # Keep the status and drop the body and headers: nothing of the request is echoed.
-            raise OSError(f"Model endpoint answered HTTP {error.code}") from None
+        for attempt in range(RETRIES + 1):
+            try:
+                with urlopen(call, timeout=timeout) as reply:
+                    data = json.load(reply)
+                break
+            except HTTPError as error:
+                # A rate limit or a server fault is waited out; a trial is not lost to it.
+                if error.code in (429, 500, 502, 503, 529) and attempt < RETRIES:
+                    wait = error.headers.get("Retry-After", "") if error.headers else ""
+                    time.sleep(min(90, int(wait) if wait.isdigit() else 5 * 2 ** min(attempt, 4)))
+                    continue
+                # Keep the status and drop the body and headers: nothing of the request is echoed.
+                raise OSError(f"Model endpoint answered HTTP {error.code}") from None
         try:
             usage = data.get("usage") or {}
             return {"prompt_eval_count": int(usage.get("prompt_tokens", 0)),

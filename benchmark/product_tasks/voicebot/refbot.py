@@ -53,7 +53,7 @@ class Call:
             self.bad = 0
             return self.question()
         if intent == "amount":
-            if re.fullmatch(r"[0-9]{1,7}", value) and 1 <= int(value) <= 500000:
+            if re.fullmatch(r"0*[0-9]{1,7}", value) and 1 <= int(value) <= 500000:
                 self.amount, self.phase = int(value), "confirm"
                 return self.question()
             self.phase = "amount"

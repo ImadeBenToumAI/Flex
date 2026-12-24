@@ -76,6 +76,6 @@ def valid_account(text):
 
 
 def valid_amount(text):
-    if not isinstance(text, str) or not re.fullmatch(r"[0-9]{1,7}", text):
+    if not isinstance(text, str) or not re.fullmatch(r"0*[0-9]{1,7}", text):
         return False
     return _ask("amount", int(text)) == [b"1"]

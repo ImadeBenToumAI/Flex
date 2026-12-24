@@ -23,6 +23,15 @@ GROUPS = {
     "ending": ("r1_opening", "r11_silence", "r12_goodbye_anywhere", "r13_nothing_after_hangup"),
     "privacy": ("r14_log_masks_account",),
 }
+# Second set (checks/glue.py), written from pilot 12's accepted wrong deliveries.
+GLUE = {
+    "held": ("r20_held_values", "r21_account_not_taken_later", "r22_refused_amount_at_confirm",
+             "r23_amount_before_account", "r24_leading_zeros_and_decimals", "r25_refused_in_a_row"),
+    "log": ("r26_log_line_per_event", "r27_no_ten_digits_in_log"),
+}
+# Gate levels: "old" the scripted calls with the one-line explanation; "rich" the same proofs with
+# the played call in the explanation; "new" adds the glue proofs and, with the core, `machine`.
+LEVELS = ("old", "rich", "new")
 CORE_LINE = ("from voicecore import START, step, valid_account, valid_amount, waiting"
              "  # the dialogue as a state machine proved in Rattle (see voicecore.py)\n")
 CORE_README = ("\n\nvoicecore.py gives the whole dialogue as a state machine that is formally proved (in Rattle), "
@@ -43,8 +52,19 @@ for label, source, names in SETS:
     except BaseException as error:
         out.update({label + name: "import: " + repr(error)[:200] for name in names})
         continue
+    last = {}
+    inner = space.get("play")
+    if RICH and callable(inner):
+        def play(events, *rest, **more):
+            last.clear()
+            last["events"] = list(events)
+            result = inner(events, *rest, **more)
+            last["turns"], last["paid"], last["log"] = result[0], result[1], list(result[2])
+            return result
+        space["play"] = play
     for name in names:
         signal.alarm(5)
+        last.clear()
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 space[name]()
@@ -53,6 +73,10 @@ for label, source, names in SETS:
             at = [frame.lineno for frame in traceback.extract_tb(error.__traceback__) if frame.filename == "<checks>"]
             where = source.splitlines()[at[-1] - 1].strip() if at else ""
             out[label + name] = (where + " | " + repr(error))[:300]
+            if last.get("events") is not None:
+                out[label + name] += ("\\n  the call played (after the start event; None is a silence): " + repr(last["events"])[:400]
+                    + "\\n  the bot returned, per event from start: " + repr(last.get("turns", "it raised before returning"))[:900]
+                    + "\\n  tool calls: " + repr(last.get("paid"))[:120] + "\\n  log: " + repr(last.get("log"))[:300])
         finally:
             signal.alarm(0)
 print("VERDICTS" + json.dumps(out))
@@ -67,9 +91,9 @@ def names(text):
     return tuple(re.findall(r"^def (r[0-9]+\w*)\(", text, re.M))
 
 
-def run(files, sets, timeout=90):
+def run(files, sets, timeout=120, rich=False):
     """Run test sets in one container: {label+name: "" when it passes, else why it fails}."""
-    code = "SETS = " + repr(sets) + RUNNER
+    code = "SETS = " + repr(sets) + "\nRICH = " + repr(rich) + RUNNER
     with Container(files) as container:
         try:
             done = container.exec(["python", "-c", code], timeout=timeout)
@@ -86,44 +110,226 @@ def starter():
             for path in sorted((FIXTURE / "repo").rglob("*")) if path.is_file()}
 
 
-def workload(task, arm):
-    if task not in TASKS or arm not in "AC":
-        raise ValueError(f"Unknown product workload {task} / {arm}")
-    code = (FIXTURE / "C.dl").read_text()
+def workload(task, arm, level="old", core=False):
+    if task not in TASKS or arm not in "AC" or level not in LEVELS:
+        raise ValueError(f"Unknown product workload {task} / {arm} / {level}")
+    name = "C.dl" if level != "new" else "C2core.dl" if core else "C2.dl"
+    code = (FIXTURE / name).read_text()
     text = code if arm == "C" else (FIXTURE / "A.txt").read_text()
-    return text, parse(code), starter(), CHECKS if arm == "C" else (), hidden
+    checks = CHECKS if level != "new" else CHECKS + tuple(GLUE) + (("machine",) if core else ())
+    files = starter()
+    if core:
+        bot = files["bot.py"].decode()
+        if "import nlu\n" not in bot:
+            raise ValueError("starter changed")
+        files = {**files, "bot.py": bot.replace("import nlu\n", "import nlu\n" + CORE_LINE, 1).encode(),
+                 "README.md": files["README.md"] + CORE_README.encode(),
+                 "voicecore.py": (CORE / "voicecore.py").read_bytes(),
+                 "voicecore.bin": (CORE / "voicecore.bin").read_bytes()}
+    return text, parse(code), files, checks if arm == "C" else (), hidden
 
 
 def core_workload(task, arm):
-    text, program, files, checks, judge = workload(task, arm)
-    bot = files["bot.py"].decode()
-    if "import nlu\n" not in bot:
-        raise ValueError("starter changed")
-    files = {**files, "bot.py": bot.replace("import nlu\n", "import nlu\n" + CORE_LINE, 1).encode(),
-             "README.md": files["README.md"] + CORE_README.encode(),
-             "voicecore.py": (CORE / "voicecore.py").read_bytes(),
-             "voicecore.bin": (CORE / "voicecore.bin").read_bytes()}
-    return text, program, files, checks, judge
+    return workload(task, arm, core=True)
+
+
+def workload_for(level, core):
+    return lambda task, arm: workload(task, arm, level, core)
+
+
+def proofs(check):
+    if check in GROUPS:
+        return source("scenarios.py"), GROUPS[check]
+    if check in GLUE:
+        return source("glue.py"), GLUE[check]
+    raise ValueError(f"Unknown product proof {check}")
+
+
+RECORDER = """
+import voicecore_real as _real
+from voicecore_real import *
+TRACE, _memo = [], {}
+def _once(function, *key):
+    if (function, key) not in _memo:
+        _memo[function, key] = getattr(_real, function)(*key)
+    return _memo[function, key]
+def step(state, event):
+    try:
+        after, action = _once("step", tuple(state), event)
+    except Exception as error:
+        TRACE.append((state, event, None, "error: " + repr(error)[:80]))
+        raise
+    TRACE.append((tuple(state), event, after, action))
+    return after, action
+def valid_account(text):
+    return _once("valid_account", text)
+def valid_amount(text):
+    return _once("valid_amount", text)
+"""
+MACHINE = """
+import contextlib, io, json, random, signal
+import voicecore, nlu
+def _late(*_):
+    raise TimeoutError("the proof ran too long")
+signal.signal(signal.SIGALRM, _late)
+signal.alarm(80)
+SAY = {"none": [], "greet": ["say greet", "say ask_account"], "ask_account": ["say ask_account"],
+       "refuse_account": ["say bad_account", "say ask_account"], "ask_amount": ["say ask_amount"],
+       "refuse_amount": ["say bad_amount", "say ask_amount"], "confirm": ["say confirm"],
+       "bye": ["say bye", "hangup"], "paid_bye": ["say paid", "say bye", "hangup"],
+       "failed_bye": ["say failed", "say bye", "hangup"]}
+def shape(actions):
+    out = []
+    for action in actions:
+        if not isinstance(action, dict):
+            out.append(repr(action)[:30])
+        elif "say" in action:
+            out.append("say " + str(action["say"]))
+        else:
+            out.append(",".join(sorted(map(str, action))))
+    return out
+def account(rng, valid):
+    first = "%08d" % rng.randrange(10 ** 8)
+    digits = 98 - int(first) % 97
+    return first + "%02d" % (digits if valid else (digits + rng.randrange(1, 90)) % 100)
+def caller(rng):
+    kind = rng.choice("AAaMMmYYNGOOSS")
+    if kind == "A": return "account " + account(rng, True)
+    if kind == "a": return "account " + account(rng, False)
+    if kind == "M": return rng.choice(["", "pay ", "make it "]) + str(rng.randrange(1, 500001)) + " cents"
+    if kind == "m": return rng.choice(["0", "500001", "-5", "12.5", "9999999"]) + " cents"
+    return {"Y": "yes", "N": "no", "G": "goodbye", "O": rng.choice(["hello", "what", "4500"]), "S": None}[kind]
+def wanted(text):
+    if text is None:
+        return "silence"
+    intent, value = nlu.understand(text)
+    if intent == "account":
+        return "account_ok" if voicecore.valid_account(value) else "account_bad"
+    if intent == "amount":
+        return "amount_ok" if voicecore.valid_amount(value) else "amount_bad"
+    return intent
+def one(number, rng):
+    import bot
+    ok = rng.random() < 0.7
+    paid = []
+    def pay(account, amount):
+        paid.append((account, amount))
+        return {"ok": ok}
+    if rng.random() < 0.5:
+        texts = ["account " + account(rng, True), str(rng.randrange(1, 500001)) + " cents", "yes", "yes"]
+        for _ in range(rng.randrange(0, 4)):
+            texts.insert(rng.randrange(0, len(texts)), caller(rng))
+    else:
+        texts = [caller(rng) for _ in range(rng.randrange(1, 12))]
+    call = bot.Call(pay)
+    state, question, over, played = voicecore.START, None, False, []
+    for index, text in enumerate(["<start>"] + texts):
+        event = {"type": "start"} if index == 0 else {"type": "silence"} if text is None else {"type": "caller", "text": text}
+        name = "start" if index == 0 else wanted(text)
+        played.append(text)
+        where = f"Random call {number}, events so far {played!r}: on the last one "
+        before, tools = len(voicecore.TRACE), len(paid)
+        with contextlib.redirect_stdout(io.StringIO()):
+            out = call.handle(event)
+        steps = voicecore.TRACE[before:]
+        got = shape(out)
+        if over:
+            if got or len(paid) != tools:
+                return where + f"the call was already hung up, so the bot must return [] and do nothing; it returned {out!r}"
+            continue
+        if not steps:
+            return where + f"bot.py did not call voicecore.step (expected step(state, {name!r})); it returned {out!r}"
+        first = steps[0]
+        if tuple(first[0]) != tuple(state):
+            return where + f"step was called with state {first[0]!r}, but the state returned by the previous step was {state!r}"
+        if first[1] != name:
+            return where + f"step was called with event {first[1]!r}; this input is the event {name!r}"
+        action, state = first[3], first[2]
+        expected = None
+        if action == "pay":
+            if len(paid) != tools + 1:
+                return where + f"the machine answered 'pay': the payment tool must be called exactly once now; it was called {len(paid) - tools} times"
+            result = "tool_ok" if ok else "tool_failed"
+            if len(steps) != 2 or steps[1][1] != result or tuple(steps[1][0]) != tuple(state):
+                return where + f"after 'pay' call step once more with the state just returned and {result!r} (the tool returned ok {ok}); step calls seen: {[(s[1], s[3]) for s in steps]!r}"
+            action, state = steps[1][3], steps[1][2]
+            expected = ["pay"] + SAY[action]
+        else:
+            if len(steps) != 1:
+                return where + f"step must be called exactly once per event (twice when it answers 'pay'); calls seen: {[(s[1], s[3]) for s in steps]!r}"
+            if len(paid) != tools:
+                return where + f"the payment tool was called although the machine answered {action!r}, not 'pay'"
+            expected = question if action == "repeat" else SAY[action]
+        if got != expected:
+            return where + f"the machine answered {first[3]!r}{' then ' + repr(action) if first[3] == 'pay' else ''}, so the bot must return the actions {expected!r}; it returned {out!r}"
+        if action not in ("repeat", "none") and expected and expected[-1] in ("say ask_account", "say ask_amount", "say confirm"):
+            question = expected[-1:]
+        over = "hangup" in expected
+    return ""
+rng = random.Random(SEED)
+why = ""
+try:
+    for number in range(1, CALLS + 1):
+        why = one(number, rng)
+        if why:
+            break
+except BaseException as error:
+    why = "bot.py raised " + repr(error)[:300]
+print("MACHINE" + json.dumps(why))
+"""
+
+
+def machine(files, seed=7, calls=300):
+    """Why the delivery is not the proved machine, or "". The machine is the oracle: on random calls
+    every reply must be the rendering of the action voicecore.step returned for that event."""
+    for name in ("voicecore.py", "voicecore.bin"):
+        if files.get(name) != (CORE / name).read_bytes():
+            return f"{name} was changed or removed. Restore it exactly: the proof holds for the shipped file only."
+    files = {**files, "voicecore_real.py": files["voicecore.py"], "voicecore.py": RECORDER.encode()}
+    code = f"SEED = {seed}\nCALLS = {calls}" + MACHINE
+    with Container(files) as container:
+        try:
+            done = container.exec(["python", "-c", code], timeout=100)
+        except subprocess.TimeoutExpired:
+            return "the proof ran too long"
+    found = re.findall(r"^MACHINE(.*)$", done.stdout.decode(errors="replace"), re.M)
+    if not found:
+        return "bot.py could not be loaded: " + done.stderr.decode(errors="replace")[-300:]
+    return json.loads(found[-1])
 
 
 def gate(task, check, files):
-    """The Flex proofs: one group of scripted calls."""
-    if task not in TASKS or check not in CHECKS:
-        raise ValueError(f"Unknown product proof {task} / {check}")
-    return not any(run(files, (("", source("scenarios.py"), GROUPS[check]),), 30).values())
+    """The Flex proofs: one group of scripted calls, or conformance to the proved machine."""
+    if task not in TASKS:
+        raise ValueError(f"Unknown product task {task}")
+    if check == "machine":
+        return not machine(files)
+    text, group = proofs(check)
+    return not any(run(files, (("", text, group),), 60).values())
 
 
-def explain(task, check, files):
-    """Which scripted calls of the group fail, and the line that failed. Fixed text, no model."""
-    failed = {name: why for name, why in run(files, (("", source("scenarios.py"), GROUPS[check]),), 30).items() if why}
-    return "\n".join(f"Scripted call {name} fails: {why}" for name, why in failed.items())
+def explainer(rich):
+    """Why a failing check fails. Fixed text, no model. `rich` adds the call played and what the bot returned."""
+    def explain(task, check, files):
+        if check == "machine":
+            return "Proof machine fails: " + machine(files)
+        text, group = proofs(check)
+        failed = {name: why for name, why in run(files, (("", text, group),), 60, rich).items() if why}
+        return "\n".join(f"Scripted call {name} fails: {why}" for name, why in failed.items())
+    return explain
+
+
+explain = explainer(False)
 
 
 def hidden(task, files, trace, repeat):
-    own = source("scenarios.py")
-    sets = [("own:", own, names(own))]
-    if (FIXTURE / "checks" / "independent.py").exists():
-        other = source("independent.py")
-        sets.append(("ind:", other, names(other)))
-    verdicts = run(files, tuple(sets))
-    return {name: not why for name, why in verdicts.items()}, {}
+    sets = []
+    for label, name in (("own:", "scenarios.py"), ("glue:", "glue.py"), ("ind:", "independent.py"),
+                        ("ind2:", "independent2.py")):
+        if (FIXTURE / "checks" / name).exists():
+            text = source(name)
+            sets.append((label, text, names(text)))
+    verdicts = {name: not why for name, why in run(files, tuple(sets)).items()}
+    if "voicecore.py" in files:
+        verdicts["machine:conforms"] = not machine(files, seed=1907, calls=300)
+    return verdicts, {}

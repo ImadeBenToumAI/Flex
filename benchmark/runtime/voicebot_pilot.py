@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--arm", default="C")
     parser.add_argument("--core", action="store_true")
     parser.add_argument("--explain", action="store_true")
+    parser.add_argument("--gate", default="old", choices=task.LEVELS)
     parser.add_argument("--seed", type=int, default=990201)
     parser.add_argument("--turns", type=int, default=40)
     parser.add_argument("--output", type=int, default=60000)
@@ -43,11 +44,11 @@ def main():
     started = time.time()
     score = trial(folder, slot, Config(name, "", args.turns, args.output, args.seconds), responder(model),
                   proof_policy=task.gate, audit_finalizer=True,
-                  workload=task.core_workload if args.core else task.workload, syntax_report=True, pass_hint=True,
-                  explain=task.explain if args.explain else None)
+                  workload=task.workload_for(args.gate, args.core), syntax_report=True, pass_hint=True,
+                  explain=task.explainer(args.gate != "old") if args.explain or args.gate != "old" else None)
     hidden = score.get("hidden") or {}
     keep = ("status", "accepted", "passed", "submissions", "turns", "input_tokens", "output_tokens", "errors")
-    print(json.dumps({"model": name, "backend": backend, "arm": args.arm, "core": args.core, "explain": args.explain,
+    print(json.dumps({"model": name, "backend": backend, "arm": args.arm, "core": args.core, "explain": args.explain, "gate": args.gate,
                       "seed": args.seed, "seconds": round(time.time() - started),
                       **{key: score.get(key) for key in keep}, "refusals": len(score["refusals"]),
                       "failed": sorted(test for test, ok in hidden.items() if not ok), "tests": len(hidden)}))
