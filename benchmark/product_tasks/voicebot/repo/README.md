@@ -6,7 +6,9 @@ of actions the bot takes, in order. `call.log` is a list of text lines, one or m
 
 Events: `{"type": "start"}`, `{"type": "caller", "text": "..."}`, `{"type": "silence"}`.
 Understand a caller text only with `nlu.understand(text)`; do not edit nlu.py. It returns
-`(intent, value)` with intent one of `account`, `amount`, `yes`, `no`, `goodbye`, `other`.
+`(intent, value)` with intent one of `account`, `amount`, `yes`, `no`, `goodbye`, `other`. `value` is a
+text: the digits heard for an account, the number heard for an amount (for example "4500", "-5"
+or "12.5"), and None for the other intents.
 
 Actions: `{"say": key}` with key one of `greet`, `ask_account`, `ask_amount`, `bad_account`,
 `bad_amount`, `paid`, `failed`, `bye`; `{"say": "confirm", "account_end": "1234", "amount": 4500}`;

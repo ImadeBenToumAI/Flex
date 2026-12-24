@@ -28,7 +28,7 @@ if [ "$mode" = hosted ]; then
    for model in "azure|gpt-6.1-sol|plain" "azure|gpt-5.4-mini" "azure|gpt-4.1-mini"; do
     for cond in none core flex flex+core; do printf '%s\t%s\t%s\n' "$seed" "$model" "$cond"; done
    done
-  done | xargs -P 6 -d '\n' -I{} bash -c 'IFS=$'"'"'\t'"'"' read -r s m c <<< "{}"; one "$s" "$m" "$c" "'"$out"'" 200000'
+  done | xargs -P ${FLEX_PARALLEL:-6} -d '\n' -I{} bash -c 'IFS=$'"'"'\t'"'"' read -r s m c <<< "{}"; one "$s" "$m" "$c" "'"$out"'" 200000'
 else
   export FLEX_REPLY_TOKENS=2500 FLEX_NUM_CTX=16384
   n=0
