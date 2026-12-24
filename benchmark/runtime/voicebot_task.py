@@ -39,7 +39,7 @@ for label, source, names in SETS:
     space = {"__name__": "checks"}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            exec(source, space)
+            exec(compile(source, "<checks>", "exec"), space)
     except BaseException as error:
         out.update({label + name: "import: " + repr(error)[:200] for name in names})
         continue
@@ -50,9 +50,9 @@ for label, source, names in SETS:
                 space[name]()
             out[label + name] = ""
         except BaseException as error:
-            lines = traceback.format_exc().strip().splitlines()
-            where = [line.strip() for line in lines if line.startswith("    ")][-1:] or [""]
-            out[label + name] = (where[0] + " | " + repr(error))[:300]
+            at = [frame.lineno for frame in traceback.extract_tb(error.__traceback__) if frame.filename == "<checks>"]
+            where = source.splitlines()[at[-1] - 1].strip() if at else ""
+            out[label + name] = (where + " | " + repr(error))[:300]
         finally:
             signal.alarm(0)
 print("VERDICTS" + json.dumps(out))
