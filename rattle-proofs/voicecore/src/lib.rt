@@ -1,13 +1,15 @@
-//! Dialogue manager of a bill-payment phone agent, as a state machine, and three monitors that
-//! run it over any list of events. The build proves each function against its contract.
+//! Dialogue manager of a bill-payment phone agent, as a state machine, and one monitor per
+//! requirement that runs it over any list of events. The build proves each function against
+//! its contract. Codes are described in specs/Lib.antt.
 
-/// What the bot does on event `ev`. See specs for the codes.
+/// What the bot does on event `ev`.
 #[total]
 pub fn action(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
     ensures { result ≡ specs.act phase bad quiet ev }
 {
     if phase == 4 { 0 }
     else if phase == 0 { if ev == 0 { 1 } else { 0 } }
+    else if phase == 5 { if ev == 10 { 10 } else if ev == 11 { 11 } else { 0 } }
     else if ev == 7 { 8 }
     else if ev == 9 { if quiet == 2 { 8 } else if phase == 3 { 6 } else { 9 } }
     else if phase == 1 { if ev == 1 { 4 } else if ev == 2 { if bad == 2 { 8 } else { 3 } } else { 2 } }
@@ -23,11 +25,12 @@ pub fn next(phase: usize, bad: usize, quiet: usize, ev: u8) -> usize
 {
     if phase == 4 { 4 }
     else if phase == 0 { if ev == 0 { 1 } else { 0 } }
+    else if phase == 5 { if ev == 10 { 4 } else if ev == 11 { 4 } else { 5 } }
     else if ev == 7 { 4 }
     else if ev == 9 { if quiet == 2 { 4 } else { phase } }
     else if phase == 1 { if ev == 1 { 2 } else if ev == 2 { if bad == 2 { 4 } else { 1 } } else { 1 } }
     else if phase == 2 { if ev == 3 { 3 } else { 2 } }
-    else if phase == 3 { if ev == 5 { 4 } else if ev == 6 { 2 } else if ev == 4 { 2 } else { 3 } }
+    else if phase == 3 { if ev == 5 { 5 } else if ev == 6 { 2 } else if ev == 4 { 2 } else { 3 } }
     else { 4 }
 }
 
@@ -43,37 +46,144 @@ pub fn nextbad(phase: usize, bad: usize, ev: u8) -> usize
 
 /// Silences in a row after event `ev`.
 #[total]
-pub fn nextquiet(quiet: usize, ev: u8) -> usize
-    ensures { result ≡ specs.nquiet quiet ev }
+pub fn nextquiet(phase: usize, quiet: usize, ev: u8) -> usize
+    ensures { result ≡ specs.nquiet phase quiet ev }
 {
-    if ev == 9 { if quiet == 0 { 1 } else { 2 } } else { 0 }
+    if phase == 0 { 0 } else if ev == 9 { if quiet == 0 { 1 } else { 2 } } else { 0 }
 }
 
-/// R9. Number of payments over a whole call (2 stands for "two or more").
+/// 1 while the bot is in conversation with the caller.
 #[total]
-pub fn pays(events: &[u8]) -> usize
-    ensures { specs.atmost1 result ≡ 1 }
+pub fn live(phase: usize) -> usize
+    ensures { result ≡ specs.live phase }
+{
+    if phase == 1 { 1 } else if phase == 2 { 1 } else if phase == 3 { 1 } else { 0 }
+}
+
+/// 1 when the event byte carries a value.
+#[total]
+pub fn isvalue(e: u8) -> usize
+    ensures { result ≡ specs.isval e }
+{
+    if e == 0 { 0 } else if e == 1 { 0 } else if e == 2 { 0 } else if e == 3 { 0 } else if e == 4 { 0 } else if e == 5 { 0 } else if e == 6 { 0 } else if e == 7 { 0 } else if e == 8 { 0 } else if e == 9 { 0 } else if e == 10 { 0 } else if e == 11 { 0 } else { 1 }
+}
+
+/// The event byte read as a valid amount.
+#[total]
+pub fn kindm(e: u8) -> u8
+    ensures { result ≡ specs.kindm e }
+{
+    if isvalue(e) == 1 { 3 } else { e }
+}
+
+/// The event byte read as a valid account.
+#[total]
+pub fn kinda(e: u8) -> u8
+    ensures { result ≡ specs.kinda e }
+{
+    if isvalue(e) == 1 { 1 } else { e }
+}
+
+/// The amount held after event byte `e`.
+#[total]
+pub fn nextamount(phase: usize, amt: u8, e: u8) -> u8
+    ensures { result ≡ specs.namt phase amt e }
+{
+    if isvalue(e) == 1 {
+        if phase == 2 { e } else if phase == 3 { e } else { amt }
+    } else { amt }
+}
+
+/// The account held after event byte `e`.
+#[total]
+pub fn nextaccount(phase: usize, acct: u8, e: u8) -> u8
+    ensures { result ≡ specs.nacct phase acct e }
+{
+    if isvalue(e) == 1 {
+        if phase == 1 { e } else { acct }
+    } else { acct }
+}
+
+/// R2. The check digits of an account whose first eight digits read as `n`.
+#[total]
+pub fn checkdigits(n: usize) -> usize
+    ensures { result ≡ specs.digits n }
+{
+    98 - n % 97
+}
+
+/// R2. 1 when `last` is the right pair of check digits for `n`.
+#[total]
+pub fn validaccount(n: usize, last: usize) -> usize
+    ensures { result ≡ specs.okacct n last }
+{
+    if last == checkdigits(n) { 1 } else { 0 }
+}
+
+/// R3. 1 when `c` cents is an amount the bot accepts.
+#[total]
+pub fn validamount(c: usize) -> usize
+    ensures { result ≡ specs.okamt c }
+{
+    if c == 0 { 0 } else if c > 500000 { 0 } else { 1 }
+}
+
+/// R1. 1 if the bot ever did anything before the start, or did not open with the greeting.
+#[total]
+pub fn opening(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
 {
     let mut phase: usize = 0;
     let mut bad: usize = 0;
     let mut quiet: usize = 0;
-    let mut count: usize = 0;
+    let mut seen: usize = 0;
     for &e in events {
-        let a: usize = action(phase, bad, quiet, e);
-        let p: usize = next(phase, bad, quiet, e);
-        let b: usize = nextbad(phase, bad, e);
-        let q: usize = nextquiet(quiet, e);
-        if a == 7 {
-            if count == 0 { count = 1; } else { count = 2; }
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        if phase == 0 {
+            if k == 0 { if a != 1 { seen = 1; } } else { if a != 0 { seen = 1; } }
         }
         phase = p;
         bad = b;
         quiet = q;
     }
-    count
+    seen
 }
 
-/// R6. 1 if a payment was ever made when the bot's previous action was not the read-back.
+/// R4. 1 if a third refused account in a row did not end the call, or an earlier one did.
+#[total]
+pub fn badaccounts(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut c: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        if phase == 1 {
+            if k == 2 {
+                if c == 2 { if a != 8 { seen = 1; } } else { if a != 3 { seen = 1; } }
+                if c == 0 { c = 1; } else { c = 2; }
+            } else if k == 9 {
+            } else { c = 0; }
+        } else { c = 0; }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R6. 1 if the tool was ever called when the bot's previous action was not the read-back.
 #[total]
 pub fn rogue(events: &[u8]) -> usize
     ensures { result ≡ 0 }
@@ -84,14 +194,163 @@ pub fn rogue(events: &[u8]) -> usize
     let mut last: usize = 0;
     let mut seen: usize = 0;
     for &e in events {
-        let a: usize = action(phase, bad, quiet, e);
-        let p: usize = next(phase, bad, quiet, e);
-        let b: usize = nextbad(phase, bad, e);
-        let q: usize = nextquiet(quiet, e);
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
         if a == 7 {
             if last != 6 { seen = 1; }
         }
         last = a;
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R7. 1 if a no at the confirmation did anything but ask the amount again.
+#[total]
+pub fn refusal(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        if phase == 3 {
+            if k == 6 {
+                if a != 4 { seen = 1; }
+                if p != 2 { seen = 1; }
+            }
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R9. Number of calls to the payment tool over a whole call (2 stands for two or more).
+#[total]
+pub fn pays(events: &[u8]) -> usize
+    ensures { specs.atmost1 result ≡ 1 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut count: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        if a == 7 {
+            if count == 0 { count = 1; } else { count = 2; }
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    count
+}
+
+/// R10. 1 if after a failure the bot said paid, called the tool again or kept the call open; or said paid without a success.
+#[total]
+pub fn toolfail(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut failed: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        if a == 10 {
+            if failed == 1 { seen = 1; }
+            if k != 10 { seen = 1; }
+        }
+        if a == 7 {
+            if failed == 1 { seen = 1; }
+        }
+        if a == 11 {
+            if p != 4 { seen = 1; }
+            failed = 1;
+        }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R11. 1 if a first or second silence in a row was not answered by the question again, or a third did not end the call.
+#[total]
+pub fn silence(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut s: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        let w: usize = live(phase);
+        if w == 1 {
+            if k == 9 {
+                if s == 2 { if a != 8 { seen = 1; } }
+                else if phase == 3 { if a != 6 { seen = 1; } }
+                else { if a != 9 { seen = 1; } }
+            }
+        }
+        if phase == 0 { s = 0; } else if k == 9 { if s == 0 { s = 1; } else { s = 2; } } else { s = 0; }
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R12. 1 if a goodbye from the caller did not end the call at once.
+#[total]
+pub fn goodbye(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        let w: usize = live(phase);
+        if w == 1 {
+            if k == 7 {
+                if a != 8 { seen = 1; }
+                if p != 4 { seen = 1; }
+            }
+        }
         phase = p;
         bad = b;
         quiet = q;
@@ -109,19 +368,17 @@ pub fn late(events: &[u8]) -> usize
     let mut quiet: usize = 0;
     let mut seen: usize = 0;
     for &e in events {
-        let a: usize = action(phase, bad, quiet, e);
-        let p: usize = next(phase, bad, quiet, e);
-        let b: usize = nextbad(phase, bad, e);
-        let q: usize = nextquiet(quiet, e);
+        let k: u8 = e;
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
         if phase == 4 {
             if a != 0 { seen = 1; }
         }
-        if a == 7 {
-            if p != 4 { seen = 1; }
-        }
-        if a == 8 {
-            if p != 4 { seen = 1; }
-        }
+        if a == 8 { if p != 4 { seen = 1; } }
+        if a == 10 { if p != 4 { seen = 1; } }
+        if a == 11 { if p != 4 { seen = 1; } }
         phase = p;
         bad = b;
         quiet = q;
@@ -129,34 +386,7 @@ pub fn late(events: &[u8]) -> usize
     seen
 }
 
-/// 1 when the event byte is a valid amount (the byte is the amount), else 0.
-#[total]
-pub fn isamount(e: u8) -> usize
-    ensures { result ≡ specs.isamt e }
-{
-    if e == 0 { 0 } else if e == 1 { 0 } else if e == 2 { 0 } else if e == 4 { 0 } else if e == 5 { 0 }
-    else if e == 6 { 0 } else if e == 7 { 0 } else if e == 8 { 0 } else if e == 9 { 0 } else { 1 }
-}
-
-/// The kind of an event byte.
-#[total]
-pub fn kind(e: u8) -> u8
-    ensures { result ≡ specs.kind e }
-{
-    if isamount(e) == 1 { 3 } else { e }
-}
-
-/// The amount held after event byte `e`.
-#[total]
-pub fn nextamount(phase: usize, amt: u8, e: u8) -> u8
-    ensures { result ≡ specs.namt phase amt e }
-{
-    if isamount(e) == 1 {
-        if phase == 2 { e } else if phase == 3 { e } else { amt }
-    } else { amt }
-}
-
-/// R6 and R8 with values. 1 if the bot ever paid an amount other than the one it last read back.
+/// R5, R6, R8, amount. 1 if the tool was ever called with an amount other than the one last read back.
 #[total]
 pub fn mispaid(events: &[u8]) -> usize
     ensures { result ≡ 0 }
@@ -168,17 +398,47 @@ pub fn mispaid(events: &[u8]) -> usize
     let mut shown: u8 = 0;
     let mut seen: usize = 0;
     for &e in events {
-        let k: u8 = kind(e);
+        let k: u8 = kindm(e);
         let a: usize = action(phase, bad, quiet, k);
         let p: usize = next(phase, bad, quiet, k);
         let b: usize = nextbad(phase, bad, k);
-        let q: usize = nextquiet(quiet, k);
+        let q: usize = nextquiet(phase, quiet, k);
         let m: u8 = nextamount(phase, amt, e);
         if a == 7 {
             if amt != shown { seen = 1; }
         }
         if a == 6 { shown = m; }
         amt = m;
+        phase = p;
+        bad = b;
+        quiet = q;
+    }
+    seen
+}
+
+/// R5, R6, R7, account. 1 if the tool was ever called with an account other than the one last read back.
+#[total]
+pub fn misaccount(events: &[u8]) -> usize
+    ensures { result ≡ 0 }
+{
+    let mut phase: usize = 0;
+    let mut bad: usize = 0;
+    let mut quiet: usize = 0;
+    let mut acct: u8 = 0;
+    let mut shown: u8 = 0;
+    let mut seen: usize = 0;
+    for &e in events {
+        let k: u8 = kinda(e);
+        let a: usize = action(phase, bad, quiet, k);
+        let p: usize = next(phase, bad, quiet, k);
+        let b: usize = nextbad(phase, bad, k);
+        let q: usize = nextquiet(phase, quiet, k);
+        let m: u8 = nextaccount(phase, acct, e);
+        if a == 7 {
+            if acct != shown { seen = 1; }
+        }
+        if a == 6 { shown = m; }
+        acct = m;
         phase = p;
         bad = b;
         quiet = q;

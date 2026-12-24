@@ -1,19 +1,49 @@
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 
-from Rattle.voicecore.crate.given use pays-given, rogue-given, late-given, mispaid-given
-from Rattle.voicecore.specs use once, asked, same
+from Rattle.voicecore.crate.given use opening-given, badaccounts-given, rogue-given, refusal-given, pays-given, toolfail-given, silence-given, goodbye-given, late-given, mispaid-given, misaccount-given
+from Rattle.voicecore.specs use once, asked, same, fin, link
 from Prim.Native.Nat use ℕ
 from std.Path use ◌≡◌
+
+abbrev pub opening {𝓁} : opening-given {𝓁, _}
+opening = record {
+  loop-e = λ now. now.seen ≡ 0;
+}
+
+abbrev pub badaccounts {𝓁} : badaccounts-given {𝓁, _}
+badaccounts = record {
+  loop-e = λ now. (now.seen ≡ 0) × (link now.phase now.c now.bad ≡ 1);
+}
+
+abbrev pub rogue {𝓁} : rogue-given {𝓁, _}
+rogue = record {
+  loop-e = λ now. (now.seen ≡ 0) × (asked now.phase now.last ≡ 1);
+}
+
+abbrev pub refusal {𝓁} : refusal-given {𝓁, _}
+refusal = record {
+  loop-e = λ now. now.seen ≡ 0;
+}
 
 abbrev pub pays {𝓁} : pays-given {𝓁, _}
 pays = record {
   loop-e = λ now. once now.count now.phase ≡ 1;
 }
 
-abbrev pub rogue {𝓁} : rogue-given {𝓁, _}
-rogue = record {
-  loop-e = λ now. (now.seen ≡ 0) × (asked now.phase now.last ≡ 1);
+abbrev pub toolfail {𝓁} : toolfail-given {𝓁, _}
+toolfail = record {
+  loop-e = λ now. (now.seen ≡ 0) × (fin now.failed now.phase ≡ 1);
+}
+
+abbrev pub silence {𝓁} : silence-given {𝓁, _}
+silence = record {
+  loop-e = λ now. (now.seen ≡ 0) × (now.s ≡ now.quiet);
+}
+
+abbrev pub goodbye {𝓁} : goodbye-given {𝓁, _}
+goodbye = record {
+  loop-e = λ now. now.seen ≡ 0;
 }
 
 abbrev pub late {𝓁} : late-given {𝓁, _}
@@ -24,4 +54,9 @@ late = record {
 abbrev pub mispaid {𝓁} : mispaid-given {𝓁, _}
 mispaid = record {
   loop-e = λ now. (now.seen ≡ 0) × (same now.phase now.shown now.amt ≡ 1);
+}
+
+abbrev pub misaccount {𝓁} : misaccount-given {𝓁, _}
+misaccount = record {
+  loop-e = λ now. (now.seen ≡ 0) × (same now.phase now.shown now.acct ≡ 1);
 }

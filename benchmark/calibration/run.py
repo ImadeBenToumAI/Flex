@@ -3,6 +3,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 import argparse
 import json
+import os
 from pathlib import Path
 import random
 import signal
@@ -78,12 +79,17 @@ def read_config(name, digest_prefix):
     return Config(name, entry["digest"]), version
 
 
+# The earlier campaigns ran with 1000 tokens a reply and a context of 8192; a larger task sets these.
+REPLY_TOKENS = int(os.environ.get("FLEX_REPLY_TOKENS", "1000"))
+NUM_CTX = int(os.environ.get("FLEX_NUM_CTX", "8192"))
+
+
 def invoke_model(config, messages, seed, tokens, timeout):
     return request("/api/chat", {
         "model": config.model, "messages": messages, "stream": False, "think": False,
         "format": SCHEMA, "keep_alive": "10m",
-        "options": {"seed": seed, "temperature": 0.3, "num_ctx": 8192,
-                    "num_predict": min(1000, tokens)},
+        "options": {"seed": seed, "temperature": 0.3, "num_ctx": NUM_CTX,
+                    "num_predict": min(REPLY_TOKENS, tokens)},
     }, timeout=timeout)
 
 

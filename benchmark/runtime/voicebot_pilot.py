@@ -1,0 +1,57 @@
+"""Uncounted pilot for the voice-bot product task: real models, not evidence.
+
+    python3 -m runtime.voicebot_pilot OUT BACKEND:MODEL [--arm A|C] [--core] [--explain] [--seed N]
+
+BACKEND is `ollama` (local runner) or `azure` (an OpenAI-compatible endpoint: its address in
+FLEX_AOAI_URL, its key in FLEX_AOAI_KEY; add `:plain` after the model when the endpoint refuses a
+temperature and a seed). Arm A has no checks and no gate; arm C is gated by the scripted calls.
+"""
+import argparse
+import json
+from pathlib import Path
+import os
+import time
+
+from calibration.run import Config
+from .backends import Model, responder
+from .main_campaign import trial
+from . import voicebot_task as task
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out")
+    parser.add_argument("model")
+    parser.add_argument("--arm", default="C")
+    parser.add_argument("--core", action="store_true")
+    parser.add_argument("--explain", action="store_true")
+    parser.add_argument("--seed", type=int, default=990201)
+    parser.add_argument("--turns", type=int, default=40)
+    parser.add_argument("--output", type=int, default=60000)
+    parser.add_argument("--seconds", type=int, default=1800)
+    args = parser.parse_args()
+    backend, name, *flags = args.model.split("|")
+    if backend == "azure":
+        model = Model("pilot", "openai", name, base_url=os.environ["FLEX_AOAI_URL"], key_env="FLEX_AOAI_KEY",
+                      key_header="api-key", tokens_field="max_completion_tokens", plain="plain" in flags, paid=True)
+    else:
+        model = Model("pilot", "ollama", name, reply="schema")
+    slot = {"id": 0, "task": "voicebot", "arm": args.arm, "proofs": "scripted", "repeat": 0,
+            "seed": args.seed, "restart": False, "model": name}
+    folder = Path(args.out)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    score = trial(folder, slot, Config(name, "", args.turns, args.output, args.seconds), responder(model),
+                  proof_policy=task.gate, audit_finalizer=True,
+                  workload=task.core_workload if args.core else task.workload, syntax_report=True, pass_hint=True,
+                  explain=task.explain if args.explain else None)
+    hidden = score.get("hidden") or {}
+    keep = ("status", "accepted", "passed", "submissions", "turns", "input_tokens", "output_tokens", "errors")
+    print(json.dumps({"model": name, "backend": backend, "arm": args.arm, "core": args.core, "explain": args.explain,
+                      "seed": args.seed, "seconds": round(time.time() - started),
+                      **{key: score.get(key) for key in keep}, "refusals": len(score["refusals"]),
+                      "failed": sorted(test for test, ok in hidden.items() if not ok), "tests": len(hidden)}))
+
+
+if __name__ == "__main__":
+    main()

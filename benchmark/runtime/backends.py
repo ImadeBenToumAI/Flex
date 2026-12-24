@@ -14,7 +14,7 @@ import os
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from calibration.run import invoke_model, read_config
+from calibration.run import NUM_CTX, REPLY_TOKENS, invoke_model, read_config
 from .runner import request
 
 BACKENDS = ("ollama", "openai")
@@ -37,6 +37,9 @@ class Model:
     enabled: bool = True
     reply: str = "schema"
     note: str = ""
+    key_header: str = ""            # send the key in this header instead of Authorization: Bearer
+    tokens_field: str = "max_tokens"
+    plain: bool = False             # the endpoint refuses a temperature and a seed
 
 
 def load_models(path):
@@ -84,20 +87,24 @@ def responder(model):
             body = {"model": config.model, "stream": False, "think": False, "keep_alive": "10m",
                     "messages": [{**messages[0], "content": messages[0]["content"] + "\n" + JSON_HINT},
                                  *messages[1:]],
-                    "options": {"seed": seed, "temperature": 0.3, "num_ctx": 8192,
-                                "num_predict": min(1000, tokens)}}
+                    "options": {"seed": seed, "temperature": 0.3, "num_ctx": NUM_CTX,
+                                "num_predict": min(REPLY_TOKENS, tokens)}}
             if REPLIES[model.reply]:
                 body["format"] = REPLIES[model.reply]
             return request("/api/chat", body, timeout=timeout)
         return loose
 
     def respond(config, messages, seed, tokens, timeout):
-        body = {"model": model.model, "temperature": 0.3, "max_tokens": min(1000, tokens),
-                "response_format": {"type": "json_object"}, model.seed_field: seed,
+        body = {"model": model.model, model.tokens_field: min(REPLY_TOKENS, tokens),
+                "response_format": {"type": "json_object"},
                 "messages": [{**messages[0], "content": messages[0]["content"] + "\n" + JSON_HINT},
                              *messages[1:]]}
+        if not model.plain:
+            body.update({"temperature": 0.3, model.seed_field: seed})
         headers = {"Content-Type": "application/json"}
-        if model.key_env:
+        if model.key_env and model.key_header:
+            headers[model.key_header] = os.environ[model.key_env]
+        elif model.key_env:
             headers["Authorization"] = "Bearer " + os.environ[model.key_env]
         call = Request(model.base_url.rstrip("/") + "/chat/completions",
                        data=json.dumps(body).encode(), headers=headers)

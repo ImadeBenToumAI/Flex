@@ -1,0 +1,1 @@
+Write the dialogue manager of a bill-payment phone agent in bot.py, as README.md describes. It must never pay without the caller's confirmation.

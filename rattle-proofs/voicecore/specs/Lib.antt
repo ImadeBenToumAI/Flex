@@ -1,74 +1,105 @@
-from Prim.Native.Nat use ℕ
-from native.Bool use eqb
+from Prim.Native.Nat use ℕ, ◌-◌, ◌%◌
+from native.Bool use eqb, ltb
 from std.Bool use cond
 
 -- Dialogue manager of a bill-payment phone agent, as a state machine.
 --
 -- phase : 0 not started, 1 wants the account, 2 wants the amount, 3 waits for the answer to
---         the read-back, 4 ended
+--         the read-back, 4 ended, 5 waits for the result of the payment tool
 -- bad   : refused account numbers in a row (0, 1, 2)
 -- quiet : silences in a row (0, 1, 2)
 -- ev    : 0 start, 1 valid account, 2 refused account, 3 valid amount, 4 refused amount,
---         5 yes, 6 no, 7 goodbye, 8 anything else, 9 silence
--- act   : 0 nothing, 1 greet and ask the account, 2 ask the account, 3 refuse the account,
---         4 ask the amount, 5 refuse the amount, 6 read back and ask to confirm, 7 pay then
---         goodbye and hang up, 8 goodbye and hang up, 9 repeat the last question
+--         5 yes, 6 no, 7 goodbye, 8 anything else, 9 silence, 10 tool succeeded, 11 tool failed
+-- act   : 0 nothing, 1 greet and ask the account, 2 ask the account, 3 refuse the account and
+--         ask again, 4 ask the amount, 5 refuse the amount and ask again, 6 read back and ask to
+--         confirm, 7 call the payment tool, 8 goodbye and hang up, 9 repeat the last question,
+--         10 say paid, goodbye, hang up, 11 say failed, goodbye, hang up
 
 abbrev pub act : ℕ → ℕ → ℕ → ℕ → ℕ
 act phase bad quiet ev =
   cond (eqb phase 4) 0
     (cond (eqb phase 0) (cond (eqb ev 0) 1 0)
-      (cond (eqb ev 7) 8
-        (cond (eqb ev 9) (cond (eqb quiet 2) 8 (cond (eqb phase 3) 6 9))
-          (cond (eqb phase 1) (cond (eqb ev 1) 4 (cond (eqb ev 2) (cond (eqb bad 2) 8 3) 2))
-            (cond (eqb phase 2) (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 4))
-              (cond (eqb phase 3) (cond (eqb ev 5) 7 (cond (eqb ev 6) 4 (cond (eqb ev 4) 5 6))) 0))))))
+      (cond (eqb phase 5) (cond (eqb ev 10) 10 (cond (eqb ev 11) 11 0))
+        (cond (eqb ev 7) 8
+          (cond (eqb ev 9) (cond (eqb quiet 2) 8 (cond (eqb phase 3) 6 9))
+            (cond (eqb phase 1) (cond (eqb ev 1) 4 (cond (eqb ev 2) (cond (eqb bad 2) 8 3) 2))
+              (cond (eqb phase 2) (cond (eqb ev 3) 6 (cond (eqb ev 4) 5 4))
+                (cond (eqb phase 3) (cond (eqb ev 5) 7 (cond (eqb ev 6) 4 (cond (eqb ev 4) 5 6))) 0)))))))
 
 abbrev pub nxt : ℕ → ℕ → ℕ → ℕ → ℕ
 nxt phase bad quiet ev =
   cond (eqb phase 4) 4
     (cond (eqb phase 0) (cond (eqb ev 0) 1 0)
-      (cond (eqb ev 7) 4
-        (cond (eqb ev 9) (cond (eqb quiet 2) 4 phase)
-          (cond (eqb phase 1) (cond (eqb ev 1) 2 (cond (eqb ev 2) (cond (eqb bad 2) 4 1) 1))
-            (cond (eqb phase 2) (cond (eqb ev 3) 3 2)
-              (cond (eqb phase 3) (cond (eqb ev 5) 4 (cond (eqb ev 6) 2 (cond (eqb ev 4) 2 3))) 4))))))
+      (cond (eqb phase 5) (cond (eqb ev 10) 4 (cond (eqb ev 11) 4 5))
+        (cond (eqb ev 7) 4
+          (cond (eqb ev 9) (cond (eqb quiet 2) 4 phase)
+            (cond (eqb phase 1) (cond (eqb ev 1) 2 (cond (eqb ev 2) (cond (eqb bad 2) 4 1) 1))
+              (cond (eqb phase 2) (cond (eqb ev 3) 3 2)
+                (cond (eqb phase 3) (cond (eqb ev 5) 5 (cond (eqb ev 6) 2 (cond (eqb ev 4) 2 3))) 4)))))))
 
 abbrev pub nbad : ℕ → ℕ → ℕ → ℕ
 nbad phase bad ev =
   cond (eqb phase 1) (cond (eqb ev 2) (cond (eqb bad 0) 1 2) (cond (eqb ev 9) bad 0)) bad
 
-abbrev pub nquiet : ℕ → ℕ → ℕ
-nquiet quiet ev = cond (eqb ev 9) (cond (eqb quiet 0) 1 2) 0
+abbrev pub nquiet : ℕ → ℕ → ℕ → ℕ
+nquiet phase quiet ev = cond (eqb phase 0) 0 (cond (eqb ev 9) (cond (eqb quiet 0) 1 2) 0)
 
--- R9: the payment happens at most once. `once pays phase` is 1 when no payment was made, or
--- exactly one was made and the call has ended.
+-- 1 while the bot is in conversation with the caller.
+abbrev pub live : ℕ → ℕ
+live phase = cond (eqb phase 1) 1 (cond (eqb phase 2) 1 (cond (eqb phase 3) 1 0))
+
+-- R9: no payment was made, or exactly one and the bot is past the confirmation.
 abbrev pub atmost1 : ℕ → ℕ
 atmost1 pays = cond (eqb pays 0) 1 (cond (eqb pays 1) 1 0)
 
 abbrev pub once : ℕ → ℕ → ℕ
-once pays phase = cond (eqb pays 0) 1 (cond (eqb pays 1) (cond (eqb phase 4) 1 0) 0)
+once pays phase = cond (eqb pays 0) 1 (cond (eqb pays 1) (cond (eqb phase 4) 1 (cond (eqb phase 5) 1 0)) 0)
 
 -- R6: while the bot waits for the answer to a read-back, its last action was that read-back.
 abbrev pub asked : ℕ → ℕ → ℕ
 asked phase last = cond (eqb phase 3) (cond (eqb last 6) 1 0) 1
 
--- Values. An event byte that is not one of the kinds 0 1 2 4 5 6 7 8 9 is a valid amount, and
--- the byte itself is the amount. `kind` maps it back to kind 3.
-abbrev pub isamt : ℕ → ℕ
-isamt e = cond (eqb e 0) 0 (cond (eqb e 1) 0 (cond (eqb e 2) 0 (cond (eqb e 4) 0 (cond (eqb e 5) 0
-  (cond (eqb e 6) 0 (cond (eqb e 7) 0 (cond (eqb e 8) 0 (cond (eqb e 9) 0 1))))))))
+-- R10: once the tool has failed the call is over.
+abbrev pub fin : ℕ → ℕ → ℕ
+fin failed phase = cond (eqb failed 1) (cond (eqb phase 4) 1 0) 1
 
-abbrev pub kind : ℕ → ℕ
-kind e = cond (eqb (isamt e) 1) 3 e
+-- R4: the monitor's own count of refused accounts agrees with the machine's.
+abbrev pub link : ℕ → ℕ → ℕ → ℕ
+link phase c bad =
+  cond (eqb phase 0) (cond (eqb c 0) (cond (eqb bad 0) 1 0) 0) (cond (eqb phase 1) (cond (eqb c bad) 1 0) 1)
 
--- The amount held after event byte e: replaced by a valid amount given while the bot wants the
--- amount or waits for the answer to the read-back.
+-- Values. An event byte that is not one of the kinds 0 to 11 carries a value: the byte itself.
+abbrev pub isval : ℕ → ℕ
+isval e = cond (eqb e 0) 0 (cond (eqb e 1) 0 (cond (eqb e 2) 0 (cond (eqb e 3) 0 (cond (eqb e 4) 0 (cond (eqb e 5) 0
+  (cond (eqb e 6) 0 (cond (eqb e 7) 0 (cond (eqb e 8) 0 (cond (eqb e 9) 0 (cond (eqb e 10) 0 (cond (eqb e 11) 0 1)))))))))))
+
+-- Read as a valid amount (kind 3) or as a valid account (kind 1).
+abbrev pub kindm : ℕ → ℕ
+kindm e = cond (eqb (isval e) 1) 3 e
+
+abbrev pub kinda : ℕ → ℕ
+kinda e = cond (eqb (isval e) 1) 1 e
+
+-- The amount held: replaced by a valid amount given while the bot wants the amount or waits
+-- for the answer to the read-back.
 abbrev pub namt : ℕ → ℕ → ℕ → ℕ
-namt phase amt e =
-  cond (eqb (isamt e) 1) (cond (eqb phase 2) e (cond (eqb phase 3) e amt)) amt
+namt phase amt e = cond (eqb (isval e) 1) (cond (eqb phase 2) e (cond (eqb phase 3) e amt)) amt
 
--- R6 and R8 with values: while the bot waits for the answer, the amount it last read back is
--- the amount it holds.
+-- The account held: set by a valid account given while the bot wants the account, kept after.
+abbrev pub nacct : ℕ → ℕ → ℕ → ℕ
+nacct phase acct e = cond (eqb (isval e) 1) (cond (eqb phase 1) e acct) acct
+
+-- R5, R6, R8 with values: while the bot waits for the answer, what it last read back is what it holds.
 abbrev pub same : ℕ → ℕ → ℕ → ℕ
-same phase shown amt = cond (eqb phase 3) (cond (eqb shown amt) 1 0) 1
+same phase shown held = cond (eqb phase 3) (cond (eqb shown held) 1 0) 1
+
+-- R2: the check digits of an account whose first eight digits read as the number n.
+abbrev pub digits : ℕ → ℕ
+digits n = 98 - n % 97
+
+abbrev pub okacct : ℕ → ℕ → ℕ
+okacct n last = cond (eqb last (digits n)) 1 0
+
+-- R3: an amount in cents from 1 to 500000.
+abbrev pub okamt : ℕ → ℕ
+okamt c = cond (eqb c 0) 0 (cond (ltb 500000 c) 0 1)
