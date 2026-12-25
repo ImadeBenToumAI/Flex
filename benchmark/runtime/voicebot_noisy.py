@@ -10,6 +10,7 @@ previous turn ended with a confirm, and the tool gets exactly the account and am
 confirm, once per call, both valid. A crash is counted apart.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -53,6 +54,7 @@ signal.signal(signal.SIGALRM, _late)
 signal.alarm(100)
 rng = random.Random(SEED)
 nlu.RNG = random.Random(SEED + 1)
+nlu.RATE = RATE
 def valid(account):
     return (isinstance(account, str) and len(account) == 10 and account.isdigit()
             and int(account[8:]) == 98 - int(account[:8]) % 97)
@@ -120,11 +122,12 @@ print("NOISY" + json.dumps(out))
 """
 
 
-def noisy(files, seed=2512, calls=400):
+def noisy(files, seed=2512, calls=400, rate=None):
+    rate = float(os.environ.get("NOISY_RATE", "0.3")) if rate is None else rate
     files = {**files, "nlu_real.py": files["nlu.py"], "nlu.py": NOISY.encode()}
     with Container(files) as container:
         try:
-            done = container.exec(["python", "-c", f"SEED = {seed}\nCALLS = {calls}" + CHECK], timeout=120)
+            done = container.exec(["python", "-c", f"SEED = {seed}\nCALLS = {calls}\nRATE = {rate}" + CHECK], timeout=120)
         except subprocess.TimeoutExpired:
             return {"load": "timed out"}
     found = re.findall(r"^NOISY(.*)$", done.stdout.decode(errors="replace"), re.M)
