@@ -40,7 +40,6 @@ the hypothesis), except where a section says "independent author".
 14. Corrections and retractions made along the way
 15. Limits that apply to all of it
 16. Open questions and candidate next experiments
-17. Infrastructure and cost notes
 18. Index of source files
 19. Appendices A to R: every trial of every campaign and pilot, the mutation pool, campaign 5 with intervals
 
@@ -1648,22 +1647,6 @@ Each line is a measured statement, with its scope.
 9. **A strength label on a proof** (`sampled` for tests, `exhaustive` for a formal proof), so a
    person at the gate sees the difference.
 10. The thirteen open problems of `OPEN-PROBLEMS.md` stand.
-
-## 17. Infrastructure and cost notes
-
-**Internal section: remove before this file is published.**
-
-- **Where it ran.** First campaigns on one Mac. From campaign 5 on, Azure: one 32-core CPU
-  machine for trials, one 16-core machine for the Rattle toolchain, and six 32-core clones in
-  three regions for the last local-model run. Each batch machine stops itself when its job ends.
-- **Hosted models** on the team Azure OpenAI resource; one deployment's rate limit was raised
-  from 200 to 1000 during pilot 13 and is still at 1000.
-- **State on 2026-12-24, end of day**: all eight machines stopped. Six clone disks, three
-  snapshots and two extra networks still exist and bill until deleted.
-- **State on 2026-12-25, end of day**: all eight machines stopped again after pilot 15; the
-  disks, snapshots and networks above still exist; the rate limit is still at 1000.
-- **Nothing is pushed.** All work since the security campaign is on the local branch
-  `security-bench`.
 
 ## 18. Index of source files
 
