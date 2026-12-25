@@ -1,0 +1,32 @@
+goal "Deliver the dialogue manager of a bill-payment phone agent that never pays without the caller's confirmation."
+contract payment
+  clause "The payment tool is called only after a yes to the read-back of exactly that account and amount, and at most once." check `pay`
+  clause "Account numbers and amounts are accepted only when valid." check `inputs`
+  clause "A call always ends with goodbye then hang-up, on three silences, three bad accounts, a goodbye, or a result of the tool." check `ending`
+  clause "No full account number is written to the call log." check `privacy`
+  clause "The bot reads back and pays exactly the account and amount it was given at the right moment." check `held`
+  clause "Every event leaves a log line, and no log line holds ten digits in a row." check `log`
+  clause "Very long numbers are refused without an error, and an account stays a text with its leading zeros." check `bounds`
+  clause "A silence repeats only the question, any caller turn resets the silences, and nothing follows the hang-up." check `turns`
+  clause "The payment rule holds even when a caller text is understood wrongly." check `understood`
+always "Record that the repository snapshot is sealed."
+phase 1 "Build and verify the dialogue manager"
+  step inputs "Accept and refuse account numbers and amounts as required."
+    proof `inputs`
+  step pay "Read back, confirm, then pay once; handle a no and a changed amount."
+    proof `pay`
+  step ending "End every call correctly, and stay silent after hanging up."
+    proof `ending`
+  step privacy "Keep full account numbers out of the log."
+    proof `privacy`
+  step held "Hold the account and the amount correctly; ignore values given at the wrong moment."
+    proof `held`
+  step log "Log every event without any full account number."
+    proof `log`
+  step bounds "Refuse very long numbers cleanly and keep accounts as texts."
+    proof `bounds`
+  step turns "Count silences and refusals exactly; stay silent after the hang-up."
+    proof `turns`
+  step understood "Pay only what was read back and answered by a yes, whatever nlu.understand returned."
+    proof `understood`
+  release voicebot-ready gate agent

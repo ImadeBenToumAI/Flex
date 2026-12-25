@@ -29,7 +29,7 @@ class Call:
         if name == "account_ok" and want == "account":
             self.account = value
         if name == "amount_ok" and want in ("amount", "confirm"):
-            self.amount = int(value)
+            self.amount = int(value.lstrip("0") or "0")  # int() refuses texts longer than 4300 digits
         self.state, action = step(self.state, name)
         return self.act(action)
 

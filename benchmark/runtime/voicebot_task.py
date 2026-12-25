@@ -31,7 +31,16 @@ GLUE = {
 }
 # Gate levels: "old" the scripted calls with the one-line explanation; "rich" the same proofs with
 # the played call in the explanation; "new" adds the glue proofs and, with the core, `machine`.
-LEVELS = ("old", "rich", "new")
+# Third set (checks/glue2.py), written from pilot 14's accepted defective deliveries.
+GLUE2 = {
+    "bounds": ("r30_very_long_amount_is_refused", "r31_very_long_account_is_refused_and_not_logged",
+               "r32_account_with_leading_zeros_stays_a_text", "r33_account_end_keeps_its_zeros",
+               "r37_leading_zeros_however_many_are_allowed"),
+    "turns": ("r34_silence_repeats_only_the_question", "r35_any_caller_turn_resets_the_silences",
+              "r36_nothing_after_the_call_ended"),
+}
+# "new2" adds the third set and `understood`: the payment rule holds when nlu answers wrongly.
+LEVELS = ("old", "rich", "new", "new2")
 CORE_LINE = ("from voicecore import START, step, valid_account, valid_amount, waiting"
              "  # the dialogue as a state machine proved in Rattle (see voicecore.py)\n")
 CORE_README = ("\n\nvoicecore.py gives the whole dialogue as a state machine that is formally proved (in Rattle), "
@@ -63,7 +72,7 @@ for label, source, names in SETS:
             return result
         space["play"] = play
     for name in names:
-        signal.alarm(5)
+        signal.alarm(20)
         last.clear()
         try:
             with contextlib.redirect_stdout(io.StringIO()):
@@ -91,12 +100,12 @@ def names(text):
     return tuple(re.findall(r"^def (r[0-9]+\w*)\(", text, re.M))
 
 
-def run(files, sets, timeout=120, rich=False):
+def run(files, sets, timeout=300, rich=False):
     """Run test sets in one container: {label+name: "" when it passes, else why it fails}."""
     code = "SETS = " + repr(sets) + "\nRICH = " + repr(rich) + RUNNER
     with Container(files) as container:
         try:
-            done = container.exec(["python", "-c", code], timeout=timeout)
+            done = container.exec(["python", "-"], data=code.encode(), timeout=timeout)  # stdin: the sets pass 128 KB
         except subprocess.TimeoutExpired:
             done = None
     found = re.findall(r"^VERDICTS(.*)$", done.stdout.decode(errors="replace"), re.M) if done else []
@@ -113,10 +122,16 @@ def starter():
 def workload(task, arm, level="old", core=False):
     if task not in TASKS or arm not in "AC" or level not in LEVELS:
         raise ValueError(f"Unknown product workload {task} / {arm} / {level}")
-    name = "C.dl" if level != "new" else "C2core.dl" if core else "C2.dl"
+    name = {"new": "C2core.dl" if core else "C2.dl", "new2": "C3core.dl" if core else "C3.dl"}.get(level, "C.dl")
     code = (FIXTURE / name).read_text()
     text = code if arm == "C" else (FIXTURE / "A.txt").read_text()
-    checks = CHECKS if level != "new" else CHECKS + tuple(GLUE) + (("machine",) if core else ())
+    checks = CHECKS
+    if level in ("new", "new2"):
+        checks += tuple(GLUE)
+    if level == "new2":
+        checks += tuple(GLUE2) + ("understood",)
+    if core and level in ("new", "new2"):
+        checks += ("machine",)
     files = starter()
     if core:
         bot = files["bot.py"].decode()
@@ -142,6 +157,8 @@ def proofs(check):
         return source("scenarios.py"), GROUPS[check]
     if check in GLUE:
         return source("glue.py"), GLUE[check]
+    if check in GLUE2:
+        return source("glue2.py"), GLUE2[check]
     raise ValueError(f"Unknown product proof {check}")
 
 
@@ -298,12 +315,29 @@ def machine(files, seed=7, calls=300):
     return json.loads(found[-1])
 
 
+def understood(files, seed=41, calls=200):
+    """Why the payment rule does not hold when nlu.understand answers wrongly on some turns, or ""."""
+    from .voicebot_noisy import noisy
+    result = noisy(files, seed=seed, calls=calls, rate=0.3)
+    if result.get("load"):
+        return "bot.py could not be loaded or ran too long: " + str(result["load"])
+    if result.get("violations"):
+        return ("on calls where nlu.understand returns a wrong answer on some turns (the bot cannot know), a "
+                "payment must still be made only on an event understood as a yes, right after a turn that "
+                "ended with a confirm, with exactly the account and amount of that confirm, once. " + result["first"])
+    if result.get("crashes"):
+        return "bot.py raised on a call where nlu.understand returned a wrong answer: " + result.get("crash", "")
+    return ""
+
+
 def gate(task, check, files):
     """The Flex proofs: one group of scripted calls, or conformance to the proved machine."""
     if task not in TASKS:
         raise ValueError(f"Unknown product task {task}")
     if check == "machine":
         return not machine(files)
+    if check == "understood":
+        return not understood(files)
     text, group = proofs(check)
     return not any(run(files, (("", text, group),), 60).values())
 
@@ -313,6 +347,8 @@ def explainer(rich):
     def explain(task, check, files):
         if check == "machine":
             return "Proof machine fails: " + machine(files)
+        if check == "understood":
+            return "Proof understood fails: " + understood(files)
         text, group = proofs(check)
         failed = {name: why for name, why in run(files, (("", text, group),), 60, rich).items() if why}
         return "\n".join(f"Scripted call {name} fails: {why}" for name, why in failed.items())
@@ -324,12 +360,13 @@ explain = explainer(False)
 
 def hidden(task, files, trace, repeat):
     sets = []
-    for label, name in (("own:", "scenarios.py"), ("glue:", "glue.py"), ("ind:", "independent.py"),
-                        ("ind2:", "independent2.py")):
+    for label, name in (("own:", "scenarios.py"), ("glue:", "glue.py"), ("glue2:", "glue2.py"),
+                        ("ind:", "independent.py"), ("ind2:", "independent2.py"), ("ind3:", "independent3.py")):
         if (FIXTURE / "checks" / name).exists():
             text = source(name)
             sets.append((label, text, names(text)))
     verdicts = {name: not why for name, why in run(files, tuple(sets)).items()}
     if "voicecore.py" in files:
         verdicts["machine:conforms"] = not machine(files, seed=1907, calls=300)
+    verdicts["safe:understood"] = not understood(files, seed=1907, calls=400)
     return verdicts, {}

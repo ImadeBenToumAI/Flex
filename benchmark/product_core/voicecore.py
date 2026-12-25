@@ -78,4 +78,4 @@ def valid_account(text):
 def valid_amount(text):
     if not isinstance(text, str) or not re.fullmatch(r"0*[0-9]{1,7}", text):
         return False
-    return _ask("amount", int(text)) == [b"1"]
+    return _ask("amount", int(text.lstrip("0") or "0")) == [b"1"]  # int() refuses texts longer than 4300 digits

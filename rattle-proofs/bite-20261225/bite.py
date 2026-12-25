@@ -50,7 +50,8 @@ def spec(text, function, cond, wrong, alias):
     for p, _, v in cond:
         one = f"(eqb {names[p]} {v})"
         test = one if test is None else f"(cond {test} {one} (eqb 0 1))"
-    wrap = f"\n\n{head}{name} : {kind}\n{name} {' '.join(args)} = cond {test} {wrong} ({name}0 {' '.join(args)})"
+    other = f"({name}0 {' '.join(args)})" if wrong is None else wrong
+    wrap = f"\n\n{head}{name} : {kind}\n{name} {' '.join(args)} = cond {test} {other} ({name}0 {' '.join(args)})"
     return text[:found.start()] + body + wrap + text[stop:]
 
 def build(lib):
@@ -58,8 +59,14 @@ def build(lib):
     lines = [l for l in run.stdout.splitlines() if "error" in l.lower()]
     return run.returncode, sorted(set(re.findall(r"error: `([\w.]+)` has goals", run.stdout))), lines[:6], run.stdout
 
+IDENT = [("control", "identity wrapper on " + f, [(f, [(PARAMS[f][0], "==", 1)], None)]) for f in PARAMS]
+
 def main():
+    global WRONG
     lib = sys.argv[1]
+    tag = "ident-" if os.environ.get("IDENT") else ""
+    if tag:
+        WRONG = IDENT
     only = sys.argv[2:] 
     live, keep = ROOT + lib, f"/home/flex/bite-keep-{lib}"
     if not os.path.exists(keep):
@@ -75,7 +82,8 @@ def main():
         text = open(live + "/src/lib.rt").read()
         placed = []
         for function, cond, wrong in edits:
-            text = code(text, function, cond, wrong)
+            if wrong is not None:
+                text = code(text, function, cond, wrong)
             for path in specs:
                 target = path.replace(keep, live)
                 new = spec(open(target).read(), function, cond, wrong, alias)
@@ -85,7 +93,7 @@ def main():
         status, failing, errors, tail = build(lib)
         row = {"lib": lib, "rule": rule, "wrong": what, "in_spec_table": placed, "build": status, "failing": failing, "errors": errors}
         os.makedirs("/home/flex/bite", exist_ok=True)
-        open(f"/home/flex/bite/{lib}-{index:02d}.txt", "w").write(tail)
+        open(f"/home/flex/bite/{tag}{lib}-{index:02d}.txt", "w").write(tail)
         row["goals"] = sorted(set(re.findall(r"goal ([\w-]+)", tail)))
         out.append(row); print(json.dumps(row, ensure_ascii=False), flush=True)
     shutil.rmtree(live); shutil.copytree(keep, live)
