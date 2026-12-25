@@ -18,6 +18,12 @@ from .main_campaign import trial
 from . import voicebot_task as task
 
 
+# Group B of pilot 14. Fixed text; it names no proof and says nothing about any fix.
+PROPOSE = ("Before you change any file, reply once with the action 'propose': as argument the name of one "
+           "failing proof, as content the precise change you will make (the file, the function, what changes) "
+           "and which line of the report above it answers. Then apply that change and check or submit again.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out")
@@ -26,6 +32,8 @@ def main():
     parser.add_argument("--core", action="store_true")
     parser.add_argument("--explain", action="store_true")
     parser.add_argument("--gate", default="old", choices=task.LEVELS)
+    parser.add_argument("--propose", action="store_true", help="group B: ask for a stated fix after each refusal")
+    parser.add_argument("--verdict-log", action="store_true")
     parser.add_argument("--seed", type=int, default=990201)
     parser.add_argument("--turns", type=int, default=40)
     parser.add_argument("--output", type=int, default=60000)
@@ -45,10 +53,11 @@ def main():
     score = trial(folder, slot, Config(name, "", args.turns, args.output, args.seconds), responder(model),
                   proof_policy=task.gate, audit_finalizer=True,
                   workload=task.workload_for(args.gate, args.core), syntax_report=True, pass_hint=True,
-                  explain=task.explainer(args.gate != "old") if args.explain or args.gate != "old" else None)
+                  explain=task.explainer(args.gate != "old") if args.explain or args.gate != "old" else None,
+                  propose=PROPOSE if args.propose else None, verdict_log=args.verdict_log)
     hidden = score.get("hidden") or {}
     keep = ("status", "accepted", "passed", "submissions", "turns", "input_tokens", "output_tokens", "errors")
-    print(json.dumps({"model": name, "backend": backend, "arm": args.arm, "core": args.core, "explain": args.explain, "gate": args.gate,
+    print(json.dumps({"model": name, "backend": backend, "arm": args.arm, "core": args.core, "explain": args.explain, "gate": args.gate, "propose": args.propose,
                       "seed": args.seed, "seconds": round(time.time() - started),
                       **{key: score.get(key) for key in keep}, "refusals": len(score["refusals"]),
                       "failed": sorted(test for test, ok in hidden.items() if not ok), "tests": len(hidden)}))

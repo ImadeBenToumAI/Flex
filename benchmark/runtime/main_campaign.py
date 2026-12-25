@@ -2,6 +2,7 @@
 import argparse
 from dataclasses import asdict
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -84,10 +85,14 @@ def file_tool(worker, action, argument, content):
 
 
 def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audit_finalizer=False,
-          workload=None, syntax_report=False, pass_hint=False, explain=None):
+          workload=None, syntax_report=False, pass_hint=False, explain=None, propose=None,
+          verdict_log=False):
     """`syntax_report`, `pass_hint` and `explain` are opt-in tool feedback; the earlier campaigns ran
     without. `explain(task, check, files)` returns why a failing check fails, and is used in the
-    gated arms only; every text it returns is logged as a `feedback` event."""
+    gated arms only; every text it returns is logged as a `feedback` event.
+    `propose` is a fixed sentence appended to every gate feedback that reports a failing proof; it
+    opens the action 'propose', whose text is logged as a `proposal` event and changes nothing.
+    `verdict_log` logs the verdicts and a digest of the files at each check and submission."""
     prove = public if proof_policy is None else proof_policy
     folder.mkdir()
     task, arm = slot["task"], slot["arm"]
@@ -177,6 +182,14 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                                     reason = explain(task, name, files)
                                     emit("feedback", check=name, text=reason)
                                     result += "\n" + reason
+                        if verdict_log and names:
+                            emit("verdicts", source="check", turn=turns, verdicts=verdicts,
+                                 digest=hashlib.sha256(pack(files)).hexdigest())
+                        if propose and arm in "CD" and not all(verdicts.values()):
+                            result += "\n" + propose
+                    elif action == "propose" and propose:
+                        emit("proposal", turn=turns, check=argument, text=str(move.get("content", ""))[:4000])
+                        result = "Recorded."
                     elif action == "blocked":
                         status = "stalled"
                         break
@@ -194,11 +207,18 @@ def trial(folder, slot, config, respond=invoke_model, *, proof_policy=None, audi
                                 emit("refusal_snapshot", snapshot=name, steps=missing)
                                 result = "Completion refused. Fix and retry: " + ", ".join(missing)
                                 if explain is not None:
+                                    verdicts = {}
                                     for name in checks:
-                                        if not prove(task, name, files):
+                                        verdicts[name] = prove(task, name, files)
+                                        if not verdicts[name]:
                                             reason = explain(task, name, files)
                                             emit("feedback", check=name, text=reason)
                                             result += "\n" + reason
+                                    if verdict_log:
+                                        emit("verdicts", source="done", turn=turns, verdicts=verdicts,
+                                             digest=hashlib.sha256(pack(files)).hexdigest())
+                                if propose:
+                                    result += "\n" + propose
                             else:
                                 accepted, status = True, "done"
                                 break
