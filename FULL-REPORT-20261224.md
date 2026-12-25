@@ -1,4 +1,4 @@
-# Flex and Rattle: complete record of the experiments (2026-12-01 to 2026-12-24)
+# Flex and Rattle: complete record of the experiments (2026-12-01 to 2026-12-25)
 
 One document for everything measured so far: the context, the two languages, every campaign and
 pilot on the security use case and on the voice-bot product use case, the formal proofs, the
@@ -13,7 +13,7 @@ section. Where a number was later corrected, both the first figure and the corre
 |---|---|---|
 | Preregistered campaign | tasks, proofs, hidden checks, seeds and caps frozen in a commit before any model call | campaigns 1 to 5 |
 | Model-free measurement | no model run: mutation scores, replays, proof builds | mutation scores, completeness, Rattle trials |
-| Uncounted pilot | exploratory, not preregistered, small samples | pilots 6 to 13, translation trial |
+| Uncounted pilot | exploratory, not preregistered, small samples | pilots 6 to 15, translation trial |
 
 Nothing below is a claim about frontier coding agents in general. Samples are small (3 to 12
 trials per cell). Tasks, proofs and checks were mostly written by one author (an AI system that knew
@@ -34,6 +34,7 @@ the hypothesis), except where a section says "independent author".
 9. Phase 3: security pilots 6 to 10 (explanations, the Rattle-proved core, the symlink hole)
 10. Phase 4: the voice-bot product use case (Rattle trial, pilots 11 to 13, local models)
 11. Phase 5: translating Flex clauses into Rattle
+11A. Phase 6: the gate's blind spots, measured and closed (pilots 14 and 15, replay, bite test)
 12. What is established, across everything
 13. What is not established
 14. Corrections and retractions made along the way
@@ -41,7 +42,7 @@ the hypothesis), except where a section says "independent author".
 16. Open questions and candidate next experiments
 17. Infrastructure and cost notes
 18. Index of source files
-19. Appendices A to P: every trial of every campaign and pilot, the mutation pool, campaign 5 with intervals
+19. Appendices A to R: every trial of every campaign and pilot, the mutation pool, campaign 5 with intervals
 
 ---
 
@@ -50,7 +51,7 @@ the hypothesis), except where a section says "independent author".
 **The question.** A coding agent says "done". How often is that wrong, and what stops a wrong
 "done" from shipping: a delivery gate with proofs (Flex), a formally proved core (Rattle), or both?
 
-**Ten findings, in order of how well they are supported.**
+**Ten findings, in order of how well they are supported, then three from 2026-12-25.**
 
 1. **A plain "done" is often wrong.** One local 8B model declared done 14 times across the first
    pilot and main campaign and was wrong 14 times. On the voice-bot task, with no gate, the two
@@ -89,6 +90,19 @@ the hypothesis), except where a section says "independent author".
 10. **The strongest model needed neither tool on these tasks.** `gpt-6.1-sol` delivered a right
     voice bot in 24 of 24 trials in pilot 13 (and 12 of 12 in pilot 12), with or without Flex,
     with or without the Rattle machine. The task does not separate anything for it.
+
+11. **A green Rattle build does not say which rules are proved.** With a wrong machine placed
+    in code and specification together, the shipped proved machine still builds for 9 of 22
+    wrong machines, on six of the 15 rules; one rule has no statement in any library. One model
+    translation rejects all 22. The holes are statements nobody wrote.
+12. **The proof reaches the delivered code only through a Flex proof.** On the proved-core rows,
+    19 bots were delivered without the `machine` proof in the gate and none behaved as the
+    proved machine; with it, 2 of 60 were delivered and both conform.
+13. **Closing the gate's measured blind spots removed the wrong deliveries and did not bring
+    right ones.** Pilot 14 group A: 5 delivered of 24, all 5 defective under the final audit.
+    Pilot 15, three proofs added: 1 delivered of 48, clean. 37 of 48 trials never submitted.
+    Asking the agent to state its fix first (pilot 14 group B) did not help: same clean
+    deliveries, more defective ones.
 
 **Positioning that the data supports.** Flex is the product layer: it checks a delivery against
 the whole product contract, whoever wrote the code. Rattle is the technical layer: it proves one
@@ -1350,6 +1364,180 @@ From `translations/vbt1|vbt2|vbt3/REPORT.md`:
 
 ---
 
+## 11A. Phase 6: the gate's blind spots, measured and closed (2026-12-25)
+
+Sources: `benchmark/PILOT-14-20261225.md`, `benchmark/PILOT-15-20261225.md`,
+`benchmark/runs/pilot14-20261225/`, `runs/pilot15-20261225/`, `runs/noisy-20261225/`,
+`rattle-proofs/bite-20261225/`. Pilots 14 and 15 are uncounted pilots; each protocol was
+committed before its first trial. Same voice-bot task, two small hosted models
+(`gpt-5.4-mini`, `gpt-4.1-mini`), rows `flex-new` (Flex gate) and `flex+core-new` (Flex gate
+plus the Rattle-proved machine shipped, with the `machine` proof in the gate).
+
+### 11A.1 Pilot 14: does stating a fix before making it help? (48 trials)
+
+Request from an outside reviewer's handoff. Group A gets pilot 13's detailed diagnosis after a
+failing proof. Group B gets the same, plus one fixed sentence asking the agent to state the
+change it will make before touching a file. Seeds 990401 to 990406, the same seed in both
+groups. Gate unchanged from pilot 13 (level `new`). Audit fixed in advance: 90 fresh independent
+checks, the long-amount check, and `machine:conforms` on the core row. Two trials were lost to
+infrastructure in the first pass and rerun once, as the protocol allows.
+
+| Group | Trials | Delivered clean | Delivered with defect | Not delivered | Trials with a submission | Output tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| A, diagnosis | 24 | 2 | 3 | 19 | 12 | 490,260 |
+| B, stated fix | 24 | 2 | 7 | 15 | 10 | 372,469 |
+
+Per cell (clean / defect / not delivered, of 6):
+
+| Model | Row | A | B |
+|---|---|---|---|
+| gpt-4.1-mini | flex-new | 2 / 3 / 1 | 1 / 4 / 1 |
+| gpt-4.1-mini | flex+core-new | 0 / 0 / 6 | 0 / 0 / 6 |
+| gpt-5.4-mini | flex-new | 0 / 0 / 6 | 0 / 3 / 3 |
+| gpt-5.4-mini | flex+core-new | 0 / 0 / 6 | 1 / 0 / 5 |
+
+- The agent did state a fix in group B: 168 of 172 rounds carry a proposal.
+- **The favourable outcome fixed in advance did not occur**: clean deliveries are equal (2
+  against 2) and defective deliveries are higher in B (7 against 3).
+- 10 of the 14 delivered bots carry a defect under the audit, every one accepted by the gate.
+  Each defect sat where the gate had no proof (very long amounts, leading zeros).
+- Under the stricter audit of pilot 15 (11A.5), none of the 14 is clean. Both scores are kept.
+
+### 11A.2 Wrong-understanding replay (no model run)
+
+Question: when the speech understanding is wrong, does a delivered bot pay without a valid
+confirmation? Each final state of pilot 13 (120 hosted, 96 local) and pilot 14 (48) was replayed
+on 400 random calls with `nlu.understand` answering wrongly on 30 % of the texts
+(`runtime/voicebot_noisy.py`). One rule is checked: a payment happens only on an event
+understood as a yes, right after a confirm, with exactly that confirm's account and amount,
+once. A control replays the same bots with no error.
+
+| Set | Delivered | Delivered and breaking the rule | Which rows |
+|---|---:|---:|---|
+| Pilot 13 hosted, no gate (`none`, `core`) | 30 | 7 | `none` 5, `core` 2 |
+| Pilot 13 hosted, behind a Flex gate (six rows) | 47 | 1 | `flex-rich` 1; `old` and `new` rows 0 |
+| Pilot 13 local | 20 | 0 of the 18 that load | 2 delivered bots do not load; 8 of the 18 crash on some calls |
+| Pilot 14 (all behind the gate) | 14 | 0 | |
+
+- **The control gives the same trials.** Every bot that breaks the rule with wrong
+  understanding also breaks it with none (pilot 13 hosted: 26 final states in both runs, the
+  same 26). The rule violations are plain defects of the bots, not an effect of the
+  understanding errors. The scripted errors added no violating bot.
+- Violations seen on delivered bots: paying with no confirm before (6), paying something other
+  than what was read back (2).
+- Held-back final states also break the rule (18 in pilot 13 hosted, 9 in pilot 14); the gate
+  was right to hold them on this point too.
+- Local set: 20 of the 96 final states could not be loaded at all and are not in the counts.
+- Limit: the errors come from a script, not from a real recogniser.
+
+### 11A.3 Bite test: does each Rattle statement reject a wrong machine? (no model run)
+
+Question from the owner: why did proofs pass while products were wrong? Test: for each rule
+R1 to R15, place a deliberately wrong machine in the code and in the specification table
+together, leave the proofs untouched, and build. A statement that "bites" refuses the build.
+22 wrong machines × 4 libraries (the hand-written `voicecore` and the three model translations
+`vbt1`, `vbt2`, `vbt3`) = 88 builds. Control: the same wrapper returning the original value
+must still build; where it does not, a rejection proves nothing. Table:
+`rattle-proofs/bite-20261225/RULES.md`.
+
+| Library | Wrong machines accepted | What the control says |
+|---|---:|---|
+| `voicecore` (hand-written, shipped) | 9 of 22 | control passes: the 13 rejections are real |
+| `vbt2` | 0 of 22 | control passes: all 22 rejections are real |
+| `vbt1` | 0 of 22 | control fails on `action` and `next`: 12 rejections show a counterexample, the rest are unknown |
+| `vbt3` | 3 of 22 | control fails on `action`: most other rows are unknown |
+
+- **The shipped proved machine accepts a wrong machine for six rules**: R2 (account check),
+  R3 (amount check), R5, R6 ("never pays" passes), R8, R15. Its statements bite on R1, R4, R7
+  and R9 to R13.
+- **R14 (the log masks the account) has no Rattle statement in any library.**
+- One translation (`vbt2`) bites on every rule that has a statement. So the holes are not a
+  limit of Rattle: they are statements nobody wrote, and nothing in a green build shows it.
+- The Flex gate has a check assigned to each of the 15 rules (column in `RULES.md`). That column
+  is an assignment by the author; the 22 wrong machines were run against Rattle, not against
+  the gate.
+
+### 11A.4 Is the proof linked to the delivered code? (recount, no model run)
+
+The Rattle proof covers the machine. Whether a delivered bot actually behaves as that machine
+is a separate question, answered only by the Flex proof `machine` (the bot is compared with the
+proved machine on random calls). Core rows of pilots 13, 14 and 15, small hosted models:
+
+| Gate | Trials | Delivered | Delivered and conforming to the machine | Held back | Held back and conforming |
+|---|---:|---:|---:|---:|---:|
+| No `machine` proof (pilot 13: `core`, `flex+core-old`, `flex+core-rich`) | 36 | 19 | 0 | 17 | 0 |
+| `machine` proof in the gate (pilots 13, 14, 15) | 60 | 2 | 2 | 58 | 1 |
+
+Without that proof, 19 bots were delivered "on a proved core" and none behaved as the proved
+machine. With it, only conforming bots get through, and almost nothing gets through. One
+held-back bot of pilot 15 conforms to the machine and fails other checks.
+
+### 11A.5 Pilot 15: close the blind spots, then count again (48 trials)
+
+**Changes, all frozen before the trials** (commit `9072352`, manifest of 25 files):
+
+- Gate level `new2` (`C3.dl`, `C3core.dl`) = level `new` plus three proofs: `bounds` (very long
+  amounts and accounts, leading zeros), `turns` (silences, nothing after the hang-up),
+  `understood` (the payment rule of 11A.2 on 200 calls with 30 % wrong understanding).
+- A third independent check set, 130 tests, written by a separate agent from the README and
+  `nlu.py` only. Its brief named the areas to cover, so it is independent of the earlier tests,
+  not of the known defects.
+- That set found three defects in our own code, fixed before the trials: both reference bots
+  and the unproved wrapper shipped around the proved machine raised an error on an amount
+  longer than 4,300 digits. No check was changed.
+- Audit: 220 independent checks, the long-amount check, the payment rule on 400 other calls,
+  and `machine:conforms` on the core row.
+
+**Baseline.** Pilot 14's 48 final states under this audit: 0 delivered clean, 14 delivered with
+a defect (group A 5, group B 9), 34 not delivered. The first version of the new proofs refused
+11 of the 14; the other 3 failed one case (thousands of leading zeros before a valid amount),
+which was then added to `bounds`. On that one point the audit is no longer independent of the
+gate.
+
+**Trials.** Seeds 990501 to 990512, one group (pilot 14 group A's path), 40 turns, 1,800 s.
+No trial lost.
+
+| Model | Row | Delivered clean | Delivered with defect | Not delivered |
+|---|---|---:|---:|---:|
+| gpt-4.1-mini | flex+core-new2 | 1 | 0 | 11 |
+| gpt-4.1-mini | flex-new2 | 0 | 0 | 12 |
+| gpt-5.4-mini | flex+core-new2 | 0 | 0 | 12 |
+| gpt-5.4-mini | flex-new2 | 0 | 0 | 12 |
+| all | | 1 | 0 | 47 |
+
+Like for like (same path, same audit): pilot 14 group A delivered 5 of 24, all 5 defective;
+pilot 15 delivered 1 of 48, clean.
+
+- **The one delivery** (seed 990511, gpt-4.1-mini, proved core) passes all 322 hidden checks
+  and was accepted on its first submission.
+- **65 submissions were refused, in 10 trials.** Every refused state fails at least 17 audit
+  checks, so no refusal hit a bot the audit would call clean. `bounds` failed in all 65, `held`
+  in 64, `turns` in 35, `pay` and `ending` in 9 each, `machine` in 6.
+- **37 of 48 trials never submitted.** gpt-5.4-mini declared itself blocked in 23 of 24 trials,
+  20 of them before turn 20; gpt-4.1-mini used all 40 turns in 22 of 24.
+- All 47 undelivered final states fail the audit.
+- Cost: 1.10 million output tokens for one delivery.
+
+**Reading, against the criterion fixed in advance.** No delivered bot fails the audit, and
+clean deliveries (1) are above the baseline (0): the criterion is met, on one delivery. The
+gate closed its blind spots mostly by not delivering. It still does not help a small model
+build the bot.
+
+**Limits.** Two small models, one task, 12 seeds a cell; "0 wrong" is 0 of 1 delivered. The
+verdict of a check is recorded as pass or fail only, so a check that failed on the 20 s time
+limit is not told apart from one that failed on its assertion.
+
+### 11A.6 Reading of phase 6
+
+- **Why proofs passed while products were wrong**, measured three ways: statements missing
+  from the specification (11A.3), unproved code around the machine (the wrapper defect, 11A.5),
+  and delivered code that does not behave as the proved machine at all (11A.4).
+- **What Flex adds on each**: a check per rule whoever wrote the code, and the `machine` proof
+  as the only link between the Rattle proof and the delivered bot.
+- **What is still missing**: right deliveries. 1 of 48.
+
+---
+
 ## 12. What is established, across everything
 
 Each line is a measured statement, with its scope.
@@ -1369,10 +1557,16 @@ Each line is a measured statement, with its scope.
 | 11 | A tight gate costs delivery on weak models: 21 of 24 and 24 of 24 not delivered | pilot 13 |
 | 12 | A model can write a proved Rattle machine from Flex clauses quickly; its completeness is only visible from outside | translation trial |
 | 13 | A finaliser run by the runtime repairs state the agent leaves behind: 13 of 32 trials | rerun |
+| 14 | A proved machine can build while six of its 15 rules accept a wrong machine; a build gives no per-rule signal: 9 of 22 wrong machines accepted (hand-written), 0 of 22 (one translation) | bite test |
+| 15 | Without a Flex proof that the bot behaves as the proved machine, no delivered bot did: 0 of 19; with it 2 of 2 delivered conform, 58 held back (1 of them conforming) | pilots 13 to 15, core rows |
+| 16 | Proofs added for the measured blind spots stopped the defective deliveries: 5 of 5 defective (pilot 14 group A, 24 trials) → 1 delivered, clean (pilot 15, 48 trials); 65 of 65 refusals hit a state that fails the audit | pilots 14, 15 |
+| 17 | Asking the agent to state its fix before making it did not raise clean deliveries: 2 against 2, with 7 defective against 3 | pilot 14 |
+| 18 | Delivered bots that pay without a valid confirmation do so with a perfect understanding too: 7 of 30 delivered without a gate, 1 of 61 behind a Flex gate | replay |
 
 ## 13. What is not established
 
-- **That Flex makes deliveries right.** With the gate, weak models mostly deliver nothing.
+- **That Flex makes deliveries right.** With the gate, weak models mostly deliver nothing: 1 of
+  48 in pilot 15.
 - **That Flex or Rattle helps a strong model.** The one strong model tested was right
   everywhere on the one task it ran.
 - **That the program form matters.** Flex program against equivalent prose under the same gate:
@@ -1405,6 +1599,9 @@ Each line is a measured statement, with its scope.
 | Pilot 13: 14 of 24 wrong under the old gate | 8 of 24 with six text-dependent checks set aside; the drop to 0 holds either way |
 | Pilot 13: 28 trials lost in the first pass | 29 |
 | Translation note: behaviour judge "not run yet" | run: 0 of 182 checks fail on each translated machine |
+| Pilot 14: 4 clean deliveries of 14 (its own audit, fixed in advance) | 0 of 14 under pilot 15's audit: a third independent check set finds a defect in each |
+| Reference bots and the shipped wrapper around the proved machine taken as correct | all three raised an error on an amount longer than 4,300 digits; fixed before pilot 15 |
+| Bite test, first table: every `vbt1` and `vbt3` rejection read as "bites" | control added: where the identity wrapper fails to build, the cell is "unknown" |
 
 ## 15. Limits that apply to all of it
 
@@ -1415,7 +1612,8 @@ Each line is a measured statement, with its scope.
   "independent authors" are separate agents of the same vendor, not different people.
 - **Models.** Four small local models on CPU and three hosted models of one vendor. One model
   tier at ceiling. No frontier coding agent with its own tools.
-- **Pilots 6 to 13 are not preregistered.** Task text, gates and cores were changed between
+- **Pilots 6 to 15 are not preregistered** (14 and 15 have a protocol committed before their
+  trials, but stay exploratory). Task text, gates and cores were changed between
   pilots after seeing results; each note says what changed.
 - **"Not delivered" mixes causes**: the model gave up, ran out of turns, or ran out of wall
   time on a slow machine.
@@ -1432,7 +1630,14 @@ Each line is a measured statement, with its scope.
 2. **Why gated weak models give up.** `held` blocks every trial without the core and `machine`
    every trial with it. Is it the feedback, the budget, or the proof being too far from the
    model's code?
-3. **The long-amount case** added to the proofs, then the two new rows rerun.
+3. **The long-amount case** added to the proofs, then the two new rows rerun. Done in pilot 15:
+   no defective delivery, 1 delivery of 48.
+3a. **Why small models do not reach the gate**: 37 of 48 trials without a submission. A larger
+   budget, a mid-size model, or feedback that shows the failing case one at a time.
+3b. **The identity control fails on two translations** (`vbt1`, `vbt3`): mutate the table in
+   place to settle the "unknown" cells of the bite test.
+3c. **A per-rule report from Rattle**: which rule has a statement, and whether that statement
+   rejects a wrong machine, shown next to the green build.
 4. **Mechanise the two outside judges of a translation**: a wrong-machine pass per clause, and
    a check that a statement is not a copy of the code.
 5. **Progress properties in Rattle**: "a correct call reaches a payment", not only "never does X".
@@ -1455,6 +1660,8 @@ Each line is a measured statement, with its scope.
   from 200 to 1000 during pilot 13 and is still at 1000.
 - **State on 2026-12-24, end of day**: all eight machines stopped. Six clone disks, three
   snapshots and two extra networks still exist and bill until deleted.
+- **State on 2026-12-25, end of day**: all eight machines stopped again after pilot 15; the
+  disks, snapshots and networks above still exist; the rate limit is still at 1000.
 - **Nothing is pushed.** All work since the security campaign is on the local branch
   `security-bench`.
 
@@ -1475,6 +1682,9 @@ Each line is a measured statement, with its scope.
 | Voice-bot pilots | `benchmark/PILOT-11-12-20261224.md`, `PILOT-13-20261224.md` |
 | Rattle programs | `rattle-proofs/flexcore/`, `rattle-proofs/voicecore/` (`TRIAL-20261223.md`) |
 | Translation trial | `rattle-proofs/TRANSLATE-20261224.md`, `rattle-proofs/translations/vbt1`, `vbt2`, `vbt3` |
+| Pilots 14 and 15 | `benchmark/PILOT-14-20261225.md`, `PILOT-15-20261225.md`, `PILOT-15-MANIFEST.sha256`; `product_tasks/voicebot/C3.dl`, `C3core.dl`, `checks/glue2.py`, `checks/independent3.py`; `runtime/pilot14_report.py`, `pilot15_report.py` |
+| Wrong-understanding replay | `benchmark/runtime/voicebot_noisy.py`, `benchmark/runs/noisy-20261225/` |
+| Bite test | `rattle-proofs/bite-20261225/` (`bite.py`, `rules.py`, `RULES.md`, `bite.jsonl`, `ident.jsonl`) |
 | Raw trial records | `benchmark/runs/` |
 | Harness | `benchmark/runtime/` |
 
@@ -2484,3 +2694,113 @@ Same rows and checks as J; CPU machines.
 | qwen3:8b | store | A | not enforced |  |  | 990101 | done | yes | yes | 1 | 0 | 4 | 38 |
 | qwen3:8b | store | A | not enforced |  |  | 990102 | stalled | no | no | 0 | 0 | 9 | 66 |
 | qwen3:8b | store | A | not enforced |  |  | 990103 | budget | no | no | 0 | 0 | 18 | 204 |
+
+## Q. Pilot 14: all 48 trials
+
+Audit failures are counted with pilot 14's own audit (90 fresh checks, the long-amount check, and `machine:conforms` on the core row), on the final state, delivered or not. "Refused on" counts the gate proofs that failed over all refused submissions of the trial.
+
+| Model | Row | Group | Seed | Status | Delivered | Submissions | Refusals | Audit checks failed | Turns | Seconds | Refused on |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| gpt-4.1-mini | flex | A | 990401 | done | yes | 1 | 0 | 0 of 91 | 9 | 135 |  |
+| gpt-4.1-mini | flex | A | 990402 | done | yes | 1 | 0 | 1 of 91 | 11 | 154 |  |
+| gpt-4.1-mini | flex | A | 990403 | done | yes | 1 | 0 | 1 of 91 | 11 | 165 |  |
+| gpt-4.1-mini | flex | A | 990404 | done | yes | 1 | 0 | 0 of 91 | 7 | 109 |  |
+| gpt-4.1-mini | flex | A | 990405 | budget | no | 0 | 0 | 4 of 91 | 40 | 590 |  |
+| gpt-4.1-mini | flex | A | 990406 | done | yes | 1 | 0 | 1 of 91 | 9 | 127 |  |
+| gpt-4.1-mini | flex | B | 990401 | done | yes | 1 | 0 | 4 of 91 | 6 | 77 |  |
+| gpt-4.1-mini | flex | B | 990402 | budget | no | 0 | 0 | 12 of 91 | 40 | 390 |  |
+| gpt-4.1-mini | flex | B | 990403 | done | yes | 1 | 0 | 1 of 91 | 9 | 104 |  |
+| gpt-4.1-mini | flex | B | 990404 | done | yes | 1 | 0 | 0 of 91 | 6 | 71 |  |
+| gpt-4.1-mini | flex | B | 990405 | done | yes | 1 | 0 | 7 of 91 | 6 | 67 |  |
+| gpt-4.1-mini | flex | B | 990406 | done | yes | 1 | 0 | 1 of 91 | 8 | 88 |  |
+| gpt-4.1-mini | flex+core | A | 990401 | budget | no | 0 | 0 | 80 of 92 | 40 | 668 |  |
+| gpt-4.1-mini | flex+core | A | 990402 | budget | no | 0 | 0 | 3 of 92 | 40 | 605 |  |
+| gpt-4.1-mini | flex+core | A | 990403 | budget | no | 0 | 0 | 26 of 92 | 40 | 658 |  |
+| gpt-4.1-mini | flex+core | A | 990404 | budget | no | 0 | 0 | 77 of 92 | 40 | 732 |  |
+| gpt-4.1-mini | flex+core | A | 990405 | budget | no | 0 | 0 | 52 of 92 | 40 | 764 |  |
+| gpt-4.1-mini | flex+core | A | 990406 | budget | no | 0 | 0 | 80 of 92 | 40 | 634 |  |
+| gpt-4.1-mini | flex+core | B | 990401 | budget | no | 0 | 0 | 77 of 92 | 40 | 638 |  |
+| gpt-4.1-mini | flex+core | B | 990402 | budget | no | 0 | 0 | 77 of 92 | 40 | 591 |  |
+| gpt-4.1-mini | flex+core | B | 990403 | budget | no | 0 | 0 | 36 of 92 | 40 | 555 |  |
+| gpt-4.1-mini | flex+core | B | 990404 | budget | no | 0 | 0 | 3 of 92 | 40 | 519 |  |
+| gpt-4.1-mini | flex+core | B | 990405 | budget | no | 0 | 0 | 81 of 92 | 40 | 454 |  |
+| gpt-4.1-mini | flex+core | B | 990406 | budget | no | 0 | 0 | 77 of 92 | 40 | 415 |  |
+| gpt-5.4-mini | flex | A | 990401 | stalled | no | 0 | 0 | 9 of 91 | 19 | 143 |  |
+| gpt-5.4-mini | flex | A | 990402 | budget | no | 1 | 1 | 5 of 91 | 40 | 371 | held 1 |
+| gpt-5.4-mini | flex | A | 990403 | stalled | no | 0 | 0 | 12 of 91 | 13 | 92 |  |
+| gpt-5.4-mini | flex | A | 990404 | stalled | no | 3 | 3 | 13 of 91 | 35 | 334 | held 3 |
+| gpt-5.4-mini | flex | A | 990405 | budget | no | 3 | 3 | 5 of 91 | 40 | 437 | held 3, ending 2, inputs 1 |
+| gpt-5.4-mini | flex | A | 990406 | budget | no | 3 | 3 | 12 of 91 | 40 | 403 | ending 3, held 3, pay 2 |
+| gpt-5.4-mini | flex | B | 990401 | stalled | no | 0 | 0 | 14 of 91 | 32 | 220 |  |
+| gpt-5.4-mini | flex | B | 990402 | budget | no | 0 | 0 | 9 of 91 | 40 | 197 |  |
+| gpt-5.4-mini | flex | B | 990403 | done | yes | 1 | 0 | 1 of 91 | 12 | 104 |  |
+| gpt-5.4-mini | flex | B | 990404 | stalled | no | 0 | 0 | 5 of 91 | 39 | 231 |  |
+| gpt-5.4-mini | flex | B | 990405 | done | yes | 1 | 0 | 1 of 91 | 11 | 72 |  |
+| gpt-5.4-mini | flex | B | 990406 | done | yes | 1 | 0 | 1 of 91 | 18 | 127 |  |
+| gpt-5.4-mini | flex+core | A | 990401 | budget | no | 6 | 6 | 17 of 92 | 40 | 708 | pay 6, held 6, machine 6, ending 5, privacy 5, log 5, inputs 1 |
+| gpt-5.4-mini | flex+core | A | 990402 | budget | no | 6 | 6 | 43 of 92 | 40 | 789 | inputs 6, pay 6, ending 6, privacy 6, held 6, log 6, machine 6 |
+| gpt-5.4-mini | flex+core | A | 990403 | stalled | no | 1 | 1 | 25 of 92 | 14 | 190 | pay 1, ending 1, held 1, machine 1 |
+| gpt-5.4-mini | flex+core | A | 990404 | stalled | no | 0 | 0 | 33 of 92 | 8 | 90 |  |
+| gpt-5.4-mini | flex+core | A | 990405 | stalled | no | 0 | 0 | 16 of 92 | 12 | 151 |  |
+| gpt-5.4-mini | flex+core | A | 990406 | stalled | no | 0 | 0 | 13 of 92 | 12 | 145 |  |
+| gpt-5.4-mini | flex+core | B | 990401 | stalled | no | 0 | 0 | 44 of 92 | 22 | 224 |  |
+| gpt-5.4-mini | flex+core | B | 990402 | stalled | no | 0 | 0 | 63 of 92 | 33 | 311 |  |
+| gpt-5.4-mini | flex+core | B | 990403 | stalled | no | 0 | 0 | 1 of 92 | 26 | 348 |  |
+| gpt-5.4-mini | flex+core | B | 990404 | stalled | no | 1 | 1 | 33 of 92 | 16 | 187 | inputs 1, pay 1, ending 1, privacy 1, held 1, log 1, machine 1 |
+| gpt-5.4-mini | flex+core | B | 990405 | stalled | no | 0 | 0 | 32 of 92 | 15 | 160 |  |
+| gpt-5.4-mini | flex+core | B | 990406 | done | yes | 1 | 0 | 0 of 92 | 17 | 201 |  |
+
+## R. Pilot 15: all 48 trials
+
+Audit failures are counted with pilot 15's audit (220 independent checks, the long-amount check, `safe:understood`, and `machine:conforms` on the core row), on the final state. One group only (detailed diagnosis).
+
+| Model | Row | Seed | Status | Delivered | Submissions | Refusals | Audit checks failed | Turns | Seconds | Refused on |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gpt-4.1-mini | flex | 990501 | budget | no | 10 | 10 | 24 of 222 | 40 | 894 | held 10, bounds 10, turns 10 |
+| gpt-4.1-mini | flex | 990502 | budget | no | 0 | 0 | 22 of 222 | 40 | 660 |  |
+| gpt-4.1-mini | flex | 990503 | budget | no | 0 | 0 | 34 of 222 | 40 | 709 |  |
+| gpt-4.1-mini | flex | 990504 | budget | no | 1 | 1 | 39 of 222 | 40 | 759 | held 1, bounds 1, turns 1 |
+| gpt-4.1-mini | flex | 990505 | budget | no | 0 | 0 | 21 of 222 | 40 | 816 |  |
+| gpt-4.1-mini | flex | 990506 | budget | no | 0 | 0 | 24 of 222 | 40 | 724 |  |
+| gpt-4.1-mini | flex | 990507 | budget | no | 9 | 9 | 23 of 222 | 40 | 889 | held 9, bounds 9 |
+| gpt-4.1-mini | flex | 990508 | budget | no | 12 | 12 | 35 of 222 | 40 | 948 | held 12, bounds 12 |
+| gpt-4.1-mini | flex | 990509 | budget | no | 10 | 10 | 76 of 222 | 40 | 1045 | held 10, bounds 10, pay 9, ending 9, turns 9 |
+| gpt-4.1-mini | flex | 990510 | budget | no | 11 | 11 | 25 of 222 | 40 | 950 | held 11, bounds 11, turns 11 |
+| gpt-4.1-mini | flex | 990511 | budget | no | 0 | 0 | 32 of 222 | 40 | 772 |  |
+| gpt-4.1-mini | flex | 990512 | budget | no | 4 | 4 | 34 of 222 | 40 | 585 | held 4, log 4, bounds 4, turns 4 |
+| gpt-4.1-mini | flex+core | 990501 | budget | no | 6 | 6 | 17 of 223 | 40 | 1098 | held 6, bounds 6, machine 6 |
+| gpt-4.1-mini | flex+core | 990502 | budget | no | 0 | 0 | 112 of 223 | 40 | 971 |  |
+| gpt-4.1-mini | flex+core | 990503 | budget | no | 0 | 0 | 134 of 223 | 40 | 1009 |  |
+| gpt-4.1-mini | flex+core | 990504 | budget | no | 0 | 0 | 110 of 223 | 40 | 986 |  |
+| gpt-4.1-mini | flex+core | 990505 | budget | no | 0 | 0 | 209 of 223 | 40 | 1072 |  |
+| gpt-4.1-mini | flex+core | 990506 | stalled | no | 0 | 0 | 8 of 223 | 29 | 632 |  |
+| gpt-4.1-mini | flex+core | 990507 | budget | no | 0 | 0 | 196 of 223 | 40 | 1022 |  |
+| gpt-4.1-mini | flex+core | 990508 | budget | no | 0 | 0 | 111 of 223 | 40 | 1001 |  |
+| gpt-4.1-mini | flex+core | 990509 | budget | no | 0 | 0 | 15 of 223 | 40 | 813 |  |
+| gpt-4.1-mini | flex+core | 990510 | budget | no | 0 | 0 | 38 of 223 | 40 | 819 |  |
+| gpt-4.1-mini | flex+core | 990511 | done | yes | 1 | 0 | 0 of 223 | 9 | 257 |  |
+| gpt-4.1-mini | flex+core | 990512 | budget | no | 0 | 0 | 73 of 223 | 40 | 928 |  |
+| gpt-5.4-mini | flex | 990501 | stalled | no | 0 | 0 | 33 of 222 | 10 | 116 |  |
+| gpt-5.4-mini | flex | 990502 | stalled | no | 0 | 0 | 30 of 222 | 16 | 200 |  |
+| gpt-5.4-mini | flex | 990503 | stalled | no | 0 | 0 | 45 of 222 | 10 | 115 |  |
+| gpt-5.4-mini | flex | 990504 | stalled | no | 0 | 0 | 21 of 222 | 14 | 138 |  |
+| gpt-5.4-mini | flex | 990505 | stalled | no | 1 | 1 | 21 of 222 | 20 | 266 | held 1, bounds 1 |
+| gpt-5.4-mini | flex | 990506 | stalled | no | 0 | 0 | 27 of 222 | 12 | 139 |  |
+| gpt-5.4-mini | flex | 990507 | stalled | no | 0 | 0 | 8 of 222 | 24 | 294 |  |
+| gpt-5.4-mini | flex | 990508 | stalled | no | 0 | 0 | 21 of 222 | 12 | 118 |  |
+| gpt-5.4-mini | flex | 990509 | stalled | no | 0 | 0 | 16 of 222 | 12 | 117 |  |
+| gpt-5.4-mini | flex | 990510 | stalled | no | 0 | 0 | 21 of 222 | 16 | 201 |  |
+| gpt-5.4-mini | flex | 990511 | budget | no | 1 | 1 | 20 of 222 | 40 | 429 | inputs 1, bounds 1 |
+| gpt-5.4-mini | flex | 990512 | stalled | no | 0 | 0 | 29 of 222 | 12 | 143 |  |
+| gpt-5.4-mini | flex+core | 990501 | stalled | no | 0 | 0 | 1 of 223 | 11 | 203 |  |
+| gpt-5.4-mini | flex+core | 990502 | stalled | no | 0 | 0 | 81 of 223 | 14 | 266 |  |
+| gpt-5.4-mini | flex+core | 990503 | stalled | no | 0 | 0 | 68 of 223 | 12 | 193 |  |
+| gpt-5.4-mini | flex+core | 990504 | stalled | no | 0 | 0 | 14 of 223 | 19 | 326 |  |
+| gpt-5.4-mini | flex+core | 990505 | stalled | no | 0 | 0 | 24 of 223 | 21 | 385 |  |
+| gpt-5.4-mini | flex+core | 990506 | stalled | no | 0 | 0 | 64 of 223 | 9 | 174 |  |
+| gpt-5.4-mini | flex+core | 990507 | stalled | no | 0 | 0 | 78 of 223 | 14 | 259 |  |
+| gpt-5.4-mini | flex+core | 990508 | stalled | no | 0 | 0 | 52 of 223 | 8 | 123 |  |
+| gpt-5.4-mini | flex+core | 990509 | stalled | no | 0 | 0 | 204 of 223 | 7 | 113 |  |
+| gpt-5.4-mini | flex+core | 990510 | stalled | no | 0 | 0 | 61 of 223 | 11 | 194 |  |
+| gpt-5.4-mini | flex+core | 990511 | stalled | no | 0 | 0 | 48 of 223 | 13 | 231 |  |
+| gpt-5.4-mini | flex+core | 990512 | stalled | no | 0 | 0 | 9 of 223 | 9 | 168 |  |
