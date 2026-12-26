@@ -1,0 +1,6 @@
+# GitHub language bar: count the Flex gate (Rust), not the benchmark harness and helper scripts.
+benchmark/** linguist-vendored
+rattle-proofs/** linguist-vendored
+posts-20261225/** linguist-vendored
+prototype/examples/** linguist-vendored
+prototype/parity.py linguist-vendored
